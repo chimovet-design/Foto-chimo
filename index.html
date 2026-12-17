@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="FOTO-Chimo">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="lib/piexif.js"></script>
 <script src="lib/jszip.min.js"></script>
@@ -18,8 +19,9 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; background:var(--bg); color:var(--ink); font-family: Arial, Helvetica, sans-serif; }
   body { padding-bottom: env(safe-area-inset-bottom); }
-  header.bar { background:var(--deep); color:#fff; padding: calc(env(safe-area-inset-top) + 12px) 12px 12px; display:flex; align-items:center; gap:8px; position:sticky; top:0; z-index:5; }
-  header.bar h1 { margin:0; font-size:22px; }
+  button { font-family: inherit; cursor: pointer; }
+  header.bar { background:var(--deep); color:#fff; padding: calc(env(safe-area-inset-top) + 10px) 10px 12px; display:flex; align-items:center; gap:8px; position:sticky; top:0; z-index:5; }
+  header.bar h1 { margin:0; font-size:22px; flex:1; }
   header.bar .t { flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; }
   header.bar .t strong { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   header.bar .t span { font-size:12px; color:#CFE5BF; }
@@ -27,40 +29,56 @@
   .pill { height:40px; padding:0 14px; border:none; border-radius:10px; background:var(--light); color:var(--deep); font-weight:bold; font-size:14px; flex:none; }
   main { padding:16px; }
   .screen { display:none; } .screen.on { display:block; }
-  .card { background:#fff; border-radius:12px; padding:14px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 1px 2px rgba(26,71,49,.15); margin-bottom:10px; width:100%; border:none; text-align:left; font-family:inherit; color:inherit; }
-  .badge { width:44px; height:44px; border-radius:10px; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; flex:none; }
+  .dark { background:#0E1A13; color:#fff; min-height:100vh; }
+  .dark header.bar { background:#0E1A13; }
+  .card { background:#fff; border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:12px; box-shadow:0 1px 2px rgba(26,71,49,.15); margin-bottom:10px; width:100%; border:none; text-align:left; color:inherit; }
+  .badge { width:42px; height:42px; border-radius:10px; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:13px; flex:none; }
   .card .info { flex:1; display:flex; flex-direction:column; gap:3px; min-width:0; }
-  .card .info strong { font-size:16px; }
-  .card .info span { font-size:13px; color:var(--muted); }
-  .big { width:100%; height:54px; border:none; border-radius:14px; background:var(--main); color:#fff; font-size:17px; font-weight:bold; font-family:inherit; }
-  .big.alt { background:#fff; color:var(--deep); border:2px solid var(--main); }
+  .card .info strong { font-size:15px; }
+  .card .info span { font-size:12px; color:var(--muted); }
+  .tagp { font-size:11px; font-weight:bold; padding:4px 8px; border-radius:8px; white-space:nowrap; flex:none; }
+  .tagp.pend { background:#FFE7C2; color:#7A4A0C; } .tagp.ok { background:#E3EEDA; color:var(--deep); }
+  .hero { width:100%; border:none; border-radius:16px; background:var(--main); color:#fff; padding:14px 16px; display:flex; align-items:center; gap:14px; text-align:left; margin-bottom:14px; }
+  .hero .ring { width:50px; height:50px; border-radius:50%; border:3px solid #fff; display:flex; align-items:center; justify-content:center; flex:none; }
+  .hero small { font-size:11px; color:#CFE5BF; letter-spacing:.4px; } .hero strong { font-size:17px; } .hero span { font-size:12px; color:#CFE5BF; }
+  .hero div.tx { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .filters { display:flex; gap:6px; overflow-x:auto; padding:10px 0 12px; scrollbar-width:none; }
+  .filters::-webkit-scrollbar { display:none; }
+  .fchip { height:32px; padding:0 12px; border-radius:16px; border:1px solid #C9D3C4; background:#fff; color:var(--ink); font-size:13px; white-space:nowrap; flex:none; }
+  .fchip.on { background:var(--main); color:#fff; border-color:var(--main); }
+  .big { width:100%; min-height:52px; border:none; border-radius:14px; background:var(--main); color:#fff; font-size:16px; font-weight:bold; }
+  .big.alt { background:#fff; color:var(--main); border:2px solid var(--main); }
+  .dark .big.alt { background:transparent; color:#fff; border:1px solid #4F7A5D; }
   .big:disabled { opacity:.5; }
-  label.f { display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; }
-  input.txt, select, textarea { width:100%; min-height:48px; border-radius:10px; border:2px solid var(--line); padding:0 12px; font-size:17px; font-family:inherit; color:var(--ink); background:#fff; }
-  textarea { padding:10px 12px; min-height:140px; font-size:15px; line-height:1.4; }
+  label.f { display:block; font-size:13px; color:var(--muted); margin:12px 0 6px; }
+  .dark label.f { color:#CFE5BF; }
+  input.txt, select, textarea { width:100%; min-height:46px; border-radius:10px; border:2px solid var(--line); padding:0 12px; font-size:16px; font-family:inherit; color:var(--ink); background:#fff; }
+  textarea { padding:10px 12px; min-height:90px; font-size:15px; line-height:1.4; }
   input.txt:focus, select:focus, textarea:focus { outline:none; border-color:var(--main); }
-  .empty { text-align:center; color:var(--muted); padding:40px 10px; font-size:15px; line-height:1.5; }
+  .empty { text-align:center; color:var(--muted); padding:30px 10px; font-size:15px; line-height:1.5; }
   .muted { color:var(--muted); font-size:13px; line-height:1.45; }
-  h2 { font-size:18px; margin:4px 0 12px; }
+  h2 { font-size:18px; margin:4px 0 10px; }
+  .row2 { display:flex; gap:8px; } .row2 > * { flex:1; }
 
   /* Captura */
-  #s-capture { background:#0E1A13; color:#fff; min-height:100vh; }
-  #s-capture main { padding:12px 16px 24px; }
   .gps { background:#16261C; border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; }
   .gps .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .acc { padding:5px 10px; border-radius:8px; font-size:13px; font-weight:bold; background:#555; }
+  .acc { padding:5px 10px; border-radius:8px; font-size:13px; font-weight:bold; background:#555; white-space:nowrap; }
   .acc.ok { background:var(--main); } .acc.mid { background:#B7791F; } .acc.bad { background:#9B2C2C; }
-  .utm { font-size:20px; font-weight:bold; letter-spacing:.2px; }
+  .utm { font-size:20px; font-weight:bold; }
   .ll { font-size:13px; color:#CFE5BF; }
-  #s-capture label.f { color:#CFE5BF; }
+  .compass { display:flex; align-items:center; gap:10px; font-size:14px; color:#CFE5BF; }
+  .compass button { height:32px; padding:0 10px; border-radius:8px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:13px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-  .chip { height:34px; padding:0 12px; border-radius:17px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:14px; font-family:inherit; }
-  .shoot { display:flex; align-items:center; justify-content:space-between; margin-top:22px; }
+  .chip { height:34px; padding:0 12px; border-radius:17px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:14px; }
+  .tools { display:flex; gap:8px; margin-top:16px; }
+  .tools button { flex:1; height:46px; border-radius:12px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:14px; font-weight:bold; }
+  .shoot { display:flex; align-items:center; justify-content:space-between; margin-top:18px; }
   .shutter { width:84px; height:84px; border-radius:50%; border:5px solid #fff; background:var(--main); display:flex; align-items:center; justify-content:center; }
   .shutter:active { background:var(--deep); }
-  .side { width:56px; height:56px; border-radius:12px; border:none; background:var(--light); color:var(--deep); font-weight:bold; font-size:16px; font-family:inherit; }
-  .side.ghost { background:transparent; border:1px solid #4F7A5D; color:#fff; }
-  .toast { position:fixed; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom) + 20px); background:var(--deep); color:#fff; padding:14px 16px; border-radius:12px; font-size:15px; box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:50; display:none; }
+  .side { width:56px; height:56px; border-radius:12px; border:none; background:var(--light); color:var(--deep); font-weight:bold; font-size:15px; }
+  .side.ghost { background:transparent; border:1px solid #4F7A5D; color:#fff; font-size:13px; }
+  .toast { position:fixed; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom) + 20px); background:var(--deep); color:#fff; padding:14px 16px; border-radius:12px; font-size:15px; box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:60; display:none; }
   .toast.on { display:block; }
   .lastshot { display:flex; gap:10px; align-items:center; margin-top:16px; background:#16261C; border-radius:12px; padding:8px; }
   .lastshot img { width:56px; height:56px; object-fit:cover; border-radius:8px; }
@@ -68,27 +86,58 @@
 
   /* Galería */
   .grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
-  .thumb { position:relative; aspect-ratio:1; border-radius:6px; overflow:hidden; background:#ddd; border:none; padding:0; }
+  .thumb { position:relative; aspect-ratio:1; border-radius:6px; overflow:hidden; background:#E3EEDA; border:none; padding:0; color:var(--deep); }
   .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .thumb b { position:absolute; left:4px; bottom:4px; background:var(--deep); color:#fff; font-size:11px; padding:2px 5px; border-radius:4px; }
+  .thumb b.warn { background:#9B2C2C; }
   .thumb i { position:absolute; left:0; right:0; top:0; background:rgba(0,0,0,.55); color:#fff; font-style:normal; font-size:10px; padding:3px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; }
+  .thumb .big-l { font-size:28px; font-weight:bold; display:flex; align-items:center; justify-content:center; height:100%; }
+  .olist .it { display:flex; align-items:center; gap:10px; background:#fff; border-radius:10px; padding:8px; margin-bottom:8px; box-shadow:0 1px 2px rgba(26,71,49,.12); }
+  .olist .ph { width:52px; height:52px; border-radius:6px; object-fit:cover; background:#E3EEDA; display:flex; align-items:center; justify-content:center; font-weight:bold; color:var(--main); flex:none; }
+  .olist .tx { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .olist .tx strong { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .olist .tx span { font-size:12px; color:var(--muted); }
+  .olist .mv { width:40px; height:40px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--deep); font-size:18px; flex:none; }
+  .olist .mv:disabled { opacity:.3; }
 
   /* Modal */
   .modal { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:40; display:none; align-items:flex-end; }
   .modal.on { display:flex; }
   .sheet { background:#fff; width:100%; max-height:92vh; overflow:auto; border-radius:18px 18px 0 0; padding:16px 16px calc(env(safe-area-inset-bottom) + 20px); }
-  .sheet img { width:100%; max-height:42vh; object-fit:contain; background:#111; border-radius:10px; }
-  .rowbtn { display:flex; gap:8px; margin-top:14px; }
+  .sheet img { width:100%; max-height:38vh; object-fit:contain; background:#111; border-radius:10px; }
+  .rowbtn { display:flex; gap:8px; margin-top:12px; }
   .rowbtn .big { flex:1; }
-  .danger { width:54px; height:54px; border-radius:14px; border:1px solid var(--line); background:#fff; color:#8A2C1E; flex:none; }
+  .danger { width:52px; height:52px; border-radius:14px; border:1px solid var(--line); background:#fff; color:#8A2C1E; flex:none; }
   .kv { font-size:13px; color:var(--muted); line-height:1.6; margin-top:10px; }
-
-  /* Exportar */
-  .opt { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; width:100%; text-align:left; font-family:inherit; color:var(--ink); display:flex; flex-direction:column; gap:6px; }
-  .opt strong { font-size:16px; color:var(--main); }
-  .opt span { font-size:13px; line-height:1.45; color:#3E4E43; }
+  .minibtn { height:38px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--deep); font-size:13px; font-weight:bold; }
   .check { display:flex; align-items:center; gap:10px; font-size:15px; padding:8px 0; }
   .check input { width:22px; height:22px; accent-color:var(--main); flex:none; }
+
+  /* Anotar */
+  #an-wrap { position:relative; margin:4px 12px 0; touch-action:none; }
+  #an-img { width:100%; display:block; border-radius:10px; }
+  #an-cv { position:absolute; inset:0; width:100%; height:100%; }
+  .antools { display:flex; gap:8px; justify-content:center; margin:14px 12px 0; flex-wrap:wrap; }
+  .antools button { min-width:62px; height:52px; border-radius:12px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:13px; padding:0 10px; }
+  .antools button.on { border:2px solid var(--light); background:#16261C; }
+  .dot { width:24px; height:24px; border-radius:50%; display:inline-block; vertical-align:middle; }
+
+  /* Medir */
+  #me-svg { width:100%; height:260px; background:#E3EEDA; border-radius:14px; display:block; }
+  .stats { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:12px; }
+  .stat { background:#fff; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:4px; }
+  .stat span { font-size:12px; color:var(--muted); } .stat strong { font-size:22px; }
+
+  /* Exportar */
+  .opt { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; width:100%; text-align:left; color:var(--ink); display:flex; flex-direction:column; gap:5px; }
+  .opt.main { border:2px solid var(--main); }
+  .opt strong { font-size:16px; color:var(--main); }
+  .opt span { font-size:13px; line-height:1.45; color:#3E4E43; }
+  .box { background:#E3EEDA; border-radius:12px; padding:10px 14px; margin-bottom:10px; }
+  .box strong { font-size:14px; color:var(--deep); }
+  .seg { display:flex; gap:6px; margin-top:6px; }
+  .seg button { height:34px; min-width:44px; padding:0 12px; border-radius:17px; border:1px solid #C9D3C4; background:#fff; font-size:13px; }
+  .seg button.on { background:var(--main); color:#fff; border-color:var(--main); }
   .warn { background:#FFF4E0; color:#6B4510; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.45; margin-top:12px; }
   .ready { background:#E3EEDA; border-radius:14px; padding:16px; margin-top:12px; display:none; }
   .ready.on { display:block; }
@@ -97,63 +146,88 @@
 </head>
 <body>
 
-<!-- ============ PROYECTOS ============ -->
+<!-- ============ INICIO ============ -->
 <section class="screen on" id="s-projects">
   <header class="bar">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A9D08E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-    <div class="t"><h1>FOTO-Chimo</h1><span>Fotos de campo georreferenciadas</span></div>
-    <button class="iconbtn" id="btn-settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#1A4731"/><circle cx="15" cy="12" r="2" fill="#1A4731"/><circle cx="8" cy="18" r="2" fill="#1A4731"/></svg></button>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A9D08E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:6px"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <h1>FOTO-Chimo</h1>
+    <button class="iconbtn" data-go="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#1A4731"/><circle cx="15" cy="12" r="2" fill="#1A4731"/><circle cx="8" cy="18" r="2" fill="#1A4731"/></svg></button>
   </header>
   <main>
-    <h2>Proyectos</h2>
+    <button class="hero" id="hero" style="display:none">
+      <div class="ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+      <div class="tx"><small>SEGUIR CON EL ÚLTIMO</small><strong id="hero-name"></strong><span id="hero-sub"></span></div>
+    </button>
+    <label for="q" class="f" style="margin-top:0">Buscar</label>
+    <input class="txt" id="q" placeholder="Proyecto, municipio, titular o expediente" autocomplete="off" type="search">
+    <div class="filters" id="filters"></div>
     <div id="project-list"></div>
-    <button class="big" id="btn-new">+ Nuevo proyecto</button>
+    <button class="big alt" id="btn-new" style="margin-top:6px">+ Nuevo proyecto</button>
+    <p class="muted" style="margin-top:12px">Mantén pulsado un proyecto para editar su ficha o borrarlo.</p>
   </main>
 </section>
 
-<!-- ============ NUEVO PROYECTO ============ -->
-<section class="screen" id="s-new">
+<!-- ============ FICHA DEL PROYECTO ============ -->
+<section class="screen" id="s-ficha">
   <header class="bar">
-    <button class="iconbtn" data-go="projects" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="t"><strong>Nuevo proyecto</strong></div>
+    <button class="iconbtn" id="fi-back" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong id="fi-title">Nuevo proyecto</strong><span>Ficha del proyecto</span></div>
   </header>
   <main>
-    <label class="f" for="np-name">Nombre del proyecto</label>
-    <input class="txt" id="np-name" placeholder="Ej.: NZ Granja escuela Los Almendros" autocomplete="off">
-    <label class="f" for="np-type">Tipo</label>
-    <select id="np-type"></select>
-    <div style="height:20px"></div>
-    <button class="big" id="np-create">Crear y empezar a fotografiar</button>
+    <label class="f" for="fi-name">Nombre del proyecto *</label>
+    <input class="txt" id="fi-name" placeholder="Ej.: NZ Granja escuela Los Almendros" autocomplete="off">
+    <label class="f" for="fi-type">Tipo</label>
+    <select id="fi-type"></select>
+    <label class="f" for="fi-mun">Municipio</label>
+    <input class="txt" id="fi-mun" autocomplete="off">
+    <label class="f" for="fi-tit">Titular</label>
+    <input class="txt" id="fi-tit" autocomplete="off">
+    <label class="f" for="fi-exp">Nº de expediente / REGA / coto</label>
+    <input class="txt" id="fi-exp" autocomplete="off">
+    <label class="f" for="fi-notes">Notas</label>
+    <textarea id="fi-notes"></textarea>
+    <p class="muted">Estos datos van a la portada del Word, al listado CSV y a las propiedades de las fotos. No aparecen en el cajetín.</p>
+    <button class="big" id="fi-save">Guardar</button>
+    <div style="height:10px"></div>
+    <button class="big alt" id="fi-del" style="color:#8A2C1E;border-color:#C9A39C;display:none">Borrar proyecto</button>
   </main>
 </section>
 
 <!-- ============ CAPTURA ============ -->
-<section class="screen" id="s-capture">
-  <header class="bar" style="background:#0E1A13">
+<section class="screen dark" id="s-capture">
+  <header class="bar">
     <button class="iconbtn" data-go="projects" aria-label="Volver a proyectos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="t"><strong id="cap-title">Proyecto</strong><span id="cap-next">Siguiente foto: nº 001</span></div>
   </header>
-  <main>
+  <main style="padding-top:6px">
     <div class="gps">
       <div class="row"><span style="font-size:12px;color:#CFE5BF">UTM ETRS89 · H<span id="cap-zone">30</span></span><span class="acc" id="cap-acc">Buscando GPS…</span></div>
       <div class="utm" id="cap-utm">X — · Y —</div>
-      <div class="ll" id="cap-ll">Esperando posición</div>
+      <div class="ll" id="cap-ll">Esperando posición. Sin GPS la foto se hace igual, sin cajetín.</div>
+      <div class="compass" id="cap-compass">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#4F7A5D" stroke-width="2"/><path id="cap-needle" d="M15 4 L18.5 15 L15 13 L11.5 15 Z" fill="#A9D08E"/></svg>
+        <span id="cap-head">Orientación: —</span>
+        <button id="cap-compass-on">Activar brújula</button>
+      </div>
     </div>
 
-    <label class="f" for="cap-desc">Descripción de la foto (teclea o dicta con el micrófono del teclado)</label>
+    <label class="f" for="cap-desc">Descripción (teclea o dicta con el micrófono del teclado)</label>
     <input class="txt" id="cap-desc" list="hist" placeholder="Ej.: fachada derecha" autocomplete="off" enterkeyhint="done">
     <datalist id="hist"></datalist>
     <div class="chips" id="cap-chips"></div>
 
+    <div class="tools">
+      <button id="cap-point">Marcar punto sin foto</button>
+      <button id="cap-measure">Medir</button>
+    </div>
+
     <div class="shoot">
       <button class="side" id="cap-gallery" aria-label="Ver fotos del proyecto">0</button>
-      <label class="shutter" aria-label="Hacer foto">
+      <label class="shutter" id="cap-shutter" aria-label="Hacer foto">
         <input type="file" id="cap-file" accept="image/*" capture="environment" style="display:none">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
       </label>
-      <button class="side ghost" id="cap-export" aria-label="Exportar">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 15v5h14v-5"/></svg>
-      </button>
+      <button class="side ghost" id="cap-ficha">Ficha</button>
     </div>
     <div class="lastshot" id="cap-last" style="display:none"><img id="cap-last-img" alt=""><span id="cap-last-txt"></span></div>
   </main>
@@ -167,8 +241,58 @@
     <button class="pill" data-go="export">Exportar</button>
   </header>
   <main>
-    <p class="muted" style="margin:0 0 10px">Toca una foto para ver sus datos o corregir la descripción.</p>
+    <div class="seg" style="margin:0 0 12px">
+      <button id="gal-mode-grid" class="on">Cuadrícula</button>
+      <button id="gal-mode-order">Ordenar</button>
+    </div>
+    <p class="muted" id="gal-hint" style="margin:0 0 10px">Toca una foto para ver sus datos, corregir la descripción o señalar con flecha o círculo.</p>
     <div class="grid" id="gal-grid"></div>
+    <div class="olist" id="gal-list" style="display:none"></div>
+  </main>
+</section>
+
+<!-- ============ ANOTAR ============ -->
+<section class="screen dark" id="s-annotate">
+  <header class="bar">
+    <button class="iconbtn" id="an-back" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong id="an-title">Señalar</strong><span>Arrastra el dedo sobre la foto</span></div>
+  </header>
+  <div id="an-wrap"><img id="an-img" alt="Foto para señalar"><canvas id="an-cv"></canvas></div>
+  <div class="antools">
+    <button id="an-arrow" class="on">Flecha</button>
+    <button id="an-circle">Círculo</button>
+    <button id="an-red" class="on" aria-label="Color rojo"><span class="dot" style="background:#E53935;border:2px solid #fff"></span></button>
+    <button id="an-yellow" aria-label="Color amarillo"><span class="dot" style="background:#FDD835"></span></button>
+    <button id="an-undo">Deshacer</button>
+  </div>
+  <main>
+    <p class="muted" style="color:#CFE5BF;margin-top:0">La foto original se conserva sin marcas. Al exportar eliges si salen o no.</p>
+    <button class="big" id="an-save">Guardar marcas</button>
+  </main>
+</section>
+
+<!-- ============ MEDIR ============ -->
+<section class="screen" id="s-measure">
+  <header class="bar">
+    <button class="iconbtn" id="me-back" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong>Medir con GPS</strong><span id="me-gps">Recorre el perímetro o la línea</span></div>
+  </header>
+  <main>
+    <svg id="me-svg" viewBox="0 0 360 260" role="img" aria-label="Croquis de los puntos medidos"></svg>
+    <div class="stats">
+      <div class="stat"><span id="me-l1">Longitud / perímetro</span><strong id="me-len">0 m</strong></div>
+      <div class="stat"><span>Superficie</span><strong id="me-area">—</strong></div>
+    </div>
+    <div class="warn">Estimación GPS (±5 m o más por punto). Orientativa: no sustituye a una medición topográfica ni al SIGPAC.</div>
+    <label class="f" for="me-name">Nombre de la medida</label>
+    <input class="txt" id="me-name" placeholder="Ej.: perímetro parcela norte" autocomplete="off">
+    <label class="check"><input type="checkbox" id="me-closed" checked> Cerrar el recorrido (superficie)</label>
+    <div class="row2" style="margin-top:6px">
+      <button class="big" id="me-add">+ Punto aquí</button>
+      <button class="big alt" id="me-undo" style="flex:0 0 110px">Quitar último</button>
+    </div>
+    <div style="height:10px"></div>
+    <button class="big alt" id="me-save">Terminar y guardar</button>
   </main>
 </section>
 
@@ -179,16 +303,27 @@
     <div class="t"><strong>Exportar proyecto</strong><span id="exp-sub"></span></div>
   </header>
   <main>
-    <button class="opt" id="exp-zip"><strong>Paquete del proyecto (.zip)</strong><span>Fotos con cajetín, listado CSV para Excel y mapa KML para Google Earth o QGIS. Lo guardas en Archivos, iCloud o Drive, o lo mandas por correo.</span></button>
-    <button class="opt" id="exp-photos"><strong>Guardar en Fotos</strong><span>Prepara las fotos con cajetín y abre el menú Compartir. Pulsa «Guardar imágenes» para pasarlas al carrete.</span></button>
-    <button class="opt" id="exp-csv"><strong>Solo el listado (CSV)</strong><span>Relación de fotos con descripción y coordenadas.</span></button>
-    <label class="check"><input type="checkbox" id="exp-orig"> Incluir también las fotos originales, sin cajetín</label>
+    <div class="box">
+      <strong>Cómo salen las fotos</strong>
+      <label class="check"><input type="checkbox" id="exp-box" checked> Con cajetín de coordenadas</label>
+      <label class="check"><input type="checkbox" id="exp-marks" checked> Con flechas y círculos</label>
+      <label class="check"><input type="checkbox" id="exp-orig"> Añadir también las originales limpias (solo ZIP)</label>
+      <span class="muted">Las fotos marcadas «sin cajetín» o sin posición GPS salen siempre sin él.</span>
+    </div>
+    <div class="box">
+      <strong>Word: fotos por página</strong>
+      <div class="seg" id="exp-per"><button data-n="1">1</button><button data-n="2" class="on">2</button><button data-n="4">4</button></div>
+    </div>
+    <button class="opt main" id="exp-word"><strong>Informe Word (.docx)</strong><span>Portada con la ficha, fotos con su pie (descripción, coordenadas, fecha y orientación) y tablas de puntos y medidas.</span></button>
+    <button class="opt" id="exp-zip"><strong>Paquete completo (.zip)</strong><span>Fotos, Word, listado CSV y mapa KML (fotos, puntos y medidas) para Google Earth o QGIS.</span></button>
+    <button class="opt" id="exp-photos"><strong>Guardar en Fotos</strong><span>Prepara las fotos y abre el menú Compartir. Pulsa «Guardar imágenes».</span></button>
+    <button class="opt" id="exp-csv"><strong>Solo el listado (CSV)</strong><span>Relación de fotos, puntos y medidas.</span></button>
     <div class="progress" id="exp-progress"></div>
     <div class="ready" id="exp-ready">
       <p style="margin:0 0 12px;font-size:15px" id="exp-ready-txt">Listo.</p>
       <button class="big" id="exp-share">Compartir / guardar</button>
     </div>
-    <div class="warn">Exporta al terminar cada visita. iOS puede borrar los datos de la app si pasa mucho tiempo sin abrirla.</div>
+    <div class="warn">Exporta al terminar cada visita. iOS puede borrar los datos de la app si pasa mucho tiempo sin abrirla. Haz también copias de seguridad desde Ajustes.</div>
   </main>
 </section>
 
@@ -199,36 +334,76 @@
     <div class="t"><strong>Ajustes</strong></div>
   </header>
   <main>
+    <h2>Copia de seguridad</h2>
+    <p class="muted" style="margin-top:0">Un único archivo con todos los proyectos, fotos, marcas, puntos y medidas. Guárdalo en iCloud o Drive.</p>
+    <button class="big" id="bk-make">Hacer copia de seguridad</button>
+    <div class="progress" id="bk-progress"></div>
+    <div class="ready" id="bk-ready"><p style="margin:0 0 12px" id="bk-ready-txt"></p><button class="big" id="bk-share">Guardar copia</button></div>
+    <label class="big alt" style="display:flex;align-items:center;justify-content:center;margin-top:10px">Restaurar una copia
+      <input type="file" id="bk-restore" accept=".zip,application/zip" style="display:none">
+    </label>
+    <p class="muted">Restaurar añade los proyectos de la copia a los que ya tienes; no borra nada.</p>
+
+    <h2 style="margin-top:24px">Cajetín y coordenadas</h2>
     <label class="check"><input type="checkbox" id="set-desc"> Mostrar la descripción dentro del cajetín</label>
     <label class="f" for="set-zone">Huso UTM</label>
     <select id="set-zone">
       <option value="30">Siempre huso 30 (recomendado en la Comunitat Valenciana)</option>
       <option value="auto">Automático según la longitud</option>
     </select>
-    <label class="f" for="set-type">Etiquetas rápidas del tipo de proyecto</label>
+
+    <h2 style="margin-top:24px">Etiquetas rápidas</h2>
+    <label class="f" for="set-type">Tipo de proyecto</label>
     <select id="set-type"></select>
     <label class="f" for="set-tags">Una etiqueta por línea</label>
-    <textarea id="set-tags"></textarea>
+    <textarea id="set-tags" style="min-height:160px"></textarea>
     <div style="height:12px"></div>
     <button class="big" id="set-save">Guardar ajustes</button>
-    <div style="height:12px"></div>
+    <div style="height:10px"></div>
     <button class="big alt" id="set-clearhist">Borrar las descripciones aprendidas</button>
-    <p class="muted" style="margin-top:18px">FOTO-Chimo v1.0 · Los datos se guardan solo en este iPhone.</p>
+    <p class="muted" style="margin-top:18px">FOTO-Chimo v1.1 · Los datos se guardan solo en este iPhone.</p>
   </main>
 </section>
 
-<!-- ============ FICHA DE FOTO ============ -->
-<div class="modal" id="m-photo">
+<!-- ============ FICHA DE FOTO / PUNTO / MEDIDA ============ -->
+<div class="modal" id="m-item">
   <div class="sheet">
-    <img id="mp-img" alt="Foto seleccionada">
-    <h2 style="margin-top:12px" id="mp-title">Foto</h2>
-    <label class="f" for="mp-desc" style="margin-top:4px">Descripción</label>
-    <input class="txt" id="mp-desc" list="hist" autocomplete="off" enterkeyhint="done">
-    <div class="kv" id="mp-kv"></div>
+    <img id="mi-img" alt="Foto seleccionada">
+    <h2 style="margin-top:12px" id="mi-title">Foto</h2>
+    <label class="f" for="mi-desc" style="margin-top:4px" id="mi-desc-l">Descripción</label>
+    <input class="txt" id="mi-desc" list="hist" autocomplete="off" enterkeyhint="done">
+    <div class="kv" id="mi-kv"></div>
+    <div id="mi-photo-opts">
+      <label class="check"><input type="checkbox" id="mi-nobox"> Esta foto va siempre sin cajetín</label>
+      <div class="row2">
+        <button class="minibtn" id="mi-annotate">Flecha / círculo</button>
+        <button class="minibtn" id="mi-pos">Asignar posición</button>
+      </div>
+    </div>
+    <div id="mi-posbox" style="display:none;margin-top:10px;background:#F4F7F2;border-radius:12px;padding:12px">
+      <button class="minibtn" id="mi-pos-prev" style="width:100%">Copiar la posición de la foto anterior con GPS</button>
+      <p class="muted" style="margin:10px 0 4px">O teclea las coordenadas UTM ETRS89 (huso 30):</p>
+      <div class="row2"><input class="txt" id="mi-x" inputmode="numeric" placeholder="X (ej. 670192)"><input class="txt" id="mi-y" inputmode="numeric" placeholder="Y (ej. 4417611)"></div>
+      <button class="minibtn" id="mi-pos-utm" style="width:100%;margin-top:8px">Aplicar coordenadas</button>
+    </div>
     <div class="rowbtn">
-      <button class="big alt" id="mp-close">Cerrar</button>
-      <button class="big" id="mp-save">Guardar</button>
-      <button class="danger" id="mp-del" aria-label="Borrar foto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      <button class="big alt" id="mi-close">Cerrar</button>
+      <button class="big" id="mi-save">Guardar</button>
+      <button class="danger" id="mi-del" aria-label="Borrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NUEVO PUNTO ============ -->
+<div class="modal" id="m-point">
+  <div class="sheet">
+    <h2>Marcar punto sin foto</h2>
+    <div class="kv" id="mp-kv" style="margin-top:0"></div>
+    <label class="f" for="mp-note">Nota del punto</label>
+    <input class="txt" id="mp-note" list="hist" placeholder="Ej.: mojón esquina norte" autocomplete="off" enterkeyhint="done">
+    <div class="rowbtn">
+      <button class="big alt" id="mp-cancel">Cancelar</button>
+      <button class="big" id="mp-save">Guardar punto</button>
     </div>
   </div>
 </div>
@@ -239,18 +414,26 @@
 'use strict';
 /* ================= CONFIGURACIÓN ================= */
 const TYPES = {
-  nz:   { name: 'Núcleo zoológico', abbr: 'NZ', color: '#106A1B',
+  nz:   { name: 'Núcleo zoológico', short: 'NZ', abbr: 'NZ', color: '#106A1B',
           tags: ['Fachada principal','Fachada derecha','Fachada izquierda','Fachada posterior','Acceso','Instalaciones','Alojamientos','Vallado perimetral','Bebederos','Comederos','Zona de aislamiento','Estercolero','Almacén de pienso','Vado sanitario','Contenedor de cadáveres'] },
-  coto: { name: 'Coto de caza', abbr: 'CC', color: '#1A4731',
+  coto: { name: 'Coto de caza', short: 'Cotos', abbr: 'CC', color: '#1A4731',
           tags: ['Comedero','Bebedero','Majano','Señalización','Cultivo para caza','Zona de reserva','Vallado','Puesto','Charca','Muladar','Vista general'] },
-  finca:{ name: 'Finca / explotación', abbr: 'FI', color: '#5B7F3A',
+  rega: { name: 'Explotación ganadera (REGA)', short: 'REGA', abbr: 'RG', color: '#2E5E3E',
+          tags: ['Vista general','Cartel código REGA','Naves','Alojamientos','Animales','Vado sanitario','Pediluvio','Vallado perimetral','Estercolero','Balsa de purines','Contenedor de cadáveres','Silos','Comederos','Bebederos','Almacén'] },
+  su:   { name: 'Solicitud única (PAC)', short: 'SU', abbr: 'SU', color: '#3F7A2B',
+          tags: ['Recinto','Cultivo','Pasto','Animales pastando','Lindero','Árboles','Elemento del paisaje','Superficie no agraria','Labor realizada','Vista general'] },
+  rec:  { name: 'Preparación de recurso', short: 'Recursos', abbr: 'RE', color: '#6B5B2A',
+          tags: ['Estado del recinto','Cultivo','Pasto','Acceso','Lindero','Infraestructura','Elemento discutido','Detalle','Vista general'] },
+  finca:{ name: 'Finca / explotación', short: 'Fincas', abbr: 'FI', color: '#5B7F3A',
           tags: ['Vista general','Parcela','Cultivo','Nave','Maquinaria','Balsa','Riego','Camino de acceso','Lindero'] },
-  val:  { name: 'Valoración', abbr: 'VA', color: '#7A8F2E',
+  val:  { name: 'Valoración', short: 'Valoraciones', abbr: 'VA', color: '#7A8F2E',
           tags: ['Vista general','Daño','Detalle del daño','Cultivo afectado','Infraestructura','Muro','Camino','Maquinaria'] },
-  otro: { name: 'Otro', abbr: '··', color: '#4A5A4F', tags: ['Vista general','Detalle','Acceso'] }
+  tas:  { name: 'Tasación', short: 'Tasaciones', abbr: 'TA', color: '#55702F',
+          tags: ['Vista general','Fachada','Nave','Interior','Instalaciones','Maquinaria','Cultivo','Plantación','Riego','Estado de conservación','Detalle'] },
+  otro: { name: 'Otro', short: 'Otros', abbr: '··', color: '#4A5A4F', tags: ['Vista general','Detalle','Acceso'] }
 };
 
-/* ================= BASE DE DATOS (IndexedDB) ================= */
+/* ================= BASE DE DATOS ================= */
 let db;
 function openDB() {
   return new Promise((res, rej) => {
@@ -278,47 +461,75 @@ function tx(store, mode, fn) {
     t.onabort = () => rej(t.error);
   });
 }
-const dbGet    = (st, k)    => tx(st, 'readonly',  s => s.get(k));
-const dbPut    = (st, v, k) => tx(st, 'readwrite', s => k === undefined ? s.put(v) : s.put(v, k));
-const dbDel    = (st, k)    => tx(st, 'readwrite', s => s.delete(k));
-const dbAll    = (st)       => tx(st, 'readonly',  s => s.getAll());
-const photosOf = (pid)      => tx('photos', 'readonly', s => s.index('project').getAll(pid));
+const dbGet = (st, k) => tx(st, 'readonly', s => s.get(k));
+const dbPut = (st, v, k) => tx(st, 'readwrite', s => k === undefined ? s.put(v) : s.put(v, k));
+const dbDel = (st, k) => tx(st, 'readwrite', s => s.delete(k));
+const dbAll = (st) => tx(st, 'readonly', s => s.getAll());
+const itemsOf = (pid) => tx('photos', 'readonly', s => s.index('project').getAll(pid));
+// Elementos de un proyecto en el orden del informe
+async function orderedItems(pid) {
+  const l = await itemsOf(pid);
+  l.forEach(i => { if (!i.kind) i.kind = 'photo'; if (i.ord === undefined) i.ord = i.ts; });
+  return l.sort((a, b) => a.ord - b.ord || a.ts - b.ts);
+}
 
 /* ================= ESTADO ================= */
 let settings = { descInBox: false, zone: '30', tags: {} };
-let history = {};          // descripción -> nº de usos
-let current = null;        // proyecto abierto
-let fix = null;            // última posición GPS
-let watchId = null;
-let editing = null;        // foto abierta en la ficha
-let prepared = null;       // archivos preparados para compartir
-const urls = [];           // object URLs a liberar
+let history = {};
+let current = null;
+let fix = null, watchId = null;
+let heading = null, compassOn = false;
+let shot = null;              // posición y orientación en el momento de pulsar el disparador
+let editing = null;
+let prepared = null, bkPrepared = null;
+let fichaMode = null;         // 'new' | 'edit'
+let fichaReturn = 'projects';
+let filterType = 'all';
+let galMode = 'grid';
+let perPage = 2;
+const urls = [];
 
 const $ = (id) => document.getElementById(id);
 function toast(msg, ms = 2600) {
   const t = $('toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms);
 }
-function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function pad3(n) { return String(n).padStart(3, '0'); }
-function tagsFor(type) { return settings.tags[type] || TYPES[type].tags; }
+function tagsFor(type) { return settings.tags[type] || (TYPES[type] || TYPES.otro).tags; }
+function typeOf(p) { return TYPES[p.type] || TYPES.otro; }
+function freeUrls() { urls.splice(0).forEach(u => URL.revokeObjectURL(u)); }
+function objUrl(b) { const u = URL.createObjectURL(b); urls.push(u); return u; }
 
-/* ================= COORDENADAS UTM (ETRS89 ≈ WGS84, GRS80) ================= */
+/* ================= COORDENADAS ================= */
+const A_ = 6378137.0, F_ = 1 / 298.257222101, E2 = F_ * (2 - F_), K0 = 0.9996;
 function toUTM(lat, lon, forceZone) {
   const zone = forceZone || Math.floor((lon + 180) / 6) + 1;
-  const a = 6378137.0, f = 1 / 298.257222101, e2 = f * (2 - f), k0 = 0.9996;
   const l0 = (zone * 6 - 183) * Math.PI / 180, p = lat * Math.PI / 180, l = lon * Math.PI / 180;
-  const N = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2), T = Math.tan(p) ** 2;
-  const ep = e2 / (1 - e2), C = ep * Math.cos(p) ** 2, A = Math.cos(p) * (l - l0);
-  const e4 = e2 * e2, e6 = e4 * e2;
-  const M = a * ((1 - e2/4 - 3*e4/64 - 5*e6/256) * p - (3*e2/8 + 3*e4/32 + 45*e6/1024) * Math.sin(2*p)
+  const N = A_ / Math.sqrt(1 - E2 * Math.sin(p) ** 2), T = Math.tan(p) ** 2;
+  const ep = E2 / (1 - E2), C = ep * Math.cos(p) ** 2, A = Math.cos(p) * (l - l0);
+  const e4 = E2 * E2, e6 = e4 * E2;
+  const M = A_ * ((1 - E2/4 - 3*e4/64 - 5*e6/256) * p - (3*E2/8 + 3*e4/32 + 45*e6/1024) * Math.sin(2*p)
           + (15*e4/256 + 45*e6/1024) * Math.sin(4*p) - (35*e6/3072) * Math.sin(6*p));
-  const x = k0 * N * (A + (1 - T + C) * A**3 / 6 + (5 - 18*T + T*T + 72*C - 58*ep) * A**5 / 120) + 500000;
-  let y = k0 * (M + N * Math.tan(p) * (A*A/2 + (5 - T + 9*C + 4*C*C) * A**4 / 24 + (61 - 58*T + T*T + 600*C - 330*ep) * A**6 / 720));
+  const x = K0 * N * (A + (1 - T + C) * A**3 / 6 + (5 - 18*T + T*T + 72*C - 58*ep) * A**5 / 120) + 500000;
+  let y = K0 * (M + N * Math.tan(p) * (A*A/2 + (5 - T + 9*C + 4*C*C) * A**4 / 24 + (61 - 58*T + T*T + 600*C - 330*ep) * A**6 / 720));
   if (lat < 0) y += 10000000;
-  return { x: Math.round(x), y: Math.round(y), zone };
+  return { x: Math.round(x), y: Math.round(y), xf: x, yf: y, zone };
+}
+function fromUTM(x, y, zone) {   // hemisferio norte
+  const e1 = (1 - Math.sqrt(1 - E2)) / (1 + Math.sqrt(1 - E2)), ep = E2 / (1 - E2);
+  const M = y / K0, mu = M / (A_ * (1 - E2/4 - 3*E2*E2/64 - 5*E2**3/256));
+  const p1 = mu + (3*e1/2 - 27*e1**3/32) * Math.sin(2*mu) + (21*e1*e1/16 - 55*e1**4/32) * Math.sin(4*mu)
+           + (151*e1**3/96) * Math.sin(6*mu) + (1097*e1**4/512) * Math.sin(8*mu);
+  const N1 = A_ / Math.sqrt(1 - E2 * Math.sin(p1)**2), T1 = Math.tan(p1)**2, C1 = ep * Math.cos(p1)**2;
+  const R1 = A_ * (1 - E2) / (1 - E2 * Math.sin(p1)**2) ** 1.5, D = (x - 500000) / (N1 * K0);
+  const lat = p1 - (N1 * Math.tan(p1) / R1) * (D*D/2 - (5 + 3*T1 + 10*C1 - 4*C1*C1 - 9*ep) * D**4/24
+            + (61 + 90*T1 + 298*C1 + 45*T1*T1 - 252*ep - 3*C1*C1) * D**6/720);
+  const lon = (D - (1 + 2*T1 + C1) * D**3/6 + (5 - 2*C1 + 28*T1 - 3*C1*C1 + 8*ep + 24*T1*T1) * D**5/120) / Math.cos(p1);
+  return { lat: lat * 180 / Math.PI, lon: (zone * 6 - 183) + lon * 180 / Math.PI };
 }
 function zoneSetting() { return settings.zone === 'auto' ? null : 30; }
+function utmOf(pos) { return toUTM(pos.lat, pos.lon, zoneSetting()); }
 function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 function fmtLL(lat, lon) {
   const f = (v) => Math.abs(v).toFixed(5).replace('.', ',');
@@ -326,80 +537,119 @@ function fmtLL(lat, lon) {
 }
 function fmtDate(ts) { const d = new Date(ts); return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; }
 function fmtTime(ts) { const d = new Date(ts); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+function cardinal(h) { return ['N','NE','E','SE','S','SO','O','NO'][Math.round(h / 45) % 8]; }
+function fmtHead(h) { return h === null || h === undefined ? '' : `${cardinal(h)} ${Math.round(h)}°`; }
+function fmtLen(m) { return m >= 1000 ? (m / 1000).toFixed(2).replace('.', ',') + ' km' : Math.round(m) + ' m'; }
+function fmtArea(m2) { return m2 >= 10000 ? (m2 / 10000).toFixed(2).replace('.', ',') + ' ha' : Math.round(m2) + ' m²'; }
 
 /* ================= NAVEGACIÓN ================= */
 function go(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
   $('s-' + name).classList.add('on');
   window.scrollTo(0, 0);
-  if (name === 'capture') startGPS(); else stopGPS();
+  if (name === 'capture' || name === 'measure') startGPS(); else stopGPS();
   if (name === 'projects') renderProjects();
   if (name === 'gallery') renderGallery();
   if (name === 'export') openExport();
   if (name === 'settings') openSettings();
+  if (name === 'capture') refreshCaptureInfo();
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
 
-/* ================= PROYECTOS ================= */
+/* ================= INICIO ================= */
+function pendingCount(p, items) { const e = p.exportedAt || 0; return items.filter(i => (i.mod || i.ts) > e).length; }
 async function renderProjects() {
-  const list = (await dbAll('projects')).sort((a, b) => (b.updated || 0) - (a.updated || 0));
-  const box = $('project-list');
-  if (!list.length) {
-    box.innerHTML = '<div class="empty">Todavía no hay proyectos.<br>Crea el primero con el botón de abajo.</div>';
-    return;
+  freeUrls();
+  const all = (await dbAll('projects')).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  // Seguir con el último
+  if (all.length) {
+    const p = all[0], n = (await itemsOf(p.id)).length;
+    $('hero').style.display = 'flex';
+    $('hero-name').textContent = p.name;
+    $('hero-sub').textContent = `${n} elemento${n === 1 ? '' : 's'} · ${fmtDate(p.updated)} ${fmtTime(p.updated)}`;
+    $('hero').onclick = () => openProject(p.id);
+  } else $('hero').style.display = 'none';
+  // Filtros por tipo presentes
+  const present = [...new Set(all.map(p => p.type))];
+  const f = $('filters'); f.innerHTML = '';
+  if (present.length > 1) {
+    [['all', 'Todos'], ...present.map(t => [t, (TYPES[t] || TYPES.otro).short])].forEach(([k, lab]) => {
+      const b = document.createElement('button'); b.className = 'fchip' + (filterType === k ? ' on' : ''); b.textContent = lab;
+      b.onclick = () => { filterType = k; renderProjects(); };
+      f.appendChild(b);
+    });
   }
-  box.innerHTML = '';
+  const q = $('q').value.trim().toLowerCase();
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const list = all.filter(p => (filterType === 'all' || p.type === filterType) &&
+    (!q || norm([p.name, p.mun, p.tit, p.exp].join(' ')).includes(norm(q))));
+  const box = $('project-list'); box.innerHTML = '';
+  if (!all.length) { box.innerHTML = '<div class="empty">Todavía no hay proyectos.<br>Crea el primero con el botón de abajo.</div>'; return; }
+  if (!list.length) { box.innerHTML = '<div class="empty">Ningún proyecto coincide con la búsqueda.</div>'; return; }
   for (const p of list) {
-    const t = TYPES[p.type] || TYPES.otro;
-    const n = (await photosOf(p.id)).length;
-    const b = document.createElement('button');
-    b.className = 'card';
+    const t = typeOf(p), items = await itemsOf(p.id), n = items.length, pend = pendingCount(p, items);
+    const b = document.createElement('button'); b.className = 'card';
+    const tag = !n ? '' : pend ? `<span class="tagp pend">${pend} sin exportar</span>` : '<span class="tagp ok">Exportado</span>';
     b.innerHTML = `<div class="badge" style="background:${t.color}">${t.abbr}</div>
-      <div class="info"><strong>${esc(p.name)}</strong><span>${t.name} · ${n} foto${n === 1 ? '' : 's'} · ${fmtDate(p.updated || p.created)}</span></div>`;
-    b.addEventListener('click', () => openProject(p.id));
-    // mantener pulsado para borrar
-    let timer;
-    b.addEventListener('touchstart', () => { timer = setTimeout(() => askDeleteProject(p), 800); }, { passive: true });
+      <div class="info"><strong>${esc(p.name)}</strong><span>${p.mun ? esc(p.mun) + ' · ' : ''}${n} elemento${n === 1 ? '' : 's'} · ${fmtDate(p.updated || p.created)}</span></div>${tag}`;
+    let timer, long = false;
+    b.addEventListener('touchstart', () => { long = false; timer = setTimeout(() => { long = true; openFicha('edit', p.id, 'projects'); }, 650); }, { passive: true });
     b.addEventListener('touchend', () => clearTimeout(timer));
     b.addEventListener('touchmove', () => clearTimeout(timer), { passive: true });
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('click', () => { if (!long) openProject(p.id); });
     box.appendChild(b);
   }
-  const hint = document.createElement('p');
-  hint.className = 'muted'; hint.style.margin = '4px 0 16px';
-  hint.textContent = 'Mantén pulsado un proyecto para borrarlo.';
-  box.appendChild(hint);
 }
-async function askDeleteProject(p) {
-  const n = (await photosOf(p.id)).length;
-  if (!confirm(`¿Borrar el proyecto «${p.name}» y sus ${n} fotos? No se puede deshacer. Exporta antes si las necesitas.`)) return;
-  for (const ph of await photosOf(p.id)) await dbDel('photos', ph.id);
-  await dbDel('projects', p.id);
-  renderProjects();
+$('q').addEventListener('input', () => renderProjects());
+$('btn-new').addEventListener('click', () => openFicha('new', null, 'projects'));
+
+/* ================= FICHA DEL PROYECTO ================= */
+async function openFicha(mode, id, ret) {
+  fichaMode = mode; fichaReturn = ret;
+  $('fi-type').innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('');
+  const p = mode === 'edit' ? await dbGet('projects', id) : {};
+  if (mode === 'edit') current = p;
+  $('fi-title').textContent = mode === 'edit' ? p.name : 'Nuevo proyecto';
+  $('fi-name').value = p.name || ''; $('fi-type').value = p.type || 'nz';
+  $('fi-mun').value = p.mun || ''; $('fi-tit').value = p.tit || ''; $('fi-exp').value = p.exp || ''; $('fi-notes').value = p.notes || '';
+  $('fi-del').style.display = mode === 'edit' ? 'block' : 'none';
+  $('fi-save').textContent = mode === 'edit' ? 'Guardar ficha' : 'Crear y empezar a fotografiar';
+  go('ficha');
+  if (mode === 'new') setTimeout(() => $('fi-name').focus(), 300);
 }
-$('btn-new').addEventListener('click', () => {
-  $('np-name').value = '';
-  $('np-type').innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('');
-  go('new');
-  setTimeout(() => $('np-name').focus(), 300);
-});
-$('np-create').addEventListener('click', async () => {
-  const name = $('np-name').value.trim();
-  if (!name) { toast('Pon un nombre al proyecto'); return; }
+$('fi-back').addEventListener('click', () => go(fichaReturn));
+$('fi-save').addEventListener('click', async () => {
+  const name = $('fi-name').value.trim();
+  if (!name) return toast('Pon un nombre al proyecto');
   const now = Date.now();
-  const id = await dbPut('projects', { name, type: $('np-type').value, created: now, updated: now, counter: 0 });
-  openProject(id);
+  const data = { name, type: $('fi-type').value, mun: $('fi-mun').value.trim(), tit: $('fi-tit').value.trim(), exp: $('fi-exp').value.trim(), notes: $('fi-notes').value.trim() };
+  if (fichaMode === 'new') {
+    const id = await dbPut('projects', Object.assign(data, { created: now, updated: now, counter: 0, pcounter: 0 }));
+    openProject(id);
+  } else {
+    Object.assign(current, data, { updated: now });
+    await dbPut('projects', current);
+    toast('Ficha guardada');
+    go(fichaReturn);
+  }
+});
+$('fi-del').addEventListener('click', async () => {
+  const items = await itemsOf(current.id);
+  if (!confirm(`¿Borrar el proyecto «${current.name}» y sus ${items.length} elementos? No se puede deshacer. Exporta antes si los necesitas.`)) return;
+  for (const i of items) await dbDel('photos', i.id);
+  await dbDel('projects', current.id);
+  current = null;
+  go('projects');
 });
 async function openProject(id) {
   current = await dbGet('projects', id);
-  $('cap-title').textContent = current.name;
   $('cap-desc').value = '';
   $('cap-last').style.display = 'none';
-  await refreshCaptureInfo();
   go('capture');
 }
-$('btn-settings').addEventListener('click', () => go('settings'));
 
-/* ================= GPS ================= */
+/* ================= GPS Y BRÚJULA ================= */
 function startGPS() {
   if (watchId !== null || !navigator.geolocation) return;
   watchId = navigator.geolocation.watchPosition(
@@ -409,10 +659,15 @@ function startGPS() {
       $('cap-acc').textContent = err.code === 1 ? 'GPS sin permiso' : 'Sin señal GPS';
       if (err.code === 1) $('cap-ll').textContent = 'Activa la ubicación: Ajustes › Privacidad › Localización';
     },
-    { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 }
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 60000 }
   );
 }
 function stopGPS() { if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; } }
+function fixPos(maxAge = 120000) {
+  if (!fix || Date.now() - fix.timestamp > maxAge) return null;
+  const c = fix.coords;
+  return { lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude };
+}
 function showFix() {
   const c = fix.coords, u = toUTM(c.latitude, c.longitude, zoneSetting());
   $('cap-zone').textContent = u.zone;
@@ -421,30 +676,52 @@ function showFix() {
   const acc = Math.round(c.accuracy);
   $('cap-acc').textContent = `GPS ±${acc} m`;
   $('cap-acc').className = 'acc ' + (acc <= 10 ? 'ok' : acc <= 30 ? 'mid' : 'bad');
+  $('me-gps').textContent = `GPS ±${acc} m`;
 }
+function onOrient(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+  else if (e.absolute && typeof e.alpha === 'number') h = (360 - e.alpha) % 360;
+  if (h === null) return;
+  heading = h;
+  $('cap-head').innerHTML = `Orientación: <strong style="color:#fff">${fmtHead(h)}</strong>`;
+  $('cap-needle').setAttribute('transform', `rotate(${h} 15 15)`);
+}
+async function enableCompass() {
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      const r = await DeviceOrientationEvent.requestPermission();
+      if (r !== 'granted') { toast('Sin permiso para la brújula'); return; }
+    }
+    window.addEventListener('deviceorientation', onOrient, true);
+    window.addEventListener('deviceorientationabsolute', onOrient, true);
+    compassOn = true;
+    $('cap-compass-on').style.display = 'none';
+    $('cap-head').textContent = 'Orientación: gira el móvil…';
+  } catch (e) { toast('No se pudo activar la brújula'); }
+}
+$('cap-compass-on').addEventListener('click', enableCompass);
 
-/* ================= ETIQUETAS Y DESCRIPCIONES APRENDIDAS ================= */
+/* ================= ETIQUETAS ================= */
+function cap1(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 function renderChips() {
   const base = tagsFor(current.type);
   const learned = Object.entries(history).sort((a, b) => b[1] - a[1]).map(([k]) => k);
   const score = (t) => history[t.toLowerCase()] || 0;
-  // primero las de la lista base ordenadas por uso, luego las aprendidas que no están en la base
   const baseLower = base.map(t => t.toLowerCase());
   const ordered = [...base].sort((a, b) => score(b) - score(a));
-  const extra = learned.filter(t => !baseLower.includes(t)).slice(0, 6).map(t => t.charAt(0).toUpperCase() + t.slice(1));
-  const chips = [...extra.filter(t => history[t.toLowerCase()] >= 2), ...ordered].slice(0, 8);
+  const extra = learned.filter(t => !baseLower.includes(t) && history[t] >= 2).slice(0, 4).map(cap1);
+  const chips = [...extra, ...ordered].slice(0, 8);
   $('cap-chips').innerHTML = '';
   chips.forEach(t => {
-    const b = document.createElement('button');
-    b.className = 'chip'; b.textContent = t;
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = t;
     b.addEventListener('click', () => { $('cap-desc').value = t; });
     $('cap-chips').appendChild(b);
   });
-  $('hist').innerHTML = [...new Set([...learned.map(t => t.charAt(0).toUpperCase() + t.slice(1)), ...base])]
-    .map(t => `<option value="${esc(t)}">`).join('');
+  $('hist').innerHTML = [...new Set([...learned.map(cap1), ...base])].map(t => `<option value="${esc(t)}">`).join('');
 }
 async function learn(desc) {
-  const k = desc.trim().toLowerCase();
+  const k = (desc || '').trim().toLowerCase();
   if (!k) return;
   history[k] = (history[k] || 0) + 1;
   await dbPut('kv', history, 'history');
@@ -452,142 +729,329 @@ async function learn(desc) {
 
 /* ================= CAPTURA ================= */
 async function refreshCaptureInfo() {
-  const n = (await photosOf(current.id)).length;
+  if (!current) return;
+  $('cap-title').textContent = current.name;
+  const items = await itemsOf(current.id);
   $('cap-next').textContent = `Siguiente foto: nº ${pad3((current.counter || 0) + 1)}`;
-  $('cap-gallery').textContent = n;
+  $('cap-gallery').textContent = items.length;
+  $('cap-compass-on').style.display = compassOn ? 'none' : '';
   renderChips();
 }
 $('cap-gallery').addEventListener('click', () => go('gallery'));
-$('cap-export').addEventListener('click', () => go('export'));
+$('cap-ficha').addEventListener('click', () => openFicha('edit', current.id, 'capture'));
+// Se guarda la posición y la orientación justo al pulsar el disparador
+$('cap-shutter').addEventListener('pointerdown', () => { shot = { pos: fixPos(), heading, t: Date.now() }; });
 
 function loadImage(blob) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(blob);
     const img = new Image();
-    img.onload = () => { res({ img, url }); };
+    img.onload = () => res({ img, url });
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('No se pudo leer la foto')); };
     img.src = url;
   });
 }
 function canvasBlob(cv, q) { return new Promise(r => cv.toBlob(r, 'image/jpeg', q)); }
+async function makeThumb(img) {
+  const s = 320, r = Math.max(s / img.naturalWidth, s / img.naturalHeight);
+  const cv = document.createElement('canvas'); cv.width = s; cv.height = s;
+  const w = img.naturalWidth * r, h = img.naturalHeight * r;
+  cv.getContext('2d').drawImage(img, (s - w) / 2, (s - h) / 2, w, h);
+  return canvasBlob(cv, 0.8);
+}
+async function nextOrd(pid) { const l = await itemsOf(pid); return l.reduce((m, i) => Math.max(m, i.ord ?? i.ts), 0) + 1; }
 
 $('cap-file').addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!file) return;
   const ts = Date.now();
-  // Posición: la última válida de los últimos 2 minutos
-  let pos = null;
-  if (fix && ts - fix.timestamp < 120000) {
-    const c = fix.coords;
-    pos = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude };
-  }
+  const s = shot && ts - shot.t < 600000 ? shot : { pos: fixPos(), heading };
+  shot = null;
+  const pos = s.pos || fixPos();
   try {
     toast('Guardando foto…', 1500);
     const { img, url } = await loadImage(file);
-    // miniatura
-    const s = 320, r = Math.max(s / img.naturalWidth, s / img.naturalHeight);
-    const cv = document.createElement('canvas'); cv.width = s; cv.height = s;
-    const ctx = cv.getContext('2d');
-    const w = img.naturalWidth * r, h = img.naturalHeight * r;
-    ctx.drawImage(img, (s - w) / 2, (s - h) / 2, w, h);
-    const thumb = await canvasBlob(cv, 0.8);
+    const thumb = await makeThumb(img);
     URL.revokeObjectURL(url);
-
     current.counter = (current.counter || 0) + 1;
     current.updated = ts;
     const desc = $('cap-desc').value.trim();
-    const photo = { projectId: current.id, n: current.counter, desc, ts, pos, blob: file, thumb,
-                    w: img.naturalWidth, h: img.naturalHeight };
-    await dbPut('photos', photo);
+    const item = { kind: 'photo', projectId: current.id, n: current.counter, desc, ts, mod: ts, ord: await nextOrd(current.id),
+                   pos, heading: s.heading, blob: file, thumb, w: img.naturalWidth, h: img.naturalHeight, marks: [], noBox: false };
+    await dbPut('photos', item);
     await dbPut('projects', current);
     await learn(desc);
-
-    const tu = URL.createObjectURL(thumb); urls.push(tu);
-    $('cap-last-img').src = tu;
-    $('cap-last-txt').textContent = `Foto ${pad3(current.counter)} guardada · ${desc || 'sin descripción'}` + (pos ? '' : ' · ¡SIN POSICIÓN GPS!');
+    $('cap-last-img').src = objUrl(thumb);
+    $('cap-last-txt').textContent = `Foto ${pad3(current.counter)} guardada · ${desc || 'sin descripción'}` + (pos ? '' : ' · SIN POSICIÓN: irá sin cajetín');
     $('cap-last').style.display = 'flex';
     $('cap-desc').value = '';
-    if (!pos) toast('Foto guardada, pero sin posición GPS. Espera a que el GPS marque precisión y repite si la necesitas.', 5000);
+    if (!pos) toast('Foto guardada sin posición GPS. Irá sin cajetín; puedes asignarle posición en la galería.', 5000);
     await refreshCaptureInfo();
-  } catch (err) {
-    toast('Error al guardar la foto: ' + err.message, 5000);
-  }
+  } catch (err) { toast('Error al guardar la foto: ' + err.message, 5000); }
 });
 
-/* ================= GALERÍA Y FICHA ================= */
+/* ---- Punto sin foto ---- */
+let pointPos = null;
+$('cap-point').addEventListener('click', () => {
+  pointPos = fixPos(30000);
+  if (!pointPos) return toast('No hay posición GPS reciente. Espera a que el GPS marque la precisión.', 4000);
+  const u = utmOf(pointPos);
+  $('mp-kv').innerHTML = `UTM ETRS89 H${u.zone} · X ${fmtNum(u.x)} · Y ${fmtNum(u.y)} · ±${Math.round(pointPos.acc)} m`;
+  $('mp-note').value = $('cap-desc').value.trim();
+  $('m-point').classList.add('on');
+});
+$('mp-cancel').addEventListener('click', () => $('m-point').classList.remove('on'));
+$('mp-save').addEventListener('click', async () => {
+  const ts = Date.now();
+  current.pcounter = (current.pcounter || 0) + 1; current.updated = ts;
+  const note = $('mp-note').value.trim();
+  await dbPut('photos', { kind: 'point', projectId: current.id, n: current.pcounter, desc: note, ts, mod: ts, ord: await nextOrd(current.id), pos: pointPos });
+  await dbPut('projects', current);
+  await learn(note);
+  $('m-point').classList.remove('on');
+  $('cap-desc').value = '';
+  toast(`Punto P${current.pcounter} guardado`);
+  refreshCaptureInfo();
+});
+
+/* ================= MEDIR ================= */
+let mePts = [];
+$('cap-measure').addEventListener('click', () => { mePts = []; $('me-name').value = ''; $('me-closed').checked = true; renderMeasure(); go('measure'); });
+$('me-back').addEventListener('click', () => {
+  if (mePts.length && !confirm('¿Salir sin guardar la medida?')) return;
+  go('capture');
+});
+$('me-add').addEventListener('click', () => {
+  const p = fixPos(30000);
+  if (!p) return toast('No hay posición GPS reciente', 3000);
+  mePts.push(p); renderMeasure();
+});
+$('me-undo').addEventListener('click', () => { mePts.pop(); renderMeasure(); });
+$('me-closed').addEventListener('change', renderMeasure);
+function measureCalc(pts, closed) {
+  const u = pts.map(p => toUTM(p.lat, p.lon, 30));
+  let len = 0;
+  for (let i = 1; i < u.length; i++) len += Math.hypot(u[i].xf - u[i-1].xf, u[i].yf - u[i-1].yf);
+  let area = null;
+  if (closed && u.length >= 3) {
+    len += Math.hypot(u[0].xf - u[u.length-1].xf, u[0].yf - u[u.length-1].yf);
+    let s = 0; for (let i = 0; i < u.length; i++) { const a = u[i], b = u[(i + 1) % u.length]; s += a.xf * b.yf - b.xf * a.yf; }
+    area = Math.abs(s) / 2;
+  }
+  return { len, area, u };
+}
+function renderMeasure() {
+  const closed = $('me-closed').checked, { len, area, u } = measureCalc(mePts, closed);
+  $('me-l1').textContent = closed ? 'Perímetro' : 'Longitud';
+  $('me-len').textContent = fmtLen(len);
+  $('me-area').textContent = area === null ? '—' : fmtArea(area);
+  const svg = $('me-svg');
+  if (!u.length) { svg.innerHTML = '<text x="180" y="135" text-anchor="middle" font-size="14" fill="#4A5A4F">Añade el primer punto</text>'; return; }
+  const xs = u.map(p => p.xf), ys = u.map(p => p.yf);
+  const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+  const k = Math.min(300 / Math.max(maxx - minx, 1), 200 / Math.max(maxy - miny, 1));
+  const P = u.map(p => [30 + (p.xf - minx) * k + (300 - (maxx - minx) * k) / 2, 230 - (p.yf - miny) * k - (200 - (maxy - miny) * k) / 2]);
+  const d = P.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + (closed && P.length >= 3 ? ' Z' : '');
+  svg.innerHTML = `<path d="${d}" fill="${closed && P.length >= 3 ? 'rgba(16,106,27,0.18)' : 'none'}" stroke="#106A1B" stroke-width="3"/>` +
+    P.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#1A4731"/><text x="${p[0] + 9}" y="${p[1] - 8}" font-size="12" fill="#1A4731">${i + 1}</text>`).join('');
+}
+$('me-save').addEventListener('click', async () => {
+  if (mePts.length < 2) return toast('Hacen falta al menos 2 puntos');
+  const closed = $('me-closed').checked && mePts.length >= 3, { len, area } = measureCalc(mePts, closed), ts = Date.now();
+  current.mcounter = (current.mcounter || 0) + 1; current.updated = ts;
+  await dbPut('photos', { kind: 'measure', projectId: current.id, n: current.mcounter, desc: $('me-name').value.trim() || (closed ? 'Superficie' : 'Distancia'),
+    ts, mod: ts, ord: await nextOrd(current.id), pts: mePts, closed, len, area, pos: mePts[0] });
+  await dbPut('projects', current);
+  mePts = [];
+  toast(`Medida M${current.mcounter} guardada`);
+  go('capture');
+});
+
+/* ================= GALERÍA ================= */
+function label(i) { return i.kind === 'point' ? 'P' + i.n : i.kind === 'measure' ? 'M' + i.n : pad3(i.n); }
+function kindName(i) { return i.kind === 'point' ? 'Punto' : i.kind === 'measure' ? 'Medida' : 'Foto'; }
+$('gal-mode-grid').addEventListener('click', () => { galMode = 'grid'; renderGallery(); });
+$('gal-mode-order').addEventListener('click', () => { galMode = 'order'; renderGallery(); });
 async function renderGallery() {
   if (!current) return go('projects');
-  urls.splice(0).forEach(u => URL.revokeObjectURL(u));
-  const list = (await photosOf(current.id)).sort((a, b) => a.n - b.n);
+  freeUrls();
+  const list = await orderedItems(current.id);
+  const nf = list.filter(i => i.kind === 'photo').length;
   $('gal-title').textContent = current.name;
-  $('gal-sub').textContent = `${list.length} foto${list.length === 1 ? '' : 's'}`;
-  const g = $('gal-grid'); g.innerHTML = '';
+  $('gal-sub').textContent = `${nf} foto${nf === 1 ? '' : 's'} · ${list.length - nf} puntos/medidas`;
+  $('gal-mode-grid').classList.toggle('on', galMode === 'grid');
+  $('gal-mode-order').classList.toggle('on', galMode === 'order');
+  $('gal-hint').textContent = galMode === 'grid' ? 'Toca un elemento para ver sus datos, corregirlo o señalar con flecha o círculo.' : 'Usa las flechas para colocar cada elemento en el orden del informe.';
+  $('gal-grid').style.display = galMode === 'grid' ? 'grid' : 'none';
+  $('gal-list').style.display = galMode === 'order' ? 'block' : 'none';
+  const g = $('gal-grid'), L = $('gal-list'); g.innerHTML = ''; L.innerHTML = '';
   if (!list.length) { g.innerHTML = '<div class="empty" style="grid-column:1/-1">Sin fotos todavía.</div>'; return; }
-  for (const ph of list) {
-    const u = URL.createObjectURL(ph.thumb); urls.push(u);
-    const b = document.createElement('button'); b.className = 'thumb';
-    b.innerHTML = `<img src="${u}" alt="">${ph.desc ? `<i>${esc(ph.desc)}</i>` : ''}<b>${pad3(ph.n)}${ph.pos ? '' : ' ⚠'}</b>`;
-    b.addEventListener('click', () => openPhoto(ph));
-    g.appendChild(b);
-  }
+  list.forEach((it, idx) => {
+    if (galMode === 'grid') {
+      const b = document.createElement('button'); b.className = 'thumb';
+      const noPos = it.kind === 'photo' && !it.pos;
+      b.innerHTML = (it.kind === 'photo' ? `<img src="${objUrl(it.thumb)}" alt="">` : `<div class="big-l">${it.kind === 'point' ? 'P' : 'M'}</div>`) +
+        (it.desc ? `<i>${esc(it.desc)}</i>` : '') + `<b class="${noPos ? 'warn' : ''}">${label(it)}${noPos ? ' sin posición' : ''}${it.marks && it.marks.length ? ' ✎' : ''}</b>`;
+      b.onclick = () => openItem(it);
+      g.appendChild(b);
+    } else {
+      const d = document.createElement('div'); d.className = 'it';
+      d.innerHTML = (it.kind === 'photo' ? `<img class="ph" src="${objUrl(it.thumb)}" alt="">` : `<div class="ph">${it.kind === 'point' ? 'P' : 'M'}</div>`) +
+        `<div class="tx"><strong>${label(it)} · ${esc(it.desc || 'sin descripción')}</strong><span>${kindName(it)}</span></div>`;
+      const up = document.createElement('button'); up.className = 'mv'; up.textContent = '↑'; up.disabled = idx === 0; up.setAttribute('aria-label', 'Subir');
+      const dn = document.createElement('button'); dn.className = 'mv'; dn.textContent = '↓'; dn.disabled = idx === list.length - 1; dn.setAttribute('aria-label', 'Bajar');
+      up.onclick = () => swap(list, idx, idx - 1); dn.onclick = () => swap(list, idx, idx + 1);
+      d.append(up, dn); L.appendChild(d);
+    }
+  });
 }
-function openPhoto(ph) {
-  editing = ph;
-  const u = URL.createObjectURL(ph.blob); urls.push(u);
-  $('mp-img').src = u;
-  $('mp-title').textContent = `Foto ${pad3(ph.n)}`;
-  $('mp-desc').value = ph.desc || '';
-  let kv = `${fmtDate(ph.ts)} · ${fmtTime(ph.ts)}<br>`;
-  if (ph.pos) {
-    const t = toUTM(ph.pos.lat, ph.pos.lon, zoneSetting());
-    kv += `UTM ETRS89 H${t.zone} · X ${fmtNum(t.x)} · Y ${fmtNum(t.y)}<br>${fmtLL(ph.pos.lat, ph.pos.lon)} · precisión ±${Math.round(ph.pos.acc)} m`;
-  } else kv += '<span style="color:#9B2C2C">Sin posición GPS</span>';
-  $('mp-kv').innerHTML = kv;
-  $('m-photo').classList.add('on');
+async function swap(list, a, b) {
+  list.forEach((it, i) => it.ord = i + 1);
+  const t = list[a].ord; list[a].ord = list[b].ord; list[b].ord = t;
+  for (const it of list) await dbPut('photos', it);
+  renderGallery();
 }
-$('mp-close').addEventListener('click', () => $('m-photo').classList.remove('on'));
-$('mp-save').addEventListener('click', async () => {
-  const d = $('mp-desc').value.trim();
-  if (d !== editing.desc) { editing.desc = d; await dbPut('photos', editing); await learn(d); }
-  $('m-photo').classList.remove('on');
+function openItem(it) {
+  editing = it;
+  const isPhoto = it.kind === 'photo';
+  $('mi-img').style.display = isPhoto ? 'block' : 'none';
+  if (isPhoto) $('mi-img').src = objUrl(it.blob);
+  $('mi-title').textContent = `${kindName(it)} ${label(it)}`;
+  $('mi-desc-l').textContent = it.kind === 'point' ? 'Nota' : it.kind === 'measure' ? 'Nombre' : 'Descripción';
+  $('mi-desc').value = it.desc || '';
+  $('mi-photo-opts').style.display = isPhoto ? 'block' : 'none';
+  $('mi-posbox').style.display = 'none';
+  $('mi-nobox').checked = !!it.noBox;
+  $('mi-x').value = ''; $('mi-y').value = '';
+  fillKv();
+  $('m-item').classList.add('on');
+}
+function fillKv() {
+  const it = editing;
+  let kv = `${fmtDate(it.ts)} · ${fmtTime(it.ts)}<br>`;
+  if (it.kind === 'measure') {
+    kv += `${it.pts.length} puntos · ${it.closed ? 'perímetro' : 'longitud'} ${fmtLen(it.len)}${it.area !== null ? ' · superficie ' + fmtArea(it.area) : ''} (estimación GPS)`;
+  } else if (it.pos) {
+    const t = utmOf(it.pos);
+    kv += `UTM ETRS89 H${t.zone} · X ${fmtNum(t.x)} · Y ${fmtNum(t.y)}<br>${fmtLL(it.pos.lat, it.pos.lon)}` +
+          (it.pos.manual ? ' · posición asignada a mano' : ` · ±${Math.round(it.pos.acc)} m`);
+  } else kv += '<span style="color:#9B2C2C">Sin posición GPS: saldrá sin cajetín</span>';
+  if (it.heading !== null && it.heading !== undefined) kv += `<br>Orientación: ${fmtHead(it.heading)}`;
+  if (it.marks && it.marks.length) kv += `<br>${it.marks.length} marca${it.marks.length === 1 ? '' : 's'} dibujada${it.marks.length === 1 ? '' : 's'}`;
+  $('mi-kv').innerHTML = kv;
+}
+$('mi-close').addEventListener('click', () => { $('m-item').classList.remove('on'); renderGallery(); });
+$('mi-save').addEventListener('click', async () => {
+  const d = $('mi-desc').value.trim();
+  if (d !== (editing.desc || '')) await learn(d);
+  editing.desc = d; editing.noBox = $('mi-nobox').checked; editing.mod = Date.now();
+  await dbPut('photos', editing);
+  $('m-item').classList.remove('on');
   renderGallery();
 });
-$('mp-del').addEventListener('click', async () => {
-  if (!confirm(`¿Borrar la foto ${pad3(editing.n)}? No se puede deshacer.`)) return;
+$('mi-del').addEventListener('click', async () => {
+  if (!confirm(`¿Borrar ${kindName(editing).toLowerCase()} ${label(editing)}? No se puede deshacer.`)) return;
   await dbDel('photos', editing.id);
-  $('m-photo').classList.remove('on');
+  $('m-item').classList.remove('on');
   renderGallery();
 });
+$('mi-pos').addEventListener('click', () => { $('mi-posbox').style.display = $('mi-posbox').style.display === 'none' ? 'block' : 'none'; });
+$('mi-pos-prev').addEventListener('click', async () => {
+  const list = (await orderedItems(current.id)).filter(i => i.kind === 'photo');
+  const idx = list.findIndex(i => i.id === editing.id);
+  const prev = list.slice(0, idx).reverse().find(i => i.pos) || list.slice(idx + 1).find(i => i.pos);
+  if (!prev) return toast('No hay otra foto con posición en este proyecto');
+  editing.pos = Object.assign({}, prev.pos, { manual: true, from: label(prev) });
+  editing.mod = Date.now(); await dbPut('photos', editing); fillKv();
+  toast(`Posición copiada de la foto ${label(prev)}`);
+});
+$('mi-pos-utm').addEventListener('click', async () => {
+  const x = parseFloat($('mi-x').value.replace(/\s/g, '').replace(',', '.')), y = parseFloat($('mi-y').value.replace(/\s/g, '').replace(',', '.'));
+  if (!(x > 100000 && x < 900000 && y > 3000000 && y < 5000000)) return toast('Revisa las coordenadas: X tiene 6 cifras e Y 7 cifras');
+  const ll = fromUTM(x, y, 30);
+  editing.pos = { lat: ll.lat, lon: ll.lon, acc: 0, alt: null, manual: true };
+  editing.mod = Date.now(); await dbPut('photos', editing); fillKv();
+  toast('Coordenadas aplicadas');
+});
+$('mi-annotate').addEventListener('click', () => { $('m-item').classList.remove('on'); openAnnotate(editing); });
+
+/* ================= ANOTAR (FLECHA Y CÍRCULO) ================= */
+let anItem = null, anMarks = [], anTool = 'arrow', anColor = '#E53935', anDraft = null;
+async function openAnnotate(it) {
+  anItem = it; anMarks = JSON.parse(JSON.stringify(it.marks || []));
+  $('an-title').textContent = `Foto ${label(it)} · Señalar`;
+  go('annotate');
+  const img = $('an-img');
+  img.onload = () => { const cv = $('an-cv'); cv.width = img.clientWidth * devicePixelRatio; cv.height = img.clientHeight * devicePixelRatio; drawAn(); };
+  img.src = objUrl(it.blob);
+}
+function setTool(t) { anTool = t; $('an-arrow').classList.toggle('on', t === 'arrow'); $('an-circle').classList.toggle('on', t === 'circle'); }
+function setColor(c) { anColor = c; $('an-red').classList.toggle('on', c === '#E53935'); $('an-yellow').classList.toggle('on', c === '#FDD835'); }
+$('an-arrow').onclick = () => setTool('arrow'); $('an-circle').onclick = () => setTool('circle');
+$('an-red').onclick = () => setColor('#E53935'); $('an-yellow').onclick = () => setColor('#FDD835');
+$('an-undo').onclick = () => { anMarks.pop(); drawAn(); };
+$('an-back').onclick = () => { go('gallery'); };
+$('an-save').onclick = async () => {
+  anItem.marks = anMarks; anItem.mod = Date.now();
+  await dbPut('photos', anItem);
+  toast(anMarks.length ? 'Marcas guardadas' : 'Marcas quitadas');
+  go('gallery');
+};
+function rel(e) { const r = $('an-cv').getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+$('an-cv').addEventListener('pointerdown', (e) => { e.preventDefault(); $('an-cv').setPointerCapture(e.pointerId); const p = rel(e); anDraft = { t: anTool, c: anColor, x1: p[0], y1: p[1], x2: p[0], y2: p[1] }; });
+$('an-cv').addEventListener('pointermove', (e) => { if (!anDraft) return; const p = rel(e); anDraft.x2 = p[0]; anDraft.y2 = p[1]; drawAn(); });
+$('an-cv').addEventListener('pointerup', () => {
+  if (!anDraft) return;
+  if (Math.hypot(anDraft.x2 - anDraft.x1, anDraft.y2 - anDraft.y1) > 0.02) anMarks.push(anDraft);
+  anDraft = null; drawAn();
+});
+function drawAn() {
+  const cv = $('an-cv'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  [...anMarks, ...(anDraft ? [anDraft] : [])].forEach(m => drawMark(ctx, cv.width, cv.height, m));
+}
+function drawMark(ctx, W, H, m) {
+  const lw = Math.max(3, Math.min(W, H) * 0.009);
+  const x1 = m.x1 * W, y1 = m.y1 * H, x2 = m.x2 * W, y2 = m.y2 * H;
+  ctx.save();
+  ctx.strokeStyle = m.c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = lw * 0.8;
+  if (m.t === 'circle') {
+    ctx.beginPath();
+    ctx.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.abs(x2 - x1) / 2 || 1, Math.abs(y2 - y1) / 2 || 1, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  } else {
+    // la punta de la flecha va donde se levanta el dedo
+    const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(lw * 4.5, Math.hypot(x2 - x1, y2 - y1) * 0.18);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2); ctx.lineTo(x2 - hl * Math.cos(a - 0.45), y2 - hl * Math.sin(a - 0.45));
+    ctx.moveTo(x2, y2); ctx.lineTo(x2 - hl * Math.cos(a + 0.45), y2 - hl * Math.sin(a + 0.45));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 
 /* ================= CAJETÍN ================= */
 function drawBox(ctx, W, H, ph) {
   const base = Math.min(W, H);
   let bw = Math.round(base * 0.36);
   const m = Math.round(base * 0.027);
-  const lines = [];
-  let header = 'UTM ETRS89';
-  if (ph.pos) {
-    const t = toUTM(ph.pos.lat, ph.pos.lon, zoneSetting());
-    header = `UTM ETRS89 · H${t.zone}`;
-    lines.push({ t: `X ${fmtNum(t.x)} · Y ${fmtNum(t.y)}`, k: 0.075, bold: true });
-  } else {
-    lines.push({ t: 'Sin posición GPS', k: 0.075, bold: true });
-  }
-  lines.push({ t: `${fmtDate(ph.ts)} · ${fmtTime(ph.ts)}`, k: 0.065, bold: false });
+  const t = utmOf(ph.pos);
+  const lines = [
+    { t: `X ${fmtNum(t.x)} · Y ${fmtNum(t.y)}`, k: 0.075, bold: true },
+    { t: `${fmtDate(ph.ts)} · ${fmtTime(ph.ts)}`, k: 0.065, bold: false }
+  ];
   if (settings.descInBox && ph.desc) lines.push({ t: ph.desc, k: 0.062, bold: false });
-
+  const header = `UTM ETRS89 · H${t.zone}`;
   const font = (px, bold) => `${bold ? 'bold ' : ''}${px}px Arial, Helvetica, sans-serif`;
-  // ampliar el cajetín si algún texto no cabe (hasta un límite)
   let pad = bw * 0.045;
   ctx.font = font(bw * 0.075, true);
   const need = ctx.measureText(lines[0].t).width + pad * 2;
   if (need > bw) bw = Math.min(Math.round(need * 1.02), W - 2 * m);
   pad = bw * 0.045;
-  const hs = bw * 0.055;
-  const hh = hs + 2 * pad * 0.6;
-  const gap = pad * 0.5;
-  // recortar la descripción si es muy larga
+  const hs = bw * 0.055, hh = hs + 2 * pad * 0.6, gap = pad * 0.5;
   for (const l of lines) {
     ctx.font = font(bw * l.k, l.bold);
     if (ctx.measureText(l.t).width > bw - 2 * pad) {
@@ -598,38 +1062,24 @@ function drawBox(ctx, W, H, ph) {
   }
   const bh = pad * 2 + lines.reduce((s, l) => s + bw * l.k, 0) + gap * (lines.length - 1) + pad * 0.6;
   const x0 = W - m - bw, y0 = H - m - hh - bh, r = bw * 0.02;
-
   ctx.save();
-  ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  roundRect(ctx, x0, y0, bw, hh + bh, r); ctx.fill();
-  ctx.fillStyle = '#1A4731';
-  roundRect(ctx, x0, y0, bw, hh, r, true); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.92)'; roundRect(ctx, x0, y0, bw, hh + bh, r); ctx.fill();
+  ctx.fillStyle = '#1A4731'; roundRect(ctx, x0, y0, bw, hh, r, true); ctx.fill();
   ctx.textBaseline = 'top';
-  ctx.fillStyle = '#FFFFFF'; ctx.font = font(hs, true);
-  ctx.fillText(header, x0 + pad, y0 + pad * 0.6);
-  let y = y0 + hh + pad;
-  ctx.fillStyle = '#1A2A1F';
-  for (const l of lines) {
-    ctx.font = font(bw * l.k, l.bold);
-    ctx.fillText(l.t, x0 + pad, y);
-    y += bw * l.k + gap;
-  }
+  ctx.fillStyle = '#FFFFFF'; ctx.font = font(hs, true); ctx.fillText(header, x0 + pad, y0 + pad * 0.6);
+  let y = y0 + hh + pad; ctx.fillStyle = '#1A2A1F';
+  for (const l of lines) { ctx.font = font(bw * l.k, l.bold); ctx.fillText(l.t, x0 + pad, y); y += bw * l.k + gap; }
   ctx.restore();
 }
 function roundRect(ctx, x, y, w, h, r, topOnly) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
+  ctx.beginPath(); ctx.moveTo(x + r, y);
   ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
   if (topOnly) { ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); }
-  else {
-    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  }
-  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
+  else { ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); }
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
 }
 
-/* ================= METADATOS (EXIF) ================= */
+/* ================= METADATOS ================= */
 function utf8(s) { return unescape(encodeURIComponent(s)); }
 function ucs2(s) { const a = []; for (const ch of s + '\0') { const c = ch.charCodeAt(0); a.push(c & 255, c >> 8); } return a; }
 function exifDate(ts) { const d = new Date(ts), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}:${p(d.getMonth()+1)}:${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
@@ -637,10 +1087,10 @@ function buildExif(ph, project) {
   const I = piexif.ImageIFD, E = piexif.ExifIFD, G = piexif.GPSIFD;
   const title = ph.desc || '';
   let comment = `Proyecto: ${project.name} | Foto ${pad3(ph.n)}`;
-  if (ph.pos) {
-    const t = toUTM(ph.pos.lat, ph.pos.lon, zoneSetting());
-    comment += ` | UTM ETRS89 H${t.zone} X ${t.x} Y ${t.y} | Precisión ±${Math.round(ph.pos.acc)} m`;
-  }
+  if (project.mun) comment += ` | ${project.mun}`;
+  if (project.exp) comment += ` | Exp. ${project.exp}`;
+  if (ph.pos) { const t = utmOf(ph.pos); comment += ` | UTM ETRS89 H${t.zone} X ${t.x} Y ${t.y}` + (ph.pos.manual ? ' (asignada a mano)' : ` | Precisión ±${Math.round(ph.pos.acc)} m`); }
+  if (ph.heading !== null && ph.heading !== undefined) comment += ` | Orientación ${fmtHead(ph.heading)}`;
   const zeroth = {};
   zeroth[I.ImageDescription] = utf8(title);
   zeroth[I.XPTitle] = ucs2(title);
@@ -663,6 +1113,10 @@ function buildExif(ph, project) {
     }
     gps[G.GPSMapDatum] = 'WGS-84';
   }
+  if (ph.heading !== null && ph.heading !== undefined) {
+    gps[G.GPSImgDirectionRef] = 'M';
+    gps[G.GPSImgDirection] = [Math.round(ph.heading * 100), 100];
+  }
   return piexif.dump({ '0th': zeroth, 'Exif': exif, 'GPS': gps });
 }
 function dataURLtoBlob(d) {
@@ -670,131 +1124,332 @@ function dataURLtoBlob(d) {
   for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
   return new Blob([a], { type: 'image/jpeg' });
 }
-// Genera el JPEG final (con o sin cajetín) con todos los metadatos
-async function renderPhoto(ph, project, withBox) {
+// JPEG final con las opciones elegidas
+async function renderPhoto(ph, project, opt) {
   const { img, url } = await loadImage(ph.blob);
   let W = img.naturalWidth, H = img.naturalHeight;
-  const maxSide = 4096;                       // límite de memoria de Safari
+  const maxSide = opt.maxSide || 4096;
   if (Math.max(W, H) > maxSide) { const k = maxSide / Math.max(W, H); W = Math.round(W * k); H = Math.round(H * k); }
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
   ctx.drawImage(img, 0, 0, W, H);
   URL.revokeObjectURL(url);
-  if (withBox) drawBox(ctx, W, H, ph);
-  const dataURL = cv.toDataURL('image/jpeg', 0.9);
-  cv.width = cv.height = 0;                   // liberar memoria
-  const withExif = piexif.insert(buildExif(ph, project), dataURL);
-  return dataURLtoBlob(withExif);
+  if (opt.marks && ph.marks) ph.marks.forEach(m => drawMark(ctx, W, H, m));
+  if (opt.box && ph.pos && !ph.noBox) drawBox(ctx, W, H, ph);
+  const dataURL = cv.toDataURL('image/jpeg', opt.q || 0.9);
+  cv.width = cv.height = 0;
+  const out = dataURLtoBlob(piexif.insert(buildExif(ph, project), dataURL));
+  return { blob: out, w: W, h: H };
 }
 
 /* ================= EXPORTAR ================= */
 function slug(s, max = 40) {
   return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ñ/gi, 'n')
-    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max).replace(/-+$/, '') ;
+    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max).replace(/-+$/, '');
 }
-function fileName(ph, project) {
-  const d = slug(ph.desc, 50).toLowerCase();
-  return `${slug(project.name, 45).replace(/-/g, '_')}_${pad3(ph.n)}${d ? '_' + d : ''}.jpg`;
-}
+function projSlug(p) { return slug(p.name, 45).replace(/-/g, '_'); }
+function fileName(ph, project) { const d = slug(ph.desc, 50).toLowerCase(); return `${projSlug(project)}_${pad3(ph.n)}${d ? '_' + d : ''}.jpg`; }
+function dateTag() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
+function exportOpts() { return { box: $('exp-box').checked, marks: $('exp-marks').checked }; }
+
 function csvOf(list, project) {
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const rows = [['Nº', 'Descripción', 'Archivo', 'X UTM', 'Y UTM', 'Huso', 'Latitud', 'Longitud', 'Precisión (m)', 'Fecha', 'Hora']];
-  for (const ph of list) {
+  const rows = [['Nº', 'Tipo', 'Descripción', 'Archivo', 'X UTM', 'Y UTM', 'Huso', 'Latitud', 'Longitud', 'Precisión (m)', 'Orientación', 'Longitud medida (m)', 'Superficie (m²)', 'Fecha', 'Hora']];
+  for (const it of list) {
     let x = '', y = '', z = '', la = '', lo = '', ac = '';
-    if (ph.pos) {
-      const t = toUTM(ph.pos.lat, ph.pos.lon, zoneSetting());
-      x = t.x; y = t.y; z = t.zone;
-      la = ph.pos.lat.toFixed(6).replace('.', ','); lo = ph.pos.lon.toFixed(6).replace('.', ',');
-      ac = Math.round(ph.pos.acc);
+    if (it.pos) {
+      const t = utmOf(it.pos); x = t.x; y = t.y; z = t.zone;
+      la = it.pos.lat.toFixed(6).replace('.', ','); lo = it.pos.lon.toFixed(6).replace('.', ',');
+      ac = it.pos.manual ? 'a mano' : Math.round(it.pos.acc);
     }
-    rows.push([pad3(ph.n), ph.desc, fileName(ph, project), x, y, z, la, lo, ac, fmtDate(ph.ts), fmtTime(ph.ts)]);
+    rows.push([label(it), kindName(it), it.desc, it.kind === 'photo' ? fileName(it, project) : '', x, y, z, la, lo, ac,
+      fmtHead(it.heading), it.kind === 'measure' ? Math.round(it.len) : '', it.kind === 'measure' && it.area !== null ? Math.round(it.area) : '',
+      fmtDate(it.ts), fmtTime(it.ts)]);
   }
   return '\uFEFF' + rows.map(r => r.map(q).join(';')).join('\r\n');
 }
 function kmlOf(list, project) {
-  const x = (s) => esc(s);
-  const pm = list.filter(p => p.pos).map(ph => `
-    <Placemark><name>${pad3(ph.n)}</name><description>${x(ph.desc || '')} · ${fmtDate(ph.ts)} ${fmtTime(ph.ts)} · ${x(fileName(ph, project))}</description>
-      <Point><coordinates>${ph.pos.lon.toFixed(7)},${ph.pos.lat.toFixed(7)},0</coordinates></Point></Placemark>`).join('');
+  const c = (p) => `${p.lon.toFixed(7)},${p.lat.toFixed(7)},0`;
+  const pm = list.filter(i => i.pos).map(it => {
+    const desc = `${esc(it.desc || '')} · ${fmtDate(it.ts)} ${fmtTime(it.ts)}` + (it.kind === 'photo' ? ' · ' + esc(fileName(it, project)) : '');
+    if (it.kind === 'measure') {
+      const coords = it.pts.map(c).concat(it.closed ? [c(it.pts[0])] : []).join(' ');
+      const geo = it.closed ? `<Polygon><outerBoundaryIs><LinearRing><coordinates>${coords}</coordinates></LinearRing></outerBoundaryIs></Polygon>` : `<LineString><coordinates>${coords}</coordinates></LineString>`;
+      return `<Placemark><name>${label(it)} ${esc(it.desc)}</name><description>${desc} · ${fmtLen(it.len)}${it.area !== null ? ' · ' + fmtArea(it.area) : ''} (estimación GPS)</description><styleUrl>#med</styleUrl>${geo}</Placemark>`;
+    }
+    return `<Placemark><name>${label(it)}</name><description>${desc}</description><styleUrl>#${it.kind === 'point' ? 'pto' : 'foto'}</styleUrl><Point><coordinates>${c(it.pos)}</coordinates></Point></Placemark>`;
+  }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(project.name)}</name>${pm}
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${esc(project.name)}</name>
+<Style id="foto"><IconStyle><color>ff1b6a10</color></IconStyle></Style>
+<Style id="pto"><IconStyle><color>ff00a5ff</color></IconStyle></Style>
+<Style id="med"><LineStyle><color>ff1b6a10</color><width>3</width></LineStyle><PolyStyle><color>401b6a10</color></PolyStyle></Style>
+${pm}
 </Document></kml>`;
 }
+
+/* ---- Word (.docx) generado aquí mismo ---- */
+const X = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function wRun(t, o = {}) {
+  const pr = (o.b ? '<w:b/>' : '') + (o.color ? `<w:color w:val="${o.color}"/>` : '') + (o.sz ? `<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>` : '') + (o.i ? '<w:i/>' : '');
+  return `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ''}<w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+}
+function wP(runs, o = {}) {
+  const pr = (o.align ? `<w:jc w:val="${o.align}"/>` : '') + `<w:spacing w:before="${o.before || 0}" w:after="${o.after ?? 120}"/>` + (o.keep ? '<w:keepNext/>' : '') + (o.pb ? '<w:pageBreakBefore/>' : '');
+  return `<w:p><w:pPr>${pr}</w:pPr>${runs}</w:p>`;
+}
+function wImg(rid, idn, cx, cy) {
+  return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${idn}" name="Foto ${idn}"/>
+<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${idn}" name="foto${idn}.jpg"/><pic:cNvPicPr/></pic:nvPicPr>
+<pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+}
+function wTable(rows, widths, header) {
+  const border = '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="A9D08E"/><w:bottom w:val="single" w:sz="4" w:color="A9D08E"/><w:insideH w:val="single" w:sz="4" w:color="A9D08E"/><w:left w:val="nil"/><w:right w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>';
+  const tr = rows.map((r, ri) => `<w:tr>${r.map((c, ci) => `<w:tc><w:tcPr><w:tcW w:w="${widths[ci]}" w:type="dxa"/>${header && ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="1A4731"/>' : ''}</w:tcPr>${wP(wRun(c, header && ri === 0 ? { b: true, color: 'FFFFFF', sz: 19 } : { sz: 19, b: !header && ci === 0 }), { after: 40, before: 40 })}</w:tc>`).join('')}</w:tr>`).join('');
+  return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a, b) => a + b, 0)}" w:type="dxa"/>${border}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${tr}</w:tbl>`;
+}
+function captionOf(it) {
+  const parts = [];
+  if (it.pos) { const t = utmOf(it.pos); parts.push(`UTM ETRS89 H${t.zone}: X ${fmtNum(t.x)} · Y ${fmtNum(t.y)}`); }
+  else parts.push('Sin posición GPS');
+  parts.push(`${fmtDate(it.ts)} ${fmtTime(it.ts)}`);
+  if (it.heading !== null && it.heading !== undefined) parts.push(`orientación ${fmtHead(it.heading)}`);
+  return parts.join(' · ');
+}
+async function buildDocx(project, list, opt, progress) {
+  const zip = new JSZip();
+  const photos = list.filter(i => i.kind === 'photo'), points = list.filter(i => i.kind === 'point'), meas = list.filter(i => i.kind === 'measure');
+  const EMU = 914400 / 2.54;                    // EMU por cm
+  const usableW = 17.0, usableH = 24.2;          // A4 con márgenes de 2 cm
+  const rels = [];
+  let body = '';
+  // Portada / ficha
+  body += wP(wRun(project.name, { b: true, sz: 36, color: '1A4731' }), { after: 60 });
+  body += wP(wRun('Reportaje fotográfico', { sz: 24, color: '106A1B' }), { after: 240 });
+  const ficha = [['Tipo de proyecto', typeOf(project).name]];
+  if (project.mun) ficha.push(['Municipio', project.mun]);
+  if (project.tit) ficha.push(['Titular', project.tit]);
+  if (project.exp) ficha.push(['Nº de expediente / REGA / coto', project.exp]);
+  const dates = list.map(i => i.ts);
+  if (dates.length) { const a = fmtDate(Math.min(...dates)), b = fmtDate(Math.max(...dates)); ficha.push(['Fecha de la visita', a === b ? a : `${a} a ${b}`]); }
+  ficha.push(['Fotografías', String(photos.length)]);
+  if (points.length) ficha.push(['Puntos marcados', String(points.length)]);
+  if (meas.length) ficha.push(['Medidas', String(meas.length)]);
+  ficha.push(['Sistema de referencia', 'ETRS89 · UTM huso ' + (settings.zone === 'auto' ? 'según longitud' : '30')]);
+  body += wTable(ficha, [3600, 6038], false);
+  if (project.notes) { body += wP(wRun('Notas', { b: true, color: '1A4731' }), { before: 240, after: 60 }); body += wP(wRun(project.notes)); }
+  // Fotos
+  const per = perPage;
+  const cellW = per === 4 ? 8.3 : usableW, maxH = per === 1 ? 19.5 : per === 2 ? 10.3 : 8.6;
+  let n = 0;
+  for (let i = 0; i < photos.length; i++) {
+    progress(`Preparando foto ${i + 1} de ${photos.length} para el Word…`);
+    const it = photos[i];
+    const r = await renderPhoto(it, project, Object.assign({}, opt, { maxSide: 1800, q: 0.85 }));
+    const name = `media/foto${i + 1}.jpg`;
+    zip.file('word/' + name, r.blob);
+    const rid = 'rIdImg' + (i + 1); rels.push(`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${name}"/>`);
+    let w = cellW, h = w * r.h / r.w;
+    if (h > maxH) { h = maxH; w = h * r.w / r.h; }
+    it._img = wImg(rid, i + 1, Math.round(w * EMU), Math.round(h * EMU));
+  }
+  const capP = (it, idx) => wP(wRun(`Foto ${idx}. `, { b: true, color: '1A4731', sz: 19 }) + wRun(it.desc || 'Sin descripción', { sz: 19 }), { after: 0, align: 'center' }) +
+                           wP(wRun(captionOf(it), { sz: 16, color: '4A5A4F' }), { after: 160, align: 'center' });
+  if (per === 4) {
+    for (let i = 0; i < photos.length; i += 4) {
+      const grp = photos.slice(i, i + 4);
+      body += wP(i === 0 ? wRun('Reportaje fotográfico', { b: true, sz: 26, color: '1A4731' }) : '', { pb: true, after: 120 });
+      let rows = '';
+      for (let j = 0; j < grp.length; j += 2) {
+        rows += '<w:tr>' + [grp[j], grp[j + 1]].map((it, k) => `<w:tc><w:tcPr><w:tcW w:w="4819" w:type="dxa"/></w:tcPr>${it ? wP(it._img, { align: 'center', after: 60 }) + capP(it, i + j + k + 1) : wP('')}</w:tc>`).join('') + '</w:tr>';
+      }
+      body += `<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="4819"/><w:gridCol w:w="4819"/></w:tblGrid>${rows}</w:tbl>`;
+    }
+  } else {
+    photos.forEach((it, i) => {
+      const newPage = i % per === 0;
+      if (newPage && i === 0) body += wP(wRun('Reportaje fotográfico', { b: true, sz: 26, color: '1A4731' }), { pb: true, after: 160 });
+      body += wP(it._img, { align: 'center', after: 60, pb: newPage && i > 0, keep: true });
+      body += capP(it, i + 1);
+    });
+  }
+  // Puntos y medidas
+  if (points.length || meas.length) {
+    body += wP(wRun('Puntos y medidas', { b: true, sz: 26, color: '1A4731' }), { pb: true, after: 160 });
+    if (points.length) {
+      const rows = [['Nº', 'Nota', 'X UTM', 'Y UTM', 'Fecha']];
+      points.forEach(p => { const t = utmOf(p.pos); rows.push([label(p), p.desc || '', fmtNum(t.x), fmtNum(t.y), `${fmtDate(p.ts)} ${fmtTime(p.ts)}`]); });
+      body += wTable(rows, [700, 4138, 1500, 1500, 1800], true);
+    }
+    if (meas.length) {
+      body += wP('', { after: 120 });
+      const rows = [['Nº', 'Nombre', 'Puntos', 'Longitud / perímetro', 'Superficie']];
+      meas.forEach(m => rows.push([label(m), m.desc || '', String(m.pts.length), fmtLen(m.len), m.area !== null ? fmtArea(m.area) : '—']));
+      body += wTable(rows, [700, 3738, 1000, 2200, 2000], true);
+      body += wP(wRun('Medidas estimadas con el GPS del teléfono (error de ±5 m o más por punto). Valores orientativos que no sustituyen a una medición topográfica ni a la superficie SIGPAC.', { sz: 16, i: true, color: '4A5A4F' }), { before: 80 });
+    }
+  }
+  const sect = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>';
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}${sect}</w:body></w:document>`;
+  zip.file('word/document.xml', doc);
+  zip.file('word/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="es-ES"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`);
+  zip.file('word/_rels/document.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${rels.join('')}</Relationships>`);
+  zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
+  zip.file('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(project.name)}</dc:title><dc:creator>Joaquín Gómez Bau</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`);
+  zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
+  photos.forEach(p => delete p._img);
+  return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+
 async function openExport() {
   if (!current) return go('projects');
-  const n = (await photosOf(current.id)).length;
-  $('exp-sub').textContent = `${current.name} · ${n} foto${n === 1 ? '' : 's'}`;
-  $('exp-progress').textContent = '';
-  $('exp-ready').classList.remove('on');
-  prepared = null;
+  const l = await itemsOf(current.id);
+  $('exp-sub').textContent = `${current.name} · ${l.length} elemento${l.length === 1 ? '' : 's'}`;
+  $('exp-progress').textContent = ''; $('exp-ready').classList.remove('on'); prepared = null;
+  document.querySelectorAll('#exp-per button').forEach(b => b.classList.toggle('on', +b.dataset.n === perPage));
 }
-function setBusy(b) { ['exp-zip', 'exp-photos', 'exp-csv'].forEach(id => $(id).disabled = b); }
-async function sortedPhotos() { return (await photosOf(current.id)).sort((a, b) => a.n - b.n); }
-function dateTag() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
+document.querySelectorAll('#exp-per button').forEach(b => b.addEventListener('click', () => {
+  perPage = +b.dataset.n; document.querySelectorAll('#exp-per button').forEach(x => x.classList.toggle('on', x === b));
+}));
+function setBusy(b) { ['exp-word', 'exp-zip', 'exp-photos', 'exp-csv'].forEach(id => $(id).disabled = b); }
+async function markExported() { current.exportedAt = Date.now(); await dbPut('projects', current); }
+function showReady(txt) { $('exp-progress').textContent = ''; $('exp-ready-txt').textContent = txt; $('exp-ready').classList.add('on'); }
+const prog = (t) => { $('exp-progress').textContent = t; };
+const mb = (b) => (b.size / 1048576).toFixed(1) + ' MB';
 
-$('exp-zip').addEventListener('click', async () => {
-  const list = await sortedPhotos();
-  if (!list.length) return toast('El proyecto no tiene fotos');
-  setBusy(true);
+$('exp-word').addEventListener('click', async () => {
+  const list = await orderedItems(current.id);
+  if (!list.length) return toast('El proyecto está vacío');
+  setBusy(true); $('exp-ready').classList.remove('on');
   try {
-    const zip = new JSZip(), orig = $('exp-orig').checked;
-    for (let i = 0; i < list.length; i++) {
-      $('exp-progress').textContent = `Preparando foto ${i + 1} de ${list.length}…`;
-      const ph = list[i];
-      zip.file('fotos/' + fileName(ph, current), await renderPhoto(ph, current, true));
-      if (orig) zip.file('originales/' + fileName(ph, current), await renderPhoto(ph, current, false));
+    const blob = await buildDocx(current, list, exportOpts(), prog);
+    const name = `${projSlug(current)}_informe_${dateTag()}.docx`;
+    prepared = [new File([blob], name, { type: blob.type })];
+    await markExported();
+    showReady(`Word listo: ${name} (${mb(blob)})`);
+  } catch (e) { toast('Error al crear el Word: ' + e.message, 6000); prog(''); }
+  setBusy(false);
+});
+$('exp-zip').addEventListener('click', async () => {
+  const list = await orderedItems(current.id);
+  if (!list.length) return toast('El proyecto está vacío');
+  setBusy(true); $('exp-ready').classList.remove('on');
+  try {
+    const zip = new JSZip(), opt = exportOpts(), orig = $('exp-orig').checked;
+    const photos = list.filter(i => i.kind === 'photo');
+    for (let i = 0; i < photos.length; i++) {
+      prog(`Preparando foto ${i + 1} de ${photos.length}…`);
+      const ph = photos[i];
+      zip.file('fotos/' + fileName(ph, current), (await renderPhoto(ph, current, opt)).blob);
+      if (orig) zip.file('originales/' + fileName(ph, current), (await renderPhoto(ph, current, { box: false, marks: false })).blob);
     }
+    zip.file(`${projSlug(current)}_informe.docx`, await buildDocx(current, list, opt, prog));
     zip.file('listado.csv', csvOf(list, current));
-    zip.file('puntos.kml', kmlOf(list, current));
-    $('exp-progress').textContent = 'Comprimiendo…';
+    zip.file('mapa.kml', kmlOf(list, current));
+    prog('Comprimiendo…');
     const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
-    const name = `${slug(current.name, 40).replace(/-/g, '_')}_${dateTag()}.zip`;
+    const name = `${projSlug(current)}_${dateTag()}.zip`;
     prepared = [new File([blob], name, { type: 'application/zip' })];
-    showReady(`Paquete listo: ${name} (${(blob.size / 1048576).toFixed(1)} MB)`);
-  } catch (e) { toast('Error al exportar: ' + e.message, 5000); }
+    await markExported();
+    showReady(`Paquete listo: ${name} (${mb(blob)})`);
+  } catch (e) { toast('Error al exportar: ' + e.message, 6000); prog(''); }
   setBusy(false);
 });
 $('exp-photos').addEventListener('click', async () => {
-  const list = await sortedPhotos();
+  const list = (await orderedItems(current.id)).filter(i => i.kind === 'photo');
   if (!list.length) return toast('El proyecto no tiene fotos');
-  setBusy(true);
+  setBusy(true); $('exp-ready').classList.remove('on');
   try {
-    const files = [];
+    const files = [], opt = exportOpts();
     for (let i = 0; i < list.length; i++) {
-      $('exp-progress').textContent = `Preparando foto ${i + 1} de ${list.length}…`;
-      files.push(new File([await renderPhoto(list[i], current, true)], fileName(list[i], current), { type: 'image/jpeg' }));
+      prog(`Preparando foto ${i + 1} de ${list.length}…`);
+      files.push(new File([(await renderPhoto(list[i], current, opt)).blob], fileName(list[i], current), { type: 'image/jpeg' }));
     }
     prepared = files;
+    await markExported();
     showReady(`${files.length} fotos listas. En el menú Compartir pulsa «Guardar imágenes».`);
-  } catch (e) { toast('Error al preparar las fotos: ' + e.message, 5000); }
+  } catch (e) { toast('Error al preparar las fotos: ' + e.message, 6000); prog(''); }
   setBusy(false);
 });
 $('exp-csv').addEventListener('click', async () => {
-  const list = await sortedPhotos();
-  if (!list.length) return toast('El proyecto no tiene fotos');
-  const name = `${slug(current.name, 40).replace(/-/g, '_')}_listado.csv`;
+  const list = await orderedItems(current.id);
+  if (!list.length) return toast('El proyecto está vacío');
+  const name = `${projSlug(current)}_listado.csv`;
   prepared = [new File([csvOf(list, current)], name, { type: 'text/csv' })];
   showReady('Listado listo: ' + name);
 });
-function showReady(txt) {
-  $('exp-progress').textContent = '';
-  $('exp-ready-txt').textContent = txt;
-  $('exp-ready').classList.add('on');
-}
-// Compartir va en un toque aparte: iOS solo permite abrir el menú justo después de pulsar.
-$('exp-share').addEventListener('click', async () => {
-  if (!prepared) return;
-  if (navigator.canShare && navigator.canShare({ files: prepared })) {
-    try { await navigator.share({ files: prepared, title: current.name }); }
+async function shareFiles(files, title) {
+  if (navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files, title }); }
     catch (e) { if (e.name !== 'AbortError') toast('No se pudo compartir: ' + e.message, 5000); }
   } else {
-    for (const f of prepared) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(f); a.download = f.name;
+    for (const f of files) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     }
   }
+}
+// Compartir en un toque aparte: iOS solo abre el menú justo después de pulsar
+$('exp-share').addEventListener('click', () => prepared && shareFiles(prepared, current.name));
+
+/* ================= COPIA DE SEGURIDAD ================= */
+$('bk-make').addEventListener('click', async () => {
+  $('bk-make').disabled = true; $('bk-ready').classList.remove('on');
+  try {
+    const zip = new JSZip();
+    const projects = await dbAll('projects'), items = await dbAll('photos');
+    const meta = [];
+    for (let i = 0; i < items.length; i++) {
+      $('bk-progress').textContent = `Copiando ${i + 1} de ${items.length}…`;
+      const it = Object.assign({}, items[i]);
+      if (it.blob) { zip.file(`blobs/${it.id}.jpg`, it.blob); it.blob = `blobs/${it.id}.jpg`; }
+      if (it.thumb) { zip.file(`thumbs/${it.id}.jpg`, it.thumb); it.thumb = `thumbs/${it.id}.jpg`; }
+      meta.push(it);
+    }
+    zip.file('backup.json', JSON.stringify({ app: 'FOTO-Chimo', v: 1, date: Date.now(), projects, items: meta, settings, history }));
+    $('bk-progress').textContent = 'Comprimiendo…';
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+    bkPrepared = [new File([blob], `FOTO-Chimo_copia_${dateTag()}.zip`, { type: 'application/zip' })];
+    $('bk-progress').textContent = '';
+    $('bk-ready-txt').textContent = `Copia lista: ${projects.length} proyectos, ${items.length} elementos (${mb(blob)}). Guárdala en iCloud Drive o Drive.`;
+    $('bk-ready').classList.add('on');
+  } catch (e) { toast('Error en la copia: ' + e.message, 6000); $('bk-progress').textContent = ''; }
+  $('bk-make').disabled = false;
+});
+$('bk-share').addEventListener('click', () => bkPrepared && shareFiles(bkPrepared, 'Copia FOTO-Chimo'));
+$('bk-restore').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const zip = await JSZip.loadAsync(f);
+    const jf = zip.file('backup.json');
+    if (!jf) return toast('Ese archivo no es una copia de FOTO-Chimo', 5000);
+    const data = JSON.parse(await jf.async('string'));
+    if (!confirm(`La copia tiene ${data.projects.length} proyectos y ${data.items.length} elementos. Se añadirán a los que ya tienes. ¿Continuar?`)) return;
+    const map = {};
+    for (const p of data.projects) { const old = p.id; delete p.id; map[old] = await dbPut('projects', p); }
+    for (let i = 0; i < data.items.length; i++) {
+      $('bk-progress').textContent = `Restaurando ${i + 1} de ${data.items.length}…`;
+      const it = data.items[i]; delete it.id;
+      it.projectId = map[it.projectId];
+      if (typeof it.blob === 'string') it.blob = new Blob([await zip.file(it.blob).async('uint8array')], { type: 'image/jpeg' });
+      if (typeof it.thumb === 'string') it.thumb = new Blob([await zip.file(it.thumb).async('uint8array')], { type: 'image/jpeg' });
+      await dbPut('photos', it);
+    }
+    if (data.history) { for (const [k, v] of Object.entries(data.history)) history[k] = Math.max(history[k] || 0, v); await dbPut('kv', history, 'history'); }
+    $('bk-progress').textContent = '';
+    toast('Copia restaurada', 4000);
+  } catch (err) { $('bk-progress').textContent = ''; toast('No se pudo restaurar: ' + err.message, 6000); }
 });
 
 /* ================= AJUSTES ================= */
@@ -803,6 +1458,7 @@ function openSettings() {
   $('set-zone').value = settings.zone;
   $('set-type').innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('');
   $('set-tags').value = tagsFor($('set-type').value).join('\n');
+  $('bk-ready').classList.remove('on');
 }
 $('set-type').addEventListener('change', () => { $('set-tags').value = tagsFor($('set-type').value).join('\n'); });
 $('set-save').addEventListener('click', async () => {
