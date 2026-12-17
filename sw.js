@@ -1,13 +1,19 @@
-// Service worker de FOTO-Chimo: guarda la app para que funcione sin cobertura.
-const CACHE = 'foto-chimo-v3';
+// Service worker de FOTO-Chimo: guarda la app para que funcione sin cobertura
+// y comprueba siempre si hay una versión nueva en GitHub.
+const CACHE = 'foto-chimo-v4';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './lib/piexif.js', './lib/jszip.min.js',
-  './icon-192.png', './icon-512.png', './apple-touch-icon.png'
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png', './portada.jpg'
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' obliga a bajar los archivos nuevos y no la copia vieja del navegador
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(FILES.map((u) => fetch(new Request(u, { cache: 'reload' })).then((r) => r.ok && c.put(u, r)).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
@@ -18,18 +24,15 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Primero la copia guardada (arranca al instante aunque la cobertura sea mala)
-// y, en segundo plano, se descarga la versión nueva para la próxima vez.
+// Primero la copia guardada (arranca al instante aunque no haya cobertura)
+// y en segundo plano se baja la versión nueva, saltándose la caché del navegador.
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((cached) => {
-      const net = fetch(e.request)
+      const net = fetch(e.request.url, { cache: 'no-cache' })
         .then((resp) => {
-          if (resp && resp.ok) {
-            const copy = resp.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
-          }
+          if (resp && resp.ok) { const copy = resp.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
           return resp;
         })
         .catch(() => cached);

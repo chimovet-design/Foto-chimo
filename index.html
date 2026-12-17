@@ -60,6 +60,21 @@
   h2 { font-size:18px; margin:4px 0 10px; }
   .row2 { display:flex; gap:8px; } .row2 > * { flex:1; }
 
+  .cover { position:relative; height:calc(env(safe-area-inset-top) + 260px); overflow:hidden; background:#1A4731; }
+  .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
+  .cover .shade { position:absolute; inset:0; background:linear-gradient(rgba(14,26,19,.35), rgba(14,26,19,0) 25%, rgba(14,26,19,0) 55%, rgba(14,26,19,.85)); }
+  .cover-set { position:absolute; right:8px; top:calc(env(safe-area-inset-top) + 6px); background:rgba(14,26,19,.35); }
+  .cover-t { position:absolute; left:20px; right:20px; bottom:14px; color:#fff; display:flex; flex-direction:column; gap:3px; }
+  .cover-t strong { font-size:28px; text-shadow:0 1px 6px rgba(0,0,0,.5); } .cover-t span { font-size:13px; color:#DDEBD2; }
+  .sechead { display:flex; justify-content:space-between; align-items:baseline; margin:6px 0 10px; }
+  .sechead h2 { margin:0; font-size:17px; } .sechead span { font-size:12px; color:var(--muted); }
+  .linkbtn { border:none; background:none; color:var(--main); font-weight:bold; font-size:13px; padding:6px 0; }
+  .tiles { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-bottom:16px; }
+  .tile { border:none; background:#fff; border-radius:14px; padding:10px 4px 10px; display:flex; flex-direction:column; align-items:center; gap:7px; box-shadow:0 1px 2px rgba(26,71,49,.15); color:var(--ink); position:relative; }
+  .tile:active { transform:scale(.97); }
+  .tile .ic { width:54px; height:54px; display:flex; align-items:center; justify-content:center; }
+  .tile .nm { font-size:12px; font-weight:bold; text-align:center; line-height:1.2; }
+  .tile .ct { position:absolute; top:6px; right:6px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#E3EEDA; color:var(--deep); font-size:11px; font-weight:bold; display:flex; align-items:center; justify-content:center; }
   /* Captura */
   .gps { background:#16261C; border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; }
   .gps .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
@@ -148,21 +163,35 @@
 
 <!-- ============ INICIO ============ -->
 <section class="screen on" id="s-projects">
-  <header class="bar">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A9D08E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:6px"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-    <h1>FOTO-Chimo</h1>
-    <button class="iconbtn" data-go="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#1A4731"/><circle cx="15" cy="12" r="2" fill="#1A4731"/><circle cx="8" cy="18" r="2" fill="#1A4731"/></svg></button>
-  </header>
-  <main>
+  <div class="cover">
+    <img src="portada.jpg" alt="">
+    <div class="shade"></div>
+    <button class="iconbtn cover-set" data-go="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#1A4731"/><circle cx="15" cy="12" r="2" fill="#1A4731"/><circle cx="8" cy="18" r="2" fill="#1A4731"/></svg></button>
+    <div class="cover-t"><strong>FOTO-Chimo</strong><span>Fotos de campo georreferenciadas</span></div>
+  </div>
+  <main style="padding-top:14px">
     <button class="hero" id="hero" style="display:none">
-      <div class="ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+      <div class="ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
       <div class="tx"><small>SEGUIR CON EL ÚLTIMO</small><strong id="hero-name"></strong><span id="hero-sub"></span></div>
     </button>
+    <div class="sechead"><h2>Nuevo proyecto</h2><span>Toca un tipo</span></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="sechead" id="rec-head" style="display:none"><h2>Recientes</h2><button class="linkbtn" data-go="all" id="rec-all">Ver todos</button></div>
+    <div id="recent"></div>
+  </main>
+</section>
+
+<!-- ============ TODOS LOS PROYECTOS ============ -->
+<section class="screen" id="s-all">
+  <header class="bar">
+    <button class="iconbtn" data-go="projects" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong>Todos los proyectos</strong><span id="all-sub"></span></div>
+  </header>
+  <main>
     <label for="q" class="f" style="margin-top:0">Buscar</label>
     <input class="txt" id="q" placeholder="Proyecto, municipio, titular o expediente" autocomplete="off" type="search">
     <div class="filters" id="filters"></div>
     <div id="project-list"></div>
-    <button class="big alt" id="btn-new" style="margin-top:6px">+ Nuevo proyecto</button>
     <p class="muted" style="margin-top:12px">Mantén pulsado un proyecto para editar su ficha o borrarlo.</p>
   </main>
 </section>
@@ -361,7 +390,7 @@
     <button class="big" id="set-save">Guardar ajustes</button>
     <div style="height:10px"></div>
     <button class="big alt" id="set-clearhist">Borrar las descripciones aprendidas</button>
-    <p class="muted" style="margin-top:18px">FOTO-Chimo v1.1 · Los datos se guardan solo en este iPhone.</p>
+    <p class="muted" style="margin-top:18px">FOTO-Chimo v1.2 · Los datos se guardan solo en este iPhone.</p>
   </main>
 </section>
 
@@ -432,6 +461,21 @@ const TYPES = {
           tags: ['Vista general','Fachada','Nave','Interior','Instalaciones','Maquinaria','Cultivo','Plantación','Riego','Estado de conservación','Detalle'] },
   otro: { name: 'Otro', short: 'Otros', abbr: '··', color: '#4A5A4F', tags: ['Vista general','Detalle','Acceso'] }
 };
+
+const TYPE_ICONS = {
+  nz:'<ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="9.8" cy="6.4" r="1.8"/><circle cx="14.2" cy="6.4" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/>',
+  coto:'<path d="M12 21c-2 0-3.5-2-3.5-5l-1-3h9l-1 3c0 3-1.5 5-3.5 5z"/><path d="M8 13 5 9 4.5 4M5 9 2 8M6 10.5 7 6M16 13l3-4 .5-5M19 9l3-1M18 10.5 17 6"/>',
+  rega:'<path d="M3 20v-9l6-4 6 4v9"/><path d="M7 20v-5h4v5"/><path d="M17 20V8a2 2 0 0 1 4 0v12"/><path d="M2 20h20"/>',
+  su:'<path d="M12 22V5"/><path d="M12 10c-3 0-4-2-4-4 2 0 4 1 4 4zM12 10c3 0 4-2 4-4-2 0-4 1-4 4zM12 15c-3 0-4-2-4-4 2 0 4 1 4 4zM12 15c3 0 4-2 4-4-2 0-4 1-4 4z"/>',
+  rec:'<path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/>',
+  finca:'<path d="M2 20h20"/><path d="M8 20v-5"/><circle cx="8" cy="10" r="4"/><path d="M14 17h8M15 14h6"/>',
+  val:'<path d="M7 15a4 4 0 0 1-.5-8 5 5 0 0 1 9.6-1.4A3.6 3.6 0 1 1 17 15H7z"/><path d="M8 18.5v1M12 18v1M16 18.5v1M10 21.5v.5M14 21.5v.5"/>',
+  tas:'<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/><path d="M10 13l4-4M12 15l3-3"/>',
+  otro:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'
+};
+const TILE_ORDER = ['nz','rega','coto','su','rec','tas','finca','val','otro'];
+const TILE_NAME = { nz:'Núcleo zoológico', rega:'REGA', coto:'Coto de caza', su:'Solicitud única', rec:'Recurso', tas:'Tasación', finca:'Finca', val:'Valoración', otro:'Otro' };
+function typeSvg(k, size = 26, color = '#fff', sw = 1.8) { return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYPE_ICONS[k] || TYPE_ICONS.otro}</svg>`; }
 
 /* ================= BASE DE DATOS ================= */
 let db;
@@ -549,6 +593,7 @@ function go(name) {
   window.scrollTo(0, 0);
   if (name === 'capture' || name === 'measure') startGPS(); else stopGPS();
   if (name === 'projects') renderProjects();
+  if (name === 'all') renderAll();
   if (name === 'gallery') renderGallery();
   if (name === 'export') openExport();
   if (name === 'settings') openSettings();
@@ -558,10 +603,23 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
 
 /* ================= INICIO ================= */
 function pendingCount(p, items) { const e = p.exportedAt || 0; return items.filter(i => (i.mod || i.ts) > e).length; }
+async function projectCard(p) {
+  const t = typeOf(p), items = await itemsOf(p.id), n = items.length, pend = pendingCount(p, items);
+  const b = document.createElement('button'); b.className = 'card';
+  const tag = !n ? '' : pend ? `<span class="tagp pend">${pend} sin exportar</span>` : '<span class="tagp ok">Exportado</span>';
+  b.innerHTML = `<div class="badge" style="background:${t.color}">${typeSvg(TYPES[p.type] ? p.type : 'otro', 22)}</div>
+    <div class="info"><strong>${esc(p.name)}</strong><span>${p.mun ? esc(p.mun) + ' · ' : ''}${n} elemento${n === 1 ? '' : 's'} · ${fmtDate(p.updated || p.created)}</span></div>${tag}`;
+  let timer, long = false;
+  b.addEventListener('touchstart', () => { long = false; timer = setTimeout(() => { long = true; openFicha('edit', p.id, 'projects'); }, 650); }, { passive: true });
+  b.addEventListener('touchend', () => clearTimeout(timer));
+  b.addEventListener('touchmove', () => clearTimeout(timer), { passive: true });
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('click', () => { if (!long) openProject(p.id); });
+  return b;
+}
 async function renderProjects() {
   freeUrls();
   const all = (await dbAll('projects')).sort((a, b) => (b.updated || 0) - (a.updated || 0));
-  // Seguir con el último
   if (all.length) {
     const p = all[0], n = (await itemsOf(p.id)).length;
     $('hero').style.display = 'flex';
@@ -569,49 +627,50 @@ async function renderProjects() {
     $('hero-sub').textContent = `${n} elemento${n === 1 ? '' : 's'} · ${fmtDate(p.updated)} ${fmtTime(p.updated)}`;
     $('hero').onclick = () => openProject(p.id);
   } else $('hero').style.display = 'none';
-  // Filtros por tipo presentes
-  const present = [...new Set(all.map(p => p.type))];
+  const count = {}; all.forEach(p => { const k = TYPES[p.type] ? p.type : 'otro'; count[k] = (count[k] || 0) + 1; });
+  const tiles = $('tiles'); tiles.innerHTML = '';
+  TILE_ORDER.forEach(k => {
+    const b = document.createElement('button'); b.className = 'tile';
+    b.innerHTML = `<span class="ic">${typeSvg(k, 50, TYPES[k].color, 1.7)}</span><span class="nm">${TILE_NAME[k]}</span>` + (count[k] ? `<span class="ct">${count[k]}</span>` : '');
+    b.setAttribute('aria-label', `Nuevo proyecto: ${TYPES[k].name}`);
+    b.onclick = () => openFicha('new', null, 'projects', k);
+    tiles.appendChild(b);
+  });
+  $('rec-head').style.display = all.length ? 'flex' : 'none';
+  $('rec-all').textContent = `Ver todos (${all.length})`;
+  const r = $('recent'); r.innerHTML = '';
+  for (const p of all.slice(0, 3)) r.appendChild(await projectCard(p));
+}
+async function renderAll() {
+  const all = (await dbAll('projects')).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  $('all-sub').textContent = `${all.length} proyecto${all.length === 1 ? '' : 's'}`;
+  const present = [...new Set(all.map(p => TYPES[p.type] ? p.type : 'otro'))];
   const f = $('filters'); f.innerHTML = '';
   if (present.length > 1) {
-    [['all', 'Todos'], ...present.map(t => [t, (TYPES[t] || TYPES.otro).short])].forEach(([k, lab]) => {
+    [['all', 'Todos'], ...present.map(t => [t, TYPES[t].short])].forEach(([k, lab]) => {
       const b = document.createElement('button'); b.className = 'fchip' + (filterType === k ? ' on' : ''); b.textContent = lab;
-      b.onclick = () => { filterType = k; renderProjects(); };
+      b.onclick = () => { filterType = k; renderAll(); };
       f.appendChild(b);
     });
   }
-  const q = $('q').value.trim().toLowerCase();
+  const q = $('q').value.trim();
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const list = all.filter(p => (filterType === 'all' || p.type === filterType) &&
+  const list = all.filter(p => (filterType === 'all' || (TYPES[p.type] ? p.type : 'otro') === filterType) &&
     (!q || norm([p.name, p.mun, p.tit, p.exp].join(' ')).includes(norm(q))));
   const box = $('project-list'); box.innerHTML = '';
-  if (!all.length) { box.innerHTML = '<div class="empty">Todavía no hay proyectos.<br>Crea el primero con el botón de abajo.</div>'; return; }
-  if (!list.length) { box.innerHTML = '<div class="empty">Ningún proyecto coincide con la búsqueda.</div>'; return; }
-  for (const p of list) {
-    const t = typeOf(p), items = await itemsOf(p.id), n = items.length, pend = pendingCount(p, items);
-    const b = document.createElement('button'); b.className = 'card';
-    const tag = !n ? '' : pend ? `<span class="tagp pend">${pend} sin exportar</span>` : '<span class="tagp ok">Exportado</span>';
-    b.innerHTML = `<div class="badge" style="background:${t.color}">${t.abbr}</div>
-      <div class="info"><strong>${esc(p.name)}</strong><span>${p.mun ? esc(p.mun) + ' · ' : ''}${n} elemento${n === 1 ? '' : 's'} · ${fmtDate(p.updated || p.created)}</span></div>${tag}`;
-    let timer, long = false;
-    b.addEventListener('touchstart', () => { long = false; timer = setTimeout(() => { long = true; openFicha('edit', p.id, 'projects'); }, 650); }, { passive: true });
-    b.addEventListener('touchend', () => clearTimeout(timer));
-    b.addEventListener('touchmove', () => clearTimeout(timer), { passive: true });
-    b.addEventListener('contextmenu', (e) => e.preventDefault());
-    b.addEventListener('click', () => { if (!long) openProject(p.id); });
-    box.appendChild(b);
-  }
+  if (!list.length) { box.innerHTML = '<div class="empty">Ningún proyecto coincide.</div>'; return; }
+  for (const p of list) box.appendChild(await projectCard(p));
 }
-$('q').addEventListener('input', () => renderProjects());
-$('btn-new').addEventListener('click', () => openFicha('new', null, 'projects'));
+$('q').addEventListener('input', () => renderAll());
 
 /* ================= FICHA DEL PROYECTO ================= */
-async function openFicha(mode, id, ret) {
+async function openFicha(mode, id, ret, presetType) {
   fichaMode = mode; fichaReturn = ret;
   $('fi-type').innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('');
   const p = mode === 'edit' ? await dbGet('projects', id) : {};
   if (mode === 'edit') current = p;
   $('fi-title').textContent = mode === 'edit' ? p.name : 'Nuevo proyecto';
-  $('fi-name').value = p.name || ''; $('fi-type').value = p.type || 'nz';
+  $('fi-name').value = p.name || ''; $('fi-type').value = p.type || presetType || 'nz';
   $('fi-mun').value = p.mun || ''; $('fi-tit').value = p.tit || ''; $('fi-exp').value = p.exp || ''; $('fi-notes').value = p.notes || '';
   $('fi-del').style.display = mode === 'edit' ? 'block' : 'none';
   $('fi-save').textContent = mode === 'edit' ? 'Guardar ficha' : 'Crear y empezar a fotografiar';
@@ -1481,7 +1540,12 @@ $('set-clearhist').addEventListener('click', async () => {
   history = (await dbGet('kv', 'history')) || {};
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   renderProjects();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    const had = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  }
 })();
 </script>
 </body>
