@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FOTO-Chimo</title>
+<meta name="theme-color" content="#1A4731">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FOTO-Chimo">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="lib/piexif.js"></script>
+<script src="lib/jszip.min.js"></script>
+<style>
+  :root { --deep:#1A4731; --main:#106A1B; --light:#A9D08E; --bg:#F4F7F2; --ink:#1A2A1F; --muted:#4A5A4F; --line:#D5DECF; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family: Arial, Helvetica, sans-serif; }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  header.bar { background:var(--deep); color:#fff; padding: calc(env(safe-area-inset-top) + 12px) 12px 12px; display:flex; align-items:center; gap:8px; position:sticky; top:0; z-index:5; }
+  header.bar h1 { margin:0; font-size:22px; }
+  header.bar .t { flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; }
+  header.bar .t strong { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header.bar .t span { font-size:12px; color:#CFE5BF; }
+  .iconbtn { width:44px; height:44px; border:none; background:transparent; color:#fff; display:flex; align-items:center; justify-content:center; border-radius:10px; flex:none; }
+  .pill { height:40px; padding:0 14px; border:none; border-radius:10px; background:var(--light); color:var(--deep); font-weight:bold; font-size:14px; flex:none; }
+  main { padding:16px; }
+  .screen { display:none; } .screen.on { display:block; }
+  .card { background:#fff; border-radius:12px; padding:14px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 1px 2px rgba(26,71,49,.15); margin-bottom:10px; width:100%; border:none; text-align:left; font-family:inherit; color:inherit; }
+  .badge { width:44px; height:44px; border-radius:10px; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; flex:none; }
+  .card .info { flex:1; display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .card .info strong { font-size:16px; }
+  .card .info span { font-size:13px; color:var(--muted); }
+  .big { width:100%; height:54px; border:none; border-radius:14px; background:var(--main); color:#fff; font-size:17px; font-weight:bold; font-family:inherit; }
+  .big.alt { background:#fff; color:var(--deep); border:2px solid var(--main); }
+  .big:disabled { opacity:.5; }
+  label.f { display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; }
+  input.txt, select, textarea { width:100%; min-height:48px; border-radius:10px; border:2px solid var(--line); padding:0 12px; font-size:17px; font-family:inherit; color:var(--ink); background:#fff; }
+  textarea { padding:10px 12px; min-height:140px; font-size:15px; line-height:1.4; }
+  input.txt:focus, select:focus, textarea:focus { outline:none; border-color:var(--main); }
+  .empty { text-align:center; color:var(--muted); padding:40px 10px; font-size:15px; line-height:1.5; }
+  .muted { color:var(--muted); font-size:13px; line-height:1.45; }
+  h2 { font-size:18px; margin:4px 0 12px; }
+
+  /* Captura */
+  #s-capture { background:#0E1A13; color:#fff; min-height:100vh; }
+  #s-capture main { padding:12px 16px 24px; }
+  .gps { background:#16261C; border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+  .gps .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .acc { padding:5px 10px; border-radius:8px; font-size:13px; font-weight:bold; background:#555; }
+  .acc.ok { background:var(--main); } .acc.mid { background:#B7791F; } .acc.bad { background:#9B2C2C; }
+  .utm { font-size:20px; font-weight:bold; letter-spacing:.2px; }
+  .ll { font-size:13px; color:#CFE5BF; }
+  #s-capture label.f { color:#CFE5BF; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip { height:34px; padding:0 12px; border-radius:17px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:14px; font-family:inherit; }
+  .shoot { display:flex; align-items:center; justify-content:space-between; margin-top:22px; }
+  .shutter { width:84px; height:84px; border-radius:50%; border:5px solid #fff; background:var(--main); display:flex; align-items:center; justify-content:center; }
+  .shutter:active { background:var(--deep); }
+  .side { width:56px; height:56px; border-radius:12px; border:none; background:var(--light); color:var(--deep); font-weight:bold; font-size:16px; font-family:inherit; }
+  .side.ghost { background:transparent; border:1px solid #4F7A5D; color:#fff; }
+  .toast { position:fixed; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom) + 20px); background:var(--deep); color:#fff; padding:14px 16px; border-radius:12px; font-size:15px; box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:50; display:none; }
+  .toast.on { display:block; }
+  .lastshot { display:flex; gap:10px; align-items:center; margin-top:16px; background:#16261C; border-radius:12px; padding:8px; }
+  .lastshot img { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+  .lastshot span { font-size:13px; color:#CFE5BF; }
+
+  /* Galería */
+  .grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+  .thumb { position:relative; aspect-ratio:1; border-radius:6px; overflow:hidden; background:#ddd; border:none; padding:0; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb b { position:absolute; left:4px; bottom:4px; background:var(--deep); color:#fff; font-size:11px; padding:2px 5px; border-radius:4px; }
+  .thumb i { position:absolute; left:0; right:0; top:0; background:rgba(0,0,0,.55); color:#fff; font-style:normal; font-size:10px; padding:3px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; }
+
+  /* Modal */
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:40; display:none; align-items:flex-end; }
+  .modal.on { display:flex; }
+  .sheet { background:#fff; width:100%; max-height:92vh; overflow:auto; border-radius:18px 18px 0 0; padding:16px 16px calc(env(safe-area-inset-bottom) + 20px); }
+  .sheet img { width:100%; max-height:42vh; object-fit:contain; background:#111; border-radius:10px; }
+  .rowbtn { display:flex; gap:8px; margin-top:14px; }
+  .rowbtn .big { flex:1; }
+  .danger { width:54px; height:54px; border-radius:14px; border:1px solid var(--line); background:#fff; color:#8A2C1E; flex:none; }
+  .kv { font-size:13px; color:var(--muted); line-height:1.6; margin-top:10px; }
+
+  /* Exportar */
+  .opt { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; width:100%; text-align:left; font-family:inherit; color:var(--ink); display:flex; flex-direction:column; gap:6px; }
+  .opt strong { font-size:16px; color:var(--main); }
+  .opt span { font-size:13px; line-height:1.45; color:#3E4E43; }
+  .check { display:flex; align-items:center; gap:10px; font-size:15px; padding:8px 0; }
+  .check input { width:22px; height:22px; accent-color:var(--main); flex:none; }
+  .warn { background:#FFF4E0; color:#6B4510; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.45; margin-top:12px; }
+  .ready { background:#E3EEDA; border-radius:14px; padding:16px; margin-top:12px; display:none; }
+  .ready.on { display:block; }
+  .progress { font-size:14px; color:var(--deep); margin:10px 0; min-height:18px; }
+</style>
+</head>
+<body>
+
+<!-- ============ PROYECTOS ============ -->
+<section class="screen on" id="s-projects">
+  <header class="bar">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A9D08E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <div class="t"><h1>FOTO-Chimo</h1><span>Fotos de campo georreferenciadas</span></div>
+    <button class="iconbtn" id="btn-settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#1A4731"/><circle cx="15" cy="12" r="2" fill="#1A4731"/><circle cx="8" cy="18" r="2" fill="#1A4731"/></svg></button>
+  </header>
+  <main>
+    <h2>Proyectos</h2>
+    <div id="project-list"></div>
+    <button class="big" id="btn-new">+ Nuevo proyecto</button>
+  </main>
+</section>
+
+<!-- ============ NUEVO PROYECTO ============ -->
+<section class="screen" id="s-new">
+  <header class="bar">
+    <button class="iconbtn" data-go="projects" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong>Nuevo proyecto</strong></div>
+  </header>
+  <main>
+    <label class="f" for="np-name">Nombre del proyecto</label>
+    <input class="txt" id="np-name" placeholder="Ej.: NZ Granja escuela Los Almendros" autocomplete="off">
+    <label class="f" for="np-type">Tipo</label>
+    <select id="np-type"></select>
+    <div style="height:20px"></div>
+    <button class="big" id="np-create">Crear y empezar a fotografiar</button>
+  </main>
+</section>
+
+<!-- ============ CAPTURA ============ -->
+<section class="screen" id="s-capture">
+  <header class="bar" style="background:#0E1A13">
+    <button class="iconbtn" data-go="projects" aria-label="Volver a proyectos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong id="cap-title">Proyecto</strong><span id="cap-next">Siguiente foto: nº 001</span></div>
+  </header>
+  <main>
+    <div class="gps">
+      <div class="row"><span style="font-size:12px;color:#CFE5BF">UTM ETRS89 · H<span id="cap-zone">30</span></span><span class="acc" id="cap-acc">Buscando GPS…</span></div>
+      <div class="utm" id="cap-utm">X — · Y —</div>
+      <div class="ll" id="cap-ll">Esperando posición</div>
+    </div>
+
+    <label class="f" for="cap-desc">Descripción de la foto (teclea o dicta con el micrófono del teclado)</label>
+    <input class="txt" id="cap-desc" list="hist" placeholder="Ej.: fachada derecha" autocomplete="off" enterkeyhint="done">
+    <datalist id="hist"></datalist>
+    <div class="chips" id="cap-chips"></div>
+
+    <div class="shoot">
+      <button class="side" id="cap-gallery" aria-label="Ver fotos del proyecto">0</button>
+      <label class="shutter" aria-label="Hacer foto">
+        <input type="file" id="cap-file" accept="image/*" capture="environment" style="display:none">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      </label>
+      <button class="side ghost" id="cap-export" aria-label="Exportar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 15v5h14v-5"/></svg>
+      </button>
+    </div>
+    <div class="lastshot" id="cap-last" style="display:none"><img id="cap-last-img" alt=""><span id="cap-last-txt"></span></div>
+  </main>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section class="screen" id="s-gallery">
+  <header class="bar">
+    <button class="iconbtn" data-go="capture" aria-label="Volver a la cámara"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong id="gal-title">Proyecto</strong><span id="gal-sub"></span></div>
+    <button class="pill" data-go="export">Exportar</button>
+  </header>
+  <main>
+    <p class="muted" style="margin:0 0 10px">Toca una foto para ver sus datos o corregir la descripción.</p>
+    <div class="grid" id="gal-grid"></div>
+  </main>
+</section>
+
+<!-- ============ EXPORTAR ============ -->
+<section class="screen" id="s-export">
+  <header class="bar">
+    <button class="iconbtn" data-go="gallery" aria-label="Volver a la galería"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong>Exportar proyecto</strong><span id="exp-sub"></span></div>
+  </header>
+  <main>
+    <button class="opt" id="exp-zip"><strong>Paquete del proyecto (.zip)</strong><span>Fotos con cajetín, listado CSV para Excel y mapa KML para Google Earth o QGIS. Lo guardas en Archivos, iCloud o Drive, o lo mandas por correo.</span></button>
+    <button class="opt" id="exp-photos"><strong>Guardar en Fotos</strong><span>Prepara las fotos con cajetín y abre el menú Compartir. Pulsa «Guardar imágenes» para pasarlas al carrete.</span></button>
+    <button class="opt" id="exp-csv"><strong>Solo el listado (CSV)</strong><span>Relación de fotos con descripción y coordenadas.</span></button>
+    <label class="check"><input type="checkbox" id="exp-orig"> Incluir también las fotos originales, sin cajetín</label>
+    <div class="progress" id="exp-progress"></div>
+    <div class="ready" id="exp-ready">
+      <p style="margin:0 0 12px;font-size:15px" id="exp-ready-txt">Listo.</p>
+      <button class="big" id="exp-share">Compartir / guardar</button>
+    </div>
+    <div class="warn">Exporta al terminar cada visita. iOS puede borrar los datos de la app si pasa mucho tiempo sin abrirla.</div>
+  </main>
+</section>
+
+<!-- ============ AJUSTES ============ -->
+<section class="screen" id="s-settings">
+  <header class="bar">
+    <button class="iconbtn" data-go="projects" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t"><strong>Ajustes</strong></div>
+  </header>
+  <main>
+    <label class="check"><input type="checkbox" id="set-desc"> Mostrar la descripción dentro del cajetín</label>
+    <label class="f" for="set-zone">Huso UTM</label>
+    <select id="set-zone">
+      <option value="30">Siempre huso 30 (recomendado en la Comunitat Valenciana)</option>
+      <option value="auto">Automático según la longitud</option>
+    </select>
+    <label class="f" for="set-type">Etiquetas rápidas del tipo de proyecto</label>
+    <select id="set-type"></select>
+    <label class="f" for="set-tags">Una etiqueta por línea</label>
+    <textarea id="set-tags"></textarea>
+    <div style="height:12px"></div>
+    <button class="big" id="set-save">Guardar ajustes</button>
+    <div style="height:12px"></div>
+    <button class="big alt" id="set-clearhist">Borrar las descripciones aprendidas</button>
+    <p class="muted" style="margin-top:18px">FOTO-Chimo v1.0 · Los datos se guardan solo en este iPhone.</p>
+  </main>
+</section>
+
+<!-- ============ FICHA DE FOTO ============ -->
+<div class="modal" id="m-photo">
+  <div class="sheet">
+    <img id="mp-img" alt="Foto seleccionada">
+    <h2 style="margin-top:12px" id="mp-title">Foto</h2>
+    <label class="f" for="mp-desc" style="margin-top:4px">Descripción</label>
+    <input class="txt" id="mp-desc" list="hist" autocomplete="off" enterkeyhint="done">
+    <div class="kv" id="mp-kv"></div>
+    <div class="rowbtn">
+      <button class="big alt" id="mp-close">Cerrar</button>
+      <button class="big" id="mp-save">Guardar</button>
+      <button class="danger" id="mp-del" aria-label="Borrar foto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= CONFIGURACIÓN ================= */
+const TYPES = {
+  nz:   { name: 'Núcleo zoológico', abbr: 'NZ', color: '#106A1B',
+          tags: ['Fachada principal','Fachada derecha','Fachada izquierda','Fachada posterior','Acceso','Instalaciones','Alojamientos','Vallado perimetral','Bebederos','Comederos','Zona de aislamiento','Estercolero','Almacén de pienso','Vado sanitario','Contenedor de cadáveres'] },
+  coto: { name: 'Coto de caza', abbr: 'CC', color: '#1A4731',
+          tags: ['Comedero','Bebedero','Majano','Señalización','Cultivo para caza','Zona de reserva','Vallado','Puesto','Charca','Muladar','Vista general'] },
+  finca:{ name: 'Finca / explotación', abbr: 'FI', color: '#5B7F3A',
+          tags: ['Vista general','Parcela','Cultivo','Nave','Maquinaria','Balsa','Riego','Camino de acceso','Lindero'] },
+  val:  { name: 'Valoración', abbr: 'VA', color: '#7A8F2E',
+          tags: ['Vista general','Daño','Detalle del daño','Cultivo afectado','Infraestructura','Muro','Camino','Maquinaria'] },
+  otro: { name: 'Otro', abbr: '··', color: '#4A5A4F', tags: ['Vista general','Detalle','Acceso'] }
+};
+
+/* ================= BASE DE DATOS (IndexedDB) ================= */
+let db;
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('foto-chimo', 1);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      d.createObjectStore('projects', { keyPath: 'id', autoIncrement: true });
+      const ph = d.createObjectStore('photos', { keyPath: 'id', autoIncrement: true });
+      ph.createIndex('project', 'projectId');
+      d.createObjectStore('kv');
+    };
+    r.onsuccess = () => { db = r.result; res(); };
+    r.onerror = () => rej(r.error);
+  });
+}
+function tx(store, mode, fn) {
+  return new Promise((res, rej) => {
+    const t = db.transaction(store, mode);
+    const s = t.objectStore(store);
+    let out;
+    const req = fn(s);
+    if (req) req.onsuccess = () => { out = req.result; };
+    t.oncomplete = () => res(out);
+    t.onerror = () => rej(t.error);
+    t.onabort = () => rej(t.error);
+  });
+}
+const dbGet    = (st, k)    => tx(st, 'readonly',  s => s.get(k));
+const dbPut    = (st, v, k) => tx(st, 'readwrite', s => k === undefined ? s.put(v) : s.put(v, k));
+const dbDel    = (st, k)    => tx(st, 'readwrite', s => s.delete(k));
+const dbAll    = (st)       => tx(st, 'readonly',  s => s.getAll());
+const photosOf = (pid)      => tx('photos', 'readonly', s => s.index('project').getAll(pid));
+
+/* ================= ESTADO ================= */
+let settings = { descInBox: false, zone: '30', tags: {} };
+let history = {};          // descripción -> nº de usos
+let current = null;        // proyecto abierto
+let fix = null;            // última posición GPS
+let watchId = null;
+let editing = null;        // foto abierta en la ficha
+let prepared = null;       // archivos preparados para compartir
+const urls = [];           // object URLs a liberar
+
+const $ = (id) => document.getElementById(id);
+function toast(msg, ms = 2600) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms);
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pad3(n) { return String(n).padStart(3, '0'); }
+function tagsFor(type) { return settings.tags[type] || TYPES[type].tags; }
+
+/* ================= COORDENADAS UTM (ETRS89 ≈ WGS84, GRS80) ================= */
+function toUTM(lat, lon, forceZone) {
+  const zone = forceZone || Math.floor((lon + 180) / 6) + 1;
+  const a = 6378137.0, f = 1 / 298.257222101, e2 = f * (2 - f), k0 = 0.9996;
+  const l0 = (zone * 6 - 183) * Math.PI / 180, p = lat * Math.PI / 180, l = lon * Math.PI / 180;
+  const N = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2), T = Math.tan(p) ** 2;
+  const ep = e2 / (1 - e2), C = ep * Math.cos(p) ** 2, A = Math.cos(p) * (l - l0);
+  const e4 = e2 * e2, e6 = e4 * e2;
+  const M = a * ((1 - e2/4 - 3*e4/64 - 5*e6/256) * p - (3*e2/8 + 3*e4/32 + 45*e6/1024) * Math.sin(2*p)
+          + (15*e4/256 + 45*e6/1024) * Math.sin(4*p) - (35*e6/3072) * Math.sin(6*p));
+  const x = k0 * N * (A + (1 - T + C) * A**3 / 6 + (5 - 18*T + T*T + 72*C - 58*ep) * A**5 / 120) + 500000;
+  let y = k0 * (M + N * Math.tan(p) * (A*A/2 + (5 - T + 9*C + 4*C*C) * A**4 / 24 + (61 - 58*T + T*T + 600*C - 330*ep) * A**6 / 720));
+  if (lat < 0) y += 10000000;
+  return { x: Math.round(x), y: Math.round(y), zone };
+}
+function zoneSetting() { return settings.zone === 'auto' ? null : 30; }
+function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function fmtLL(lat, lon) {
+  const f = (v) => Math.abs(v).toFixed(5).replace('.', ',');
+  return `${f(lat)} ${lat >= 0 ? 'N' : 'S'} · ${f(lon)} ${lon >= 0 ? 'E' : 'O'}`;
+}
+function fmtDate(ts) { const d = new Date(ts); return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; }
+function fmtTime(ts) { const d = new Date(ts); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+
+/* ================= NAVEGACIÓN ================= */
+function go(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  $('s-' + name).classList.add('on');
+  window.scrollTo(0, 0);
+  if (name === 'capture') startGPS(); else stopGPS();
+  if (name === 'projects') renderProjects();
+  if (name === 'gallery') renderGallery();
+  if (name === 'export') openExport();
+  if (name === 'settings') openSettings();
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+
+/* ================= PROYECTOS ================= */
+async function renderProjects() {
+  const list = (await dbAll('projects')).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  const box = $('project-list');
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">Todavía no hay proyectos.<br>Crea el primero con el botón de abajo.</div>';
+    return;
+  }
+  box.innerHTML = '';
+  for (const p of list) {
+    const t = TYPES[p.type] || TYPES.otro;
+    const n = (await photosOf(p.id)).length;
+    const b = document.createElement('button');
+    b.className = 'card';
+    b.innerHTML = `<div class="badge" style="background:${t.color}">${t.abbr}</div>
+      <div class="info"><strong>${esc(p.name)}</strong><span>${t.name} · ${n} foto${n === 1 ? '' : 's'} · ${fmtDate(p.updated || p.created)}</span></div>`;
+    b.addEventListener('click', () => openProject(p.id));
+    // mantener pulsado para borrar
+    let timer;
+    b.addEventListener('touchstart', () => { timer = setTimeout(() => askDeleteProject(p), 800); }, { passive: true });
+    b.addEventListener('touchend', () => clearTimeout(timer));
+    b.addEventListener('touchmove', () => clearTimeout(timer), { passive: true });
+    box.appendChild(b);
+  }
+  const hint = document.createElement('p');
+  hint.className = 'muted'; hint.style.margin = '4px 0 16px';
+  hint.textContent = 'Mantén pulsado un proyecto para borrarlo.';
+  box.appendChild(hint);
+}
+async function askDeleteProject(p) {
+  const n = (await photosOf(p.id)).length;
+  if (!confirm(`¿Borrar el proyecto «${p.name}» y sus ${n} fotos? No se puede deshacer. Exporta antes si las necesitas.`)) return;
+  for (const ph of await photosOf(p.id)) await dbDel('photos', ph.id);
+  await dbDel('projects', p.id);
+  renderProjects();
+}
+$('btn-new').addEventListener('click', () => {
+  $('np-name').value = '';
+  $('np-type').innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('');
+  go('new');
+  setTimeout(() => $('np-name').focus(), 300);
+});
+$('np-create').addEventListener('click', async () => {
+  const name = $('np-name').value.trim();
+  if (!name) { toast('Pon un nombre al proyecto'); return; }
+  const now = Date.now();
+  const id = await dbPut('projects', { name, type: $('np-type').value, created: now, updated: now, counter: 0 });
+  openProject(id);
+});
+async function openProject(id) {
+  current = await dbGet('projects', id);
+  $('cap-title').textContent = current.name;
+  $('cap-desc').value = '';
+  $('cap-last').style.display = 'none';
+  await refreshCaptureInfo();
+  go('capture');
+}
+$('btn-settings').addEventListener('click', () => go('settings'));
+
+/* ================= GPS ================= */
+function startGPS() {
+  if (watchId !== null || !navigator.geolocation) return;
+  watchId = navigator.geolocation.watchPosition(
+    (pos) => { fix = pos; showFix(); },
+    (err) => {
+      $('cap-acc').className = 'acc bad';
+      $('cap-acc').textContent = err.code === 1 ? 'GPS sin permiso' : 'Sin señal GPS';
+      if (err.code === 1) $('cap-ll').textContent = 'Activa la ubicación: Ajustes › Privacidad › Localización';
+    },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 }
+  );
+}
+function stopGPS() { if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; } }
+function showFix() {
+  const c = fix.coords, u = toUTM(c.latitude, c.longitude, zoneSetting());
+  $('cap-zone').textContent = u.zone;
+  $('cap-utm').textContent = `X ${fmtNum(u.x)} · Y ${fmtNum(u.y)}`;
+  $('cap-ll').textContent = fmtLL(c.latitude, c.longitude);
+  const acc = Math.round(c.accuracy);
+  $('cap-acc').textContent = `GPS ±${acc} m`;
+  $('cap-acc').className = 'acc ' + (acc <= 10 ? 'ok' : acc <= 30 ? 'mid' : 'bad');
+}
+
+/* ================= ETIQUETAS Y DESCRIPCIONES APRENDIDAS ================= */
+function renderChips() {
+  const base = tagsFor(current.type);
+  const learned = Object.entries(history).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  const score = (t) => history[t.toLowerCase()] || 0;
+  // primero las de la lista base ordenadas por uso, luego las aprendidas que no están en la base
+  const baseLower = base.map(t => t.toLowerCase());
+  const ordered = [...base].sort((a, b) => score(b) - score(a));
+  const extra = learned.filter(t => !baseLower.includes(t)).slice(0, 6).map(t => t.charAt(0).toUpperCase() + t.slice(1));
+  const chips = [...extra.filter(t => history[t.toLowerCase()] >= 2), ...ordered].slice(0, 8);
+  $('cap-chips').innerHTML = '';
+  chips.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = t;
+    b.addEventListener('click', () => { $('cap-desc').value = t; });
+    $('cap-chips').appendChild(b);
+  });
+  $('hist').innerHTML = [...new Set([...learned.map(t => t.charAt(0).toUpperCase() + t.slice(1)), ...base])]
+    .map(t => `<option value="${esc(t)}">`).join('');
+}
+async function learn(desc) {
+  const k = desc.trim().toLowerCase();
+  if (!k) return;
+  history[k] = (history[k] || 0) + 1;
+  await dbPut('kv', history, 'history');
+}
+
+/* ================= CAPTURA ================= */
+async function refreshCaptureInfo() {
+  const n = (await photosOf(current.id)).length;
+  $('cap-next').textContent = `Siguiente foto: nº ${pad3((current.counter || 0) + 1)}`;
+  $('cap-gallery').textContent = n;
+  renderChips();
+}
+$('cap-gallery').addEventListener('click', () => go('gallery'));
+$('cap-export').addEventListener('click', () => go('export'));
+
+function loadImage(blob) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => { res({ img, url }); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('No se pudo leer la foto')); };
+    img.src = url;
+  });
+}
+function canvasBlob(cv, q) { return new Promise(r => cv.toBlob(r, 'image/jpeg', q)); }
+
+$('cap-file').addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const ts = Date.now();
+  // Posición: la última válida de los últimos 2 minutos
+  let pos = null;
+  if (fix && ts - fix.timestamp < 120000) {
+    const c = fix.coords;
+    pos = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude };
+  }
+  try {
+    toast('Guardando foto…', 1500);
+    const { img, url } = await loadImage(file);
+    // miniatura
+    const s = 320, r = Math.max(s / img.naturalWidth, s / img.naturalHeight);
+    const cv = document.createElement('canvas'); cv.width = s; cv.height = s;
+    const ctx = cv.getContext('2d');
+    const w = img.naturalWidth * r, h = img.naturalHeight * r;
+    ctx.drawImage(img, (s - w) / 2, (s - h) / 2, w, h);
+    const thumb = await canvasBlob(cv, 0.8);
+    URL.revokeObjectURL(url);
+
+    current.counter = (current.counter || 0) + 1;
+    current.updated = ts;
+    const desc = $('cap-desc').value.trim();
+    const photo = { projectId: current.id, n: current.counter, desc, ts, pos, blob: file, thumb,
+                    w: img.naturalWidth, h: img.naturalHeight };
+    await dbPut('photos', photo);
+    await dbPut('projects', current);
+    await learn(desc);
+
+    const tu = URL.createObjectURL(thumb); urls.push(tu);
+    $('cap-last-img').src = tu;
+    $('cap-last-txt').textContent = `Foto ${pad3(current.counter)} guardada · ${desc || 'sin descripción'}` + (pos ? '' : ' · ¡SIN POSICIÓN GPS!');
+    $('cap-last').style.display = 'flex';
+    $('cap-desc').value = '';
+    if (!pos) toast('Foto guardada, pero sin posición GPS. Espera a que el GPS marque precisión y repite si la necesitas.', 5000);
+    await refreshCaptureInfo();
+  } catch (err) {
+    toast('Error al guardar la foto: ' + err.message, 5000);
+  }
+});
+
+/* ================= GALERÍA Y FICHA ================= */
+async function renderGallery() {
+  if (!current) return go('projects');
+  urls.splice(0).forEach(u => URL.revokeObjectURL(u));
+  const list = (await photosOf(current.id)).sort((a, b) => a.n - b.n);
+  $('gal-title').textContent = current.name;
+  $('gal-sub').textContent = `${list.length} foto${list.length === 1 ? '' : 's'}`;
+  const g = $('gal-grid'); g.innerHTML = '';
+  if (!list.length) { g.innerHTML = '<div class="empty" style="grid-column:1/-1">Sin fotos todavía.</div>'; return; }
+  for (const ph of list) {
+    const u = URL.createObjectURL(ph.thumb); urls.push(u);
+    const b = document.createElement('button'); b.className = 'thumb';
+    b.innerHTML = `<img src="${u}" alt="">${ph.desc ? `<i>${esc(ph.desc)}</i>` : ''}<b>${pad3(ph.n)}${ph.pos ? '' : ' ⚠'}</b>`;
+    b.addEventListener('click', () => openPhoto(ph));
+    g.appendChild(b);
+  }
+}
+function openPhoto(ph) {
+  editing = ph;
+  const u = URL.createObjectURL(ph.blob); urls.push(u);
+  $('mp-img').src = u;
+  $('mp-title').textContent = `Foto ${pad3(ph.n)}`;
+  $('mp-desc').value = ph.desc || '';
+  let kv = `${fmtDate(ph.ts)} · ${fmtTime(ph.ts)}<br>`;
+  if (ph.pos) {
+    const t = toUTM(ph.pos.lat, ph.pos.lon, zoneSetting());
+    kv += `UTM ETRS89 H${t.zone} · X ${fmtNum(t.x)} · Y ${fmtNum(t.y)}<br>${fmtLL(ph.pos.lat, ph.pos.lon)} · precisión ±${Math.round(ph.pos.acc)} m`;
+  } else kv += '<span style="color:#9B2C2C">Sin posición GPS</span>';
+  $('mp-kv').innerHTML = kv;
+  $('m-photo').classList.add('on');
+}
+$('mp-close').addEventListener('click', () => $('m-photo').classList.remove('on'));
+$('mp-save').addEventListener('click', async () => {
+  const d = $('mp-desc').value.trim();
+  if (d !== editing.desc) { editing.desc = d; await dbPut('photos', editing); await learn(d); }
+  $('m-photo').classList.remove('on');
+  renderGallery();
+});
+$('mp-del').addEventListener('click', async () => {
+  if (!confirm(`¿Borrar la foto ${pad3(editing.n)}? No se puede deshacer.`)) return;
+  await dbDel('photos', editing.id);
+  $('m-photo').classList.remove('on');
+  renderGallery();
+});
+
+/* ================= CAJETÍN ================= */
+function drawBox(ctx, W, H, ph) {
+  const base = Math.min(W, H);
+  let bw = Math.round(base * 0.36);
+  const m = Math.round(base * 0.027);
+  const lines = [];
+  let header = 'UTM ETRS89';
+  if (ph.pos) {
+    const t = toUTM(ph.pos.lat, ph.pos.lon, zoneSetting());
+    header = `UTM ETRS89 · H${t.zone}`;
+    lines.push({ t: `X ${fmtNum(t.x)} · Y ${fmtNum(t.y)}`, k: 0.075, bold: true });
+  } else {
+    lines.push({ t: 'Sin posición GPS', k: 0.075, bold: true });
+  }
+  lines.push({ t: `${fmtDate(ph.ts)} · ${fmtTime(ph.ts)}`, k: 0.065, bold: false });
+  if (settings.descInBox && ph.desc) lines.push({ t: ph.desc, k: 0.062, bold: false });
+
+  const font = (px, bold) => `${bold ? 'bold ' : ''}${px}px Arial, Helvetica, sans-serif`;
+  // ampliar el cajetín si algún texto no cabe (hasta un límite)
+  let pad = bw * 0.045;
+  ctx.font = font(bw * 0.075, true);
+  const need = ctx.measureText(lines[0].t).width + pad * 2;
+  if (need > bw) bw = Math.min(Math.round(need * 1.02), W - 2 * m);
+  pad = bw * 0.045;
+  const hs = bw * 0.055;
+  const hh = hs + 2 * pad * 0.6;
+  const gap = pad * 0.5;
+  // recortar la descripción si es muy larga
+  for (const l of lines) {
+    ctx.font = font(bw * l.k, l.bold);
+    if (ctx.measureText(l.t).width > bw - 2 * pad) {
+      let s = l.t;
+      while (s.length > 3 && ctx.measureText(s + '…').width > bw - 2 * pad) s = s.slice(0, -1);
+      l.t = s.trimEnd() + '…';
+    }
+  }
+  const bh = pad * 2 + lines.reduce((s, l) => s + bw * l.k, 0) + gap * (lines.length - 1) + pad * 0.6;
+  const x0 = W - m - bw, y0 = H - m - hh - bh, r = bw * 0.02;
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  roundRect(ctx, x0, y0, bw, hh + bh, r); ctx.fill();
+  ctx.fillStyle = '#1A4731';
+  roundRect(ctx, x0, y0, bw, hh, r, true); ctx.fill();
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = '#FFFFFF'; ctx.font = font(hs, true);
+  ctx.fillText(header, x0 + pad, y0 + pad * 0.6);
+  let y = y0 + hh + pad;
+  ctx.fillStyle = '#1A2A1F';
+  for (const l of lines) {
+    ctx.font = font(bw * l.k, l.bold);
+    ctx.fillText(l.t, x0 + pad, y);
+    y += bw * l.k + gap;
+  }
+  ctx.restore();
+}
+function roundRect(ctx, x, y, w, h, r, topOnly) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  if (topOnly) { ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); }
+  else {
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  }
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+/* ================= METADATOS (EXIF) ================= */
+function utf8(s) { return unescape(encodeURIComponent(s)); }
+function ucs2(s) { const a = []; for (const ch of s + '\0') { const c = ch.charCodeAt(0); a.push(c & 255, c >> 8); } return a; }
+function exifDate(ts) { const d = new Date(ts), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}:${p(d.getMonth()+1)}:${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
+function buildExif(ph, project) {
+  const I = piexif.ImageIFD, E = piexif.ExifIFD, G = piexif.GPSIFD;
+  const title = ph.desc || '';
+  let comment = `Proyecto: ${project.name} | Foto ${pad3(ph.n)}`;
+  if (ph.pos) {
+    const t = toUTM(ph.pos.lat, ph.pos.lon, zoneSetting());
+    comment += ` | UTM ETRS89 H${t.zone} X ${t.x} Y ${t.y} | Precisión ±${Math.round(ph.pos.acc)} m`;
+  }
+  const zeroth = {};
+  zeroth[I.ImageDescription] = utf8(title);
+  zeroth[I.XPTitle] = ucs2(title);
+  zeroth[I.XPComment] = ucs2(comment);
+  zeroth[I.XPSubject] = ucs2(project.name);
+  zeroth[I.DateTime] = exifDate(ph.ts);
+  const exif = {};
+  exif[E.DateTimeOriginal] = exifDate(ph.ts);
+  exif[E.DateTimeDigitized] = exifDate(ph.ts);
+  const gps = {};
+  if (ph.pos) {
+    gps[G.GPSVersionID] = [2, 3, 0, 0];
+    gps[G.GPSLatitudeRef] = ph.pos.lat >= 0 ? 'N' : 'S';
+    gps[G.GPSLatitude] = piexif.GPSHelper.degToDmsRational(Math.abs(ph.pos.lat));
+    gps[G.GPSLongitudeRef] = ph.pos.lon >= 0 ? 'E' : 'W';
+    gps[G.GPSLongitude] = piexif.GPSHelper.degToDmsRational(Math.abs(ph.pos.lon));
+    if (ph.pos.alt !== null && ph.pos.alt !== undefined) {
+      gps[G.GPSAltitudeRef] = ph.pos.alt < 0 ? 1 : 0;
+      gps[G.GPSAltitude] = [Math.round(Math.abs(ph.pos.alt) * 100), 100];
+    }
+    gps[G.GPSMapDatum] = 'WGS-84';
+  }
+  return piexif.dump({ '0th': zeroth, 'Exif': exif, 'GPS': gps });
+}
+function dataURLtoBlob(d) {
+  const bin = atob(d.split(',')[1]); const a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return new Blob([a], { type: 'image/jpeg' });
+}
+// Genera el JPEG final (con o sin cajetín) con todos los metadatos
+async function renderPhoto(ph, project, withBox) {
+  const { img, url } = await loadImage(ph.blob);
+  let W = img.naturalWidth, H = img.naturalHeight;
+  const maxSide = 4096;                       // límite de memoria de Safari
+  if (Math.max(W, H) > maxSide) { const k = maxSide / Math.max(W, H); W = Math.round(W * k); H = Math.round(H * k); }
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(img, 0, 0, W, H);
+  URL.revokeObjectURL(url);
+  if (withBox) drawBox(ctx, W, H, ph);
+  const dataURL = cv.toDataURL('image/jpeg', 0.9);
+  cv.width = cv.height = 0;                   // liberar memoria
+  const withExif = piexif.insert(buildExif(ph, project), dataURL);
+  return dataURLtoBlob(withExif);
+}
+
+/* ================= EXPORTAR ================= */
+function slug(s, max = 40) {
+  return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ñ/gi, 'n')
+    .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max).replace(/-+$/, '') ;
+}
+function fileName(ph, project) {
+  const d = slug(ph.desc, 50).toLowerCase();
+  return `${slug(project.name, 45).replace(/-/g, '_')}_${pad3(ph.n)}${d ? '_' + d : ''}.jpg`;
+}
+function csvOf(list, project) {
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = [['Nº', 'Descripción', 'Archivo', 'X UTM', 'Y UTM', 'Huso', 'Latitud', 'Longitud', 'Precisión (m)', 'Fecha', 'Hora']];
+  for (const ph of list) {
+    let x = '', y = '', z = '', la = '', lo = '', ac = '';
+    if (ph.pos) {
+      const t = toUTM(ph.pos.lat, ph.pos.lon, zoneSetting());
+      x = t.x; y = t.y; z = t.zone;
+      la = ph.pos.lat.toFixed(6).replace('.', ','); lo = ph.pos.lon.toFixed(6).replace('.', ',');
+      ac = Math.round(ph.pos.acc);
+    }
+    rows.push([pad3(ph.n), ph.desc, fileName(ph, project), x, y, z, la, lo, ac, fmtDate(ph.ts), fmtTime(ph.ts)]);
+  }
+  return '\uFEFF' + rows.map(r => r.map(q).join(';')).join('\r\n');
+}
+function kmlOf(list, project) {
+  const x = (s) => esc(s);
+  const pm = list.filter(p => p.pos).map(ph => `
+    <Placemark><name>${pad3(ph.n)}</name><description>${x(ph.desc || '')} · ${fmtDate(ph.ts)} ${fmtTime(ph.ts)} · ${x(fileName(ph, project))}</description>
+      <Point><coordinates>${ph.pos.lon.toFixed(7)},${ph.pos.lat.toFixed(7)},0</coordinates></Point></Placemark>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(project.name)}</name>${pm}
+</Document></kml>`;
+}
+async function openExport() {
+  if (!current) return go('projects');
+  const n = (await photosOf(current.id)).length;
+  $('exp-sub').textContent = `${current.name} · ${n} foto${n === 1 ? '' : 's'}`;
+  $('exp-progress').textContent = '';
+  $('exp-ready').classList.remove('on');
+  prepared = null;
+}
+function setBusy(b) { ['exp-zip', 'exp-photos', 'exp-csv'].forEach(id => $(id).disabled = b); }
+async function sortedPhotos() { return (await photosOf(current.id)).sort((a, b) => a.n - b.n); }
+function dateTag() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
+
+$('exp-zip').addEventListener('click', async () => {
+  const list = await sortedPhotos();
+  if (!list.length) return toast('El proyecto no tiene fotos');
+  setBusy(true);
+  try {
+    const zip = new JSZip(), orig = $('exp-orig').checked;
+    for (let i = 0; i < list.length; i++) {
+      $('exp-progress').textContent = `Preparando foto ${i + 1} de ${list.length}…`;
+      const ph = list[i];
+      zip.file('fotos/' + fileName(ph, current), await renderPhoto(ph, current, true));
+      if (orig) zip.file('originales/' + fileName(ph, current), await renderPhoto(ph, current, false));
+    }
+    zip.file('listado.csv', csvOf(list, current));
+    zip.file('puntos.kml', kmlOf(list, current));
+    $('exp-progress').textContent = 'Comprimiendo…';
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+    const name = `${slug(current.name, 40).replace(/-/g, '_')}_${dateTag()}.zip`;
+    prepared = [new File([blob], name, { type: 'application/zip' })];
+    showReady(`Paquete listo: ${name} (${(blob.size / 1048576).toFixed(1)} MB)`);
+  } catch (e) { toast('Error al exportar: ' + e.message, 5000); }
+  setBusy(false);
+});
+$('exp-photos').addEventListener('click', async () => {
+  const list = await sortedPhotos();
+  if (!list.length) return toast('El proyecto no tiene fotos');
+  setBusy(true);
+  try {
+    const files = [];
+    for (let i = 0; i < list.length; i++) {
+      $('exp-progress').textContent = `Preparando foto ${i + 1} de ${list.length}…`;
+      files.push(new File([await renderPhoto(list[i], current, true)], fileName(list[i], current), { type: 'image/jpeg' }));
+    }
+    prepared = files;
+    showReady(`${files.length} fotos listas. En el menú Compartir pulsa «Guardar imágenes».`);
+  } catch (e) { toast('Error al preparar las fotos: ' + e.message, 5000); }
+  setBusy(false);
+});
+$('exp-csv').addEventListener('click', async () => {
+  const list = await sortedPhotos();
+  if (!list.length) return toast('El proyecto no tiene fotos');
+  const name = `${slug(current.name, 40).replace(/-/g, '_')}_listado.csv`;
+  prepared = [new File([csvOf(list, current)], name, { type: 'text/csv' })];
+  showReady('Listado listo: ' + name);
+});
+function showReady(txt) {
+  $('exp-progress').textContent = '';
+  $('exp-ready-txt').textContent = txt;
+  $('exp-ready').classList.add('on');
+}
+// Compartir va en un toque aparte: iOS solo permite abrir el menú justo después de pulsar.
+$('exp-share').addEventListener('click', async () => {
+  if (!prepared) return;
+  if (navigator.canShare && navigator.canShare({ files: prepared })) {
+    try { await navigator.share({ files: prepared, title: current.name }); }
+    catch (e) { if (e.name !== 'AbortError') toast('No se pudo compartir: ' + e.message, 5000); }
+  } else {
+    for (const f of prepared) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(f); a.download = f.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    }
+  }
+});
+
+/* ================= AJUSTES ================= */
+function openSettings() {
+  $('set-desc').checked = !!settings.descInBox;
+  $('set-zone').value = settings.zone;
+  $('set-type').innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('');
+  $('set-tags').value = tagsFor($('set-type').value).join('\n');
+}
+$('set-type').addEventListener('change', () => { $('set-tags').value = tagsFor($('set-type').value).join('\n'); });
+$('set-save').addEventListener('click', async () => {
+  settings.descInBox = $('set-desc').checked;
+  settings.zone = $('set-zone').value;
+  const list = $('set-tags').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (list.length) settings.tags[$('set-type').value] = list;
+  await dbPut('kv', settings, 'settings');
+  toast('Ajustes guardados');
+});
+$('set-clearhist').addEventListener('click', async () => {
+  if (!confirm('¿Borrar todas las descripciones aprendidas? Las etiquetas base se mantienen.')) return;
+  history = {}; await dbPut('kv', history, 'history'); toast('Descripciones aprendidas borradas');
+});
+
+/* ================= ARRANQUE ================= */
+(async () => {
+  await openDB();
+  settings = Object.assign(settings, (await dbGet('kv', 'settings')) || {});
+  history = (await dbGet('kv', 'history')) || {};
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  renderProjects();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
