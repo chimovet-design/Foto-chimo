@@ -1,10 +1,10 @@
-// Service worker de FOTO-AVA: guarda la app para que funcione sin cobertura
+// Service worker de FOTO-Chimo: guarda la app para que funcione sin cobertura
 // y comprueba siempre si hay una versión nueva en GitHub.
-const CACHE = 'foto-ava-v5';
+const CACHE = 'foto-chimo-v5';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './lib/piexif.js', './lib/jszip.min.js',
-  './icon-192.png', './icon-512.png', './apple-touch-icon.png', './portada.jpg', './logo-ava.png'
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png', './portada.jpg'
 ];
 
 self.addEventListener('install', (e) => {
