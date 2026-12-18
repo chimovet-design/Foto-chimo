@@ -1,6 +1,6 @@
 // Service worker de FOTO-Chimo: guarda la app para que funcione sin cobertura
 // y comprueba siempre si hay una versión nueva en GitHub.
-const CACHE = 'foto-chimo-v5';
+const CACHE = 'foto-chimo-v6';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './lib/piexif.js', './lib/jszip.min.js',

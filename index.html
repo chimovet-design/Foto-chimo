@@ -180,7 +180,7 @@
     <img src="portada.jpg" alt="">
     <div class="shade"></div>
     <button class="iconbtn cover-set" data-go="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#1A4731"/><circle cx="15" cy="12" r="2" fill="#1A4731"/><circle cx="8" cy="18" r="2" fill="#1A4731"/></svg></button>
-    <div class="cover-t"><strong>FOTO-Chimo</strong><span>Fotos de campo georreferenciadas</span></div>
+    <div class="cover-t"><strong>FOTO-Chimo</strong><span>Fotos de campo georreferenciadas · v1.4</span></div>
   </div>
   <main style="padding-top:14px">
     <button class="hero" id="hero" style="display:none">
@@ -418,7 +418,7 @@
     <button class="big" id="set-save">Guardar ajustes</button>
     <div style="height:10px"></div>
     <button class="big alt" id="set-clearhist">Borrar las descripciones aprendidas</button>
-    <p class="muted" style="margin-top:18px">FOTO-Chimo v1.3 · Los datos se guardan solo en este iPhone.</p>
+    <p class="muted" style="margin-top:18px">FOTO-Chimo v1.4 · Los datos se guardan solo en este iPhone.</p>
   </main>
 </section>
 
@@ -465,6 +465,12 @@
   </div>
 </div>
 
+<div class="modal" id="m-confirm" style="align-items:center;padding:20px">
+  <div class="sheet" style="border-radius:18px;max-width:420px;margin:0 auto">
+    <p id="mc-text" style="font-size:16px;line-height:1.45;margin:4px 0 16px"></p>
+    <div class="rowbtn"><button class="big alt" id="mc-no">Cancelar</button><button class="big" id="mc-yes">Aceptar</button></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -564,6 +570,15 @@ let perPage = 2;
 const urls = [];
 
 const $ = (id) => document.getElementById(id);
+// Confirmación propia: en algunas apps instaladas el aviso del sistema no aparece y se cancela solo
+function uiConfirm(msg, yes = 'Aceptar') {
+  return new Promise(res => {
+    $('mc-text').textContent = msg; $('mc-yes').textContent = yes;
+    $('m-confirm').classList.add('on');
+    const done = (v) => { $('m-confirm').classList.remove('on'); $('mc-yes').onclick = $('mc-no').onclick = null; res(v); };
+    $('mc-yes').onclick = () => done(true); $('mc-no').onclick = () => done(false);
+  });
+}
 function toast(msg, ms = 2600) {
   const t = $('toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms);
@@ -728,7 +743,7 @@ $('fi-save').addEventListener('click', async () => {
 });
 $('fi-del').addEventListener('click', async () => {
   const items = await itemsOf(current.id);
-  if (!confirm(`¿Borrar el proyecto «${current.name}» y sus ${items.length} elementos? No se puede deshacer. Exporta antes si los necesitas.`)) return;
+  if (!(await uiConfirm(`¿Borrar el proyecto «${current.name}» y sus ${items.length} elementos? No se puede deshacer. Exporta antes si los necesitas.`))) return;
   for (const i of items) await dbDel('photos', i.id);
   await dbDel('projects', current.id);
   current = null;
@@ -759,10 +774,10 @@ $('fi-type').addEventListener('change', () => {
   if (fichaMode === 'new' && !$('fi-plan').dataset.touched) $('fi-plan').value = planTemplate($('fi-type').value).join('\n');
 });
 $('fi-plan').addEventListener('input', () => { $('fi-plan').dataset.touched = '1'; });
-$('fi-plan-tpl').addEventListener('click', () => {
+$('fi-plan-tpl').addEventListener('click', async () => {
   const t = planTemplate($('fi-type').value);
   if (!t.length) return toast('Este tipo no tiene plantilla. Escribe la lista y pulsa «Guardar como plantilla».', 4000);
-  if ($('fi-plan').value.trim() && !confirm('¿Sustituir la lista actual por la plantilla del tipo?')) return;
+  if ($('fi-plan').value.trim() && !(await uiConfirm('¿Sustituir la lista actual por la plantilla del tipo?'))) return;
   $('fi-plan').value = t.join('\n');
 });
 $('fi-plan-save').addEventListener('click', async () => {
@@ -830,9 +845,9 @@ async function applyPlanOrder(p) {
   [...byPlan, ...others].forEach((it, i) => { it.ord = i + 1; });
   for (const it of list) await dbPut('photos', it);
 }
-$('cap-back').addEventListener('click', () => {
+$('cap-back').addEventListener('click', async () => {
   const st = current && current.plan ? planStats(current) : { pend: 0 };
-  if (st.pend && !confirm(`Quedan ${st.pend} foto${st.pend === 1 ? '' : 's'} del plan sin hacer. ¿Salir igualmente?`)) return;
+  if (st.pend && !(await uiConfirm(`Quedan ${st.pend} foto${st.pend === 1 ? '' : 's'} del plan sin hacer. ¿Salir igualmente?`))) return;
   go('projects');
 });
 
@@ -1008,8 +1023,8 @@ $('mp-save').addEventListener('click', async () => {
 /* ================= MEDIR ================= */
 let mePts = [];
 $('cap-measure').addEventListener('click', () => { mePts = []; $('me-name').value = ''; $('me-closed').checked = true; renderMeasure(); go('measure'); });
-$('me-back').addEventListener('click', () => {
-  if (mePts.length && !confirm('¿Salir sin guardar la medida?')) return;
+$('me-back').addEventListener('click', async () => {
+  if (mePts.length && !(await uiConfirm('¿Salir sin guardar la medida?'))) return;
   go('capture');
 });
 $('me-add').addEventListener('click', () => {
@@ -1147,7 +1162,7 @@ $('mi-save').addEventListener('click', async () => {
   renderGallery();
 });
 $('mi-del').addEventListener('click', async () => {
-  if (!confirm(`¿Borrar ${kindName(editing).toLowerCase()} ${label(editing)}? No se puede deshacer.`)) return;
+  if (!(await uiConfirm(`¿Borrar ${kindName(editing).toLowerCase()} ${label(editing)}? No se puede deshacer.`, 'Borrar'))) return;
   await dbDel('photos', editing.id);
   if (editing.planId && current.plan) {
     const pi = current.plan.find(i => i.id === editing.planId);
@@ -1650,7 +1665,7 @@ $('bk-restore').addEventListener('change', async (e) => {
     const jf = zip.file('backup.json');
     if (!jf) return toast('Ese archivo no es una copia de FOTO-Chimo', 5000);
     const data = JSON.parse(await jf.async('string'));
-    if (!confirm(`La copia tiene ${data.projects.length} proyectos y ${data.items.length} elementos. Se añadirán a los que ya tienes. ¿Continuar?`)) return;
+    if (!(await uiConfirm(`La copia tiene ${data.projects.length} proyectos y ${data.items.length} elementos. Se añadirán a los que ya tienes. ¿Continuar?`))) return;
     const map = {};
     for (const p of data.projects) { const old = p.id; delete p.id; map[old] = await dbPut('projects', p); }
     for (let i = 0; i < data.items.length; i++) {
@@ -1685,7 +1700,7 @@ $('set-save').addEventListener('click', async () => {
   toast('Ajustes guardados');
 });
 $('set-clearhist').addEventListener('click', async () => {
-  if (!confirm('¿Borrar todas las descripciones aprendidas? Las etiquetas base se mantienen.')) return;
+  if (!(await uiConfirm('¿Borrar todas las descripciones aprendidas? Las etiquetas base se mantienen.'))) return;
   history = {}; await dbPut('kv', history, 'history'); toast('Descripciones aprendidas borradas');
 });
 
