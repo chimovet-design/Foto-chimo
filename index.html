@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FOTO-Chimo</title>
-<meta name="theme-color" content="#1A4731">
+<title>FOTO-AVA</title>
+<meta name="theme-color" content="#1C1C1C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="FOTO-Chimo">
+<meta name="apple-mobile-web-app-title" content="FOTO-AVA">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="lib/piexif.js"></script>
 <script src="lib/jszip.min.js"></script>
 <style>
-  :root { --deep:#1A4731; --main:#106A1B; --light:#A9D08E; --bg:#F4F7F2; --ink:#1A2A1F; --muted:#4A5A4F; --line:#D5DECF; }
+  :root { --deep:#1C1C1C; --main:#8C6D0A; --light:#E6C65C; --bg:#F7F5EF; --ink:#1C1C1C; --muted:#5A554A; --line:#DDD6C4; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; background:var(--bg); color:var(--ink); font-family: Arial, Helvetica, sans-serif; }
   body { padding-bottom: env(safe-area-inset-bottom); }
@@ -24,34 +24,34 @@
   header.bar h1 { margin:0; font-size:22px; flex:1; }
   header.bar .t { flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; }
   header.bar .t strong { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  header.bar .t span { font-size:12px; color:#CFE5BF; }
+  header.bar .t span { font-size:12px; color:#EAD9A0; }
   .iconbtn { width:44px; height:44px; border:none; background:transparent; color:#fff; display:flex; align-items:center; justify-content:center; border-radius:10px; flex:none; }
   .pill { height:40px; padding:0 14px; border:none; border-radius:10px; background:var(--light); color:var(--deep); font-weight:bold; font-size:14px; flex:none; }
   main { padding:16px; }
   .screen { display:none; } .screen.on { display:block; }
-  .dark { background:#0E1A13; color:#fff; min-height:100vh; }
-  .dark header.bar { background:#0E1A13; }
-  .card { background:#fff; border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:12px; box-shadow:0 1px 2px rgba(26,71,49,.15); margin-bottom:10px; width:100%; border:none; text-align:left; color:inherit; }
+  .dark { background:#141414; color:#fff; min-height:100vh; }
+  .dark header.bar { background:#141414; }
+  .card { background:#fff; border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:12px; box-shadow:0 1px 2px rgba(28,28,28,.15); margin-bottom:10px; width:100%; border:none; text-align:left; color:inherit; }
   .badge { width:42px; height:42px; border-radius:10px; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:13px; flex:none; }
   .card .info { flex:1; display:flex; flex-direction:column; gap:3px; min-width:0; }
   .card .info strong { font-size:15px; }
   .card .info span { font-size:12px; color:var(--muted); }
   .tagp { font-size:11px; font-weight:bold; padding:4px 8px; border-radius:8px; white-space:nowrap; flex:none; }
-  .tagp.pend { background:#FFE7C2; color:#7A4A0C; } .tagp.ok { background:#E3EEDA; color:var(--deep); }
+  .tagp.pend { background:#FFE7C2; color:#7A4A0C; } .tagp.ok { background:#F1E8CC; color:var(--deep); }
   .hero { width:100%; border:none; border-radius:16px; background:var(--main); color:#fff; padding:14px 16px; display:flex; align-items:center; gap:14px; text-align:left; margin-bottom:14px; }
   .hero .ring { width:50px; height:50px; border-radius:50%; border:3px solid #fff; display:flex; align-items:center; justify-content:center; flex:none; }
-  .hero small { font-size:11px; color:#CFE5BF; letter-spacing:.4px; } .hero strong { font-size:17px; } .hero span { font-size:12px; color:#CFE5BF; }
+  .hero small { font-size:11px; color:#EAD9A0; letter-spacing:.4px; } .hero strong { font-size:17px; } .hero span { font-size:12px; color:#EAD9A0; }
   .hero div.tx { display:flex; flex-direction:column; gap:3px; min-width:0; }
   .filters { display:flex; gap:6px; overflow-x:auto; padding:10px 0 12px; scrollbar-width:none; }
   .filters::-webkit-scrollbar { display:none; }
-  .fchip { height:32px; padding:0 12px; border-radius:16px; border:1px solid #C9D3C4; background:#fff; color:var(--ink); font-size:13px; white-space:nowrap; flex:none; }
+  .fchip { height:32px; padding:0 12px; border-radius:16px; border:1px solid #D8CFB8; background:#fff; color:var(--ink); font-size:13px; white-space:nowrap; flex:none; }
   .fchip.on { background:var(--main); color:#fff; border-color:var(--main); }
   .big { width:100%; min-height:52px; border:none; border-radius:14px; background:var(--main); color:#fff; font-size:16px; font-weight:bold; }
   .big.alt { background:#fff; color:var(--main); border:2px solid var(--main); }
-  .dark .big.alt { background:transparent; color:#fff; border:1px solid #4F7A5D; }
+  .dark .big.alt { background:transparent; color:#fff; border:1px solid #7A6A3E; }
   .big:disabled { opacity:.5; }
   label.f { display:block; font-size:13px; color:var(--muted); margin:12px 0 6px; }
-  .dark label.f { color:#CFE5BF; }
+  .dark label.f { color:#EAD9A0; }
   input.txt, select, textarea { width:100%; min-height:46px; border-radius:10px; border:2px solid var(--line); padding:0 12px; font-size:16px; font-family:inherit; color:var(--ink); background:#fff; }
   textarea { padding:10px 12px; min-height:90px; font-size:15px; line-height:1.4; }
   input.txt:focus, select:focus, textarea:focus { outline:none; border-color:var(--main); }
@@ -60,55 +60,68 @@
   h2 { font-size:18px; margin:4px 0 10px; }
   .row2 { display:flex; gap:8px; } .row2 > * { flex:1; }
 
-  .cover { position:relative; height:calc(env(safe-area-inset-top) + 260px); overflow:hidden; background:#1A4731; }
-  .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
-  .cover .shade { position:absolute; inset:0; background:linear-gradient(rgba(14,26,19,.35), rgba(14,26,19,0) 25%, rgba(14,26,19,0) 55%, rgba(14,26,19,.85)); }
-  .cover-set { position:absolute; right:8px; top:calc(env(safe-area-inset-top) + 6px); background:rgba(14,26,19,.35); }
+  .cover { position:relative; height:calc(env(safe-area-inset-top) + 300px); overflow:hidden; background:#1C1C1C; }
+  .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 0%; }
+  .cover .shade { position:absolute; inset:0; background:linear-gradient(rgba(20,20,20,.35), rgba(20,20,20,0) 25%, rgba(20,20,20,0) 55%, rgba(20,20,20,.85)); }
+  .cover-set { position:absolute; left:8px; top:calc(env(safe-area-inset-top) + 6px); background:rgba(20,20,20,.35); }
   .cover-t { position:absolute; left:20px; right:20px; bottom:14px; color:#fff; display:flex; flex-direction:column; gap:3px; }
-  .cover-t strong { font-size:28px; text-shadow:0 1px 6px rgba(0,0,0,.5); } .cover-t span { font-size:13px; color:#DDEBD2; }
+  .cover-t strong { font-size:28px; text-shadow:0 1px 6px rgba(0,0,0,.5); } .cover-t span { font-size:13px; color:#F1E3B6; }
   .sechead { display:flex; justify-content:space-between; align-items:baseline; margin:6px 0 10px; }
   .sechead h2 { margin:0; font-size:17px; } .sechead span { font-size:12px; color:var(--muted); }
   .linkbtn { border:none; background:none; color:var(--main); font-weight:bold; font-size:13px; padding:6px 0; }
   .tiles { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-bottom:16px; }
-  .tile { border:none; background:#fff; border-radius:14px; padding:10px 4px 10px; display:flex; flex-direction:column; align-items:center; gap:7px; box-shadow:0 1px 2px rgba(26,71,49,.15); color:var(--ink); position:relative; }
+  .tile { border:none; background:#fff; border-radius:14px; padding:10px 4px 10px; display:flex; flex-direction:column; align-items:center; gap:7px; box-shadow:0 1px 2px rgba(28,28,28,.15); color:var(--ink); position:relative; }
   .tile:active { transform:scale(.97); }
   .tile .ic { width:54px; height:54px; display:flex; align-items:center; justify-content:center; }
   .tile .nm { font-size:12px; font-weight:bold; text-align:center; line-height:1.2; }
-  .tile .ct { position:absolute; top:6px; right:6px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#E3EEDA; color:var(--deep); font-size:11px; font-weight:bold; display:flex; align-items:center; justify-content:center; }
+  .tile .ct { position:absolute; top:6px; right:6px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#F1E8CC; color:var(--deep); font-size:11px; font-weight:bold; display:flex; align-items:center; justify-content:center; }
+  .plan { background:#262420; border-radius:14px; padding:12px; margin-top:14px; }
+  .plan-h { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .plan-h strong { font-size:15px; } .plan-h span { font-size:12px; color:var(--light); }
+  .plan-bar { height:6px; border-radius:3px; background:rgba(255,255,255,.15); margin:8px 0 10px; overflow:hidden; }
+  .plan-bar i { display:block; height:100%; background:var(--light); }
+  .pit { display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid rgba(255,255,255,.08); }
+  .pit .pt { flex:1; text-align:left; border:none; background:none; color:#fff; font-size:15px; padding:6px 4px; border-radius:8px; min-height:40px; }
+  .pit.sel .pt { background:rgba(255,255,255,.12); outline:2px solid var(--light); }
+  .pit .pn { font-size:11px; color:var(--light); white-space:nowrap; }
+  .pit .np { height:32px; padding:0 9px; border-radius:8px; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff; font-size:11px; flex:none; }
+  .pit.done .pt { color:rgba(255,255,255,.55); text-decoration:line-through; }
+  .pit.nop .pt { color:rgba(255,255,255,.4); font-style:italic; }
+  .plan-more { border:none; background:none; color:var(--light); font-size:13px; font-weight:bold; padding:8px 0 0; }
   /* Captura */
-  .gps { background:#16261C; border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+  .gps { background:#262420; border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; }
   .gps .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .acc { padding:5px 10px; border-radius:8px; font-size:13px; font-weight:bold; background:#555; white-space:nowrap; }
   .acc.ok { background:var(--main); } .acc.mid { background:#B7791F; } .acc.bad { background:#9B2C2C; }
   .utm { font-size:20px; font-weight:bold; }
-  .ll { font-size:13px; color:#CFE5BF; }
-  .compass { display:flex; align-items:center; gap:10px; font-size:14px; color:#CFE5BF; }
-  .compass button { height:32px; padding:0 10px; border-radius:8px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:13px; }
+  .ll { font-size:13px; color:#EAD9A0; }
+  .compass { display:flex; align-items:center; gap:10px; font-size:14px; color:#EAD9A0; }
+  .compass button { height:32px; padding:0 10px; border-radius:8px; border:1px solid #7A6A3E; background:transparent; color:#fff; font-size:13px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-  .chip { height:34px; padding:0 12px; border-radius:17px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:14px; }
+  .chip { height:34px; padding:0 12px; border-radius:17px; border:1px solid #7A6A3E; background:transparent; color:#fff; font-size:14px; }
   .tools { display:flex; gap:8px; margin-top:16px; }
-  .tools button { flex:1; height:46px; border-radius:12px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:14px; font-weight:bold; }
+  .tools button { flex:1; height:46px; border-radius:12px; border:1px solid #7A6A3E; background:transparent; color:#fff; font-size:14px; font-weight:bold; }
   .shoot { display:flex; align-items:center; justify-content:space-between; margin-top:18px; }
   .shutter { width:84px; height:84px; border-radius:50%; border:5px solid #fff; background:var(--main); display:flex; align-items:center; justify-content:center; }
   .shutter:active { background:var(--deep); }
   .side { width:56px; height:56px; border-radius:12px; border:none; background:var(--light); color:var(--deep); font-weight:bold; font-size:15px; }
-  .side.ghost { background:transparent; border:1px solid #4F7A5D; color:#fff; font-size:13px; }
+  .side.ghost { background:transparent; border:1px solid #7A6A3E; color:#fff; font-size:13px; }
   .toast { position:fixed; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom) + 20px); background:var(--deep); color:#fff; padding:14px 16px; border-radius:12px; font-size:15px; box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:60; display:none; }
   .toast.on { display:block; }
-  .lastshot { display:flex; gap:10px; align-items:center; margin-top:16px; background:#16261C; border-radius:12px; padding:8px; }
+  .lastshot { display:flex; gap:10px; align-items:center; margin-top:16px; background:#262420; border-radius:12px; padding:8px; }
   .lastshot img { width:56px; height:56px; object-fit:cover; border-radius:8px; }
-  .lastshot span { font-size:13px; color:#CFE5BF; }
+  .lastshot span { font-size:13px; color:#EAD9A0; }
 
   /* Galería */
   .grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
-  .thumb { position:relative; aspect-ratio:1; border-radius:6px; overflow:hidden; background:#E3EEDA; border:none; padding:0; color:var(--deep); }
+  .thumb { position:relative; aspect-ratio:1; border-radius:6px; overflow:hidden; background:#F1E8CC; border:none; padding:0; color:var(--deep); }
   .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .thumb b { position:absolute; left:4px; bottom:4px; background:var(--deep); color:#fff; font-size:11px; padding:2px 5px; border-radius:4px; }
   .thumb b.warn { background:#9B2C2C; }
   .thumb i { position:absolute; left:0; right:0; top:0; background:rgba(0,0,0,.55); color:#fff; font-style:normal; font-size:10px; padding:3px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; }
   .thumb .big-l { font-size:28px; font-weight:bold; display:flex; align-items:center; justify-content:center; height:100%; }
-  .olist .it { display:flex; align-items:center; gap:10px; background:#fff; border-radius:10px; padding:8px; margin-bottom:8px; box-shadow:0 1px 2px rgba(26,71,49,.12); }
-  .olist .ph { width:52px; height:52px; border-radius:6px; object-fit:cover; background:#E3EEDA; display:flex; align-items:center; justify-content:center; font-weight:bold; color:var(--main); flex:none; }
+  .olist .it { display:flex; align-items:center; gap:10px; background:#fff; border-radius:10px; padding:8px; margin-bottom:8px; box-shadow:0 1px 2px rgba(28,28,28,.12); }
+  .olist .ph { width:52px; height:52px; border-radius:6px; object-fit:cover; background:#F1E8CC; display:flex; align-items:center; justify-content:center; font-weight:bold; color:var(--main); flex:none; }
   .olist .tx { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
   .olist .tx strong { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .olist .tx span { font-size:12px; color:var(--muted); }
@@ -133,12 +146,12 @@
   #an-img { width:100%; display:block; border-radius:10px; }
   #an-cv { position:absolute; inset:0; width:100%; height:100%; }
   .antools { display:flex; gap:8px; justify-content:center; margin:14px 12px 0; flex-wrap:wrap; }
-  .antools button { min-width:62px; height:52px; border-radius:12px; border:1px solid #4F7A5D; background:transparent; color:#fff; font-size:13px; padding:0 10px; }
-  .antools button.on { border:2px solid var(--light); background:#16261C; }
+  .antools button { min-width:62px; height:52px; border-radius:12px; border:1px solid #7A6A3E; background:transparent; color:#fff; font-size:13px; padding:0 10px; }
+  .antools button.on { border:2px solid var(--light); background:#262420; }
   .dot { width:24px; height:24px; border-radius:50%; display:inline-block; vertical-align:middle; }
 
   /* Medir */
-  #me-svg { width:100%; height:260px; background:#E3EEDA; border-radius:14px; display:block; }
+  #me-svg { width:100%; height:260px; background:#F1E8CC; border-radius:14px; display:block; }
   .stats { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:12px; }
   .stat { background:#fff; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:4px; }
   .stat span { font-size:12px; color:var(--muted); } .stat strong { font-size:22px; }
@@ -148,13 +161,13 @@
   .opt.main { border:2px solid var(--main); }
   .opt strong { font-size:16px; color:var(--main); }
   .opt span { font-size:13px; line-height:1.45; color:#3E4E43; }
-  .box { background:#E3EEDA; border-radius:12px; padding:10px 14px; margin-bottom:10px; }
+  .box { background:#F1E8CC; border-radius:12px; padding:10px 14px; margin-bottom:10px; }
   .box strong { font-size:14px; color:var(--deep); }
   .seg { display:flex; gap:6px; margin-top:6px; }
-  .seg button { height:34px; min-width:44px; padding:0 12px; border-radius:17px; border:1px solid #C9D3C4; background:#fff; font-size:13px; }
+  .seg button { height:34px; min-width:44px; padding:0 12px; border-radius:17px; border:1px solid #D8CFB8; background:#fff; font-size:13px; }
   .seg button.on { background:var(--main); color:#fff; border-color:var(--main); }
   .warn { background:#FFF4E0; color:#6B4510; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.45; margin-top:12px; }
-  .ready { background:#E3EEDA; border-radius:14px; padding:16px; margin-top:12px; display:none; }
+  .ready { background:#F1E8CC; border-radius:14px; padding:16px; margin-top:12px; display:none; }
   .ready.on { display:block; }
   .progress { font-size:14px; color:var(--deep); margin:10px 0; min-height:18px; }
 </style>
@@ -166,8 +179,8 @@
   <div class="cover">
     <img src="portada.jpg" alt="">
     <div class="shade"></div>
-    <button class="iconbtn cover-set" data-go="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#1A4731"/><circle cx="15" cy="12" r="2" fill="#1A4731"/><circle cx="8" cy="18" r="2" fill="#1A4731"/></svg></button>
-    <div class="cover-t"><strong>FOTO-Chimo</strong><span>Fotos de campo georreferenciadas</span></div>
+    <button class="iconbtn cover-set" data-go="settings" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#1C1C1C"/><circle cx="15" cy="12" r="2" fill="#1C1C1C"/><circle cx="8" cy="18" r="2" fill="#1C1C1C"/></svg></button>
+    <div class="cover-t"><strong>FOTO-AVA</strong><span>Departamento Técnico · Fotos de campo</span></div>
   </div>
   <main style="padding-top:14px">
     <button class="hero" id="hero" style="display:none">
@@ -209,12 +222,19 @@
     <select id="fi-type"></select>
     <label class="f" for="fi-mun">Municipio</label>
     <input class="txt" id="fi-mun" autocomplete="off">
-    <label class="f" for="fi-tit">Titular</label>
+    <label class="f" for="fi-tit">Titular / asegurado</label>
     <input class="txt" id="fi-tit" autocomplete="off">
-    <label class="f" for="fi-exp">Nº de expediente / REGA / coto</label>
+    <label class="f" for="fi-exp">Nº de expediente / póliza / REGA</label>
     <input class="txt" id="fi-exp" autocomplete="off">
     <label class="f" for="fi-notes">Notas</label>
     <textarea id="fi-notes"></textarea>
+    <label class="f" for="fi-plan">Plan de fotos (una foto por línea)</label>
+    <textarea id="fi-plan" style="min-height:160px" placeholder="Fachada principal&#10;Accesos&#10;Detalle de…"></textarea>
+    <div class="row2" style="margin-top:8px">
+      <button class="minibtn" id="fi-plan-tpl" type="button">Cargar plantilla del tipo</button>
+      <button class="minibtn" id="fi-plan-save" type="button">Guardar como plantilla</button>
+    </div>
+    <p class="muted">Pega aquí la lista de fotos que tienes que hacer. En la visita te saldrá como lista para ir marcando.</p>
     <p class="muted">Estos datos van a la portada del Word, al listado CSV y a las propiedades de las fotos. No aparecen en el cajetín.</p>
     <button class="big" id="fi-save">Guardar</button>
     <div style="height:10px"></div>
@@ -225,16 +245,16 @@
 <!-- ============ CAPTURA ============ -->
 <section class="screen dark" id="s-capture">
   <header class="bar">
-    <button class="iconbtn" data-go="projects" aria-label="Volver a proyectos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="iconbtn" id="cap-back" aria-label="Volver a proyectos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="t"><strong id="cap-title">Proyecto</strong><span id="cap-next">Siguiente foto: nº 001</span></div>
   </header>
   <main style="padding-top:6px">
     <div class="gps">
-      <div class="row"><span style="font-size:12px;color:#CFE5BF">UTM ETRS89 · H<span id="cap-zone">30</span></span><span class="acc" id="cap-acc">Buscando GPS…</span></div>
+      <div class="row"><span style="font-size:12px;color:#EAD9A0">UTM ETRS89 · H<span id="cap-zone">30</span></span><span class="acc" id="cap-acc">Buscando GPS…</span></div>
       <div class="utm" id="cap-utm">X — · Y —</div>
       <div class="ll" id="cap-ll">Esperando posición. Sin GPS la foto se hace igual, sin cajetín.</div>
       <div class="compass" id="cap-compass">
-        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#4F7A5D" stroke-width="2"/><path id="cap-needle" d="M15 4 L18.5 15 L15 13 L11.5 15 Z" fill="#A9D08E"/></svg>
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#7A6A3E" stroke-width="2"/><path id="cap-needle" d="M15 4 L18.5 15 L15 13 L11.5 15 Z" fill="#E6C65C"/></svg>
         <span id="cap-head">Orientación: —</span>
         <button id="cap-compass-on">Activar brújula</button>
       </div>
@@ -258,6 +278,12 @@
       </label>
       <button class="side ghost" id="cap-ficha">Ficha</button>
     </div>
+    <div class="plan" id="cap-plan" style="display:none">
+      <div class="plan-h"><strong>Plan de fotos</strong><span id="plan-count"></span></div>
+      <div class="plan-bar"><i id="plan-bar"></i></div>
+      <div id="plan-list"></div>
+      <button class="plan-more" id="plan-more"></button>
+    </div>
     <div class="lastshot" id="cap-last" style="display:none"><img id="cap-last-img" alt=""><span id="cap-last-txt"></span></div>
   </main>
 </section>
@@ -275,6 +301,7 @@
       <button id="gal-mode-order">Ordenar</button>
     </div>
     <p class="muted" id="gal-hint" style="margin:0 0 10px">Toca una foto para ver sus datos, corregir la descripción o señalar con flecha o círculo.</p>
+    <button class="minibtn" id="gal-planorder" style="display:none;margin-bottom:10px">Ordenar según el plan de fotos</button>
     <div class="grid" id="gal-grid"></div>
     <div class="olist" id="gal-list" style="display:none"></div>
   </main>
@@ -295,7 +322,7 @@
     <button id="an-undo">Deshacer</button>
   </div>
   <main>
-    <p class="muted" style="color:#CFE5BF;margin-top:0">La foto original se conserva sin marcas. Al exportar eliges si salen o no.</p>
+    <p class="muted" style="color:#EAD9A0;margin-top:0">La foto original se conserva sin marcas. Al exportar eliges si salen o no.</p>
     <button class="big" id="an-save">Guardar marcas</button>
   </main>
 </section>
@@ -336,6 +363,7 @@
       <strong>Cómo salen las fotos</strong>
       <label class="check"><input type="checkbox" id="exp-box" checked> Con cajetín de coordenadas</label>
       <label class="check"><input type="checkbox" id="exp-marks" checked> Con flechas y círculos</label>
+      <label class="check" id="exp-plan-l"><input type="checkbox" id="exp-plan" checked> Tabla de comprobación del plan de fotos en el Word</label>
       <label class="check"><input type="checkbox" id="exp-orig"> Añadir también las originales limpias (solo ZIP)</label>
       <span class="muted">Las fotos marcadas «sin cajetín» o sin posición GPS salen siempre sin él.</span>
     </div>
@@ -344,15 +372,16 @@
       <div class="seg" id="exp-per"><button data-n="1">1</button><button data-n="2" class="on">2</button><button data-n="4">4</button></div>
     </div>
     <button class="opt main" id="exp-word"><strong>Informe Word (.docx)</strong><span>Portada con la ficha, fotos con su pie (descripción, coordenadas, fecha y orientación) y tablas de puntos y medidas.</span></button>
-    <button class="opt" id="exp-zip"><strong>Paquete completo (.zip)</strong><span>Fotos, Word, listado CSV y mapa KML (fotos, puntos y medidas) para Google Earth o QGIS.</span></button>
-    <button class="opt" id="exp-photos"><strong>Guardar en Fotos</strong><span>Prepara las fotos y abre el menú Compartir. Pulsa «Guardar imágenes».</span></button>
+    <button class="opt main" id="exp-mail"><strong>ZIP para enviar por correo</strong><span>Fotos comprimidas (más ligeras), el informe Word y el listado de fotos en un solo archivo. iPhone: al pulsar «Compartir» eliges Correo o Gmail. Android: se guarda en Descargas y lo adjuntas desde Gmail.</span></button>
+    <button class="opt" id="exp-zip"><strong>Paquete completo (.zip, fotos a máxima calidad)</strong><span>Fotos, Word, listado CSV y mapa KML (fotos, puntos y medidas) para Google Earth o QGIS.</span></button>
+    <button class="opt" id="exp-photos"><strong>Guardar en el móvil</strong><span>iPhone: se abre Compartir y pulsas «Guardar imágenes». Android: las fotos van a Descargas y las ves en la Galería.</span></button>
     <button class="opt" id="exp-csv"><strong>Solo el listado (CSV)</strong><span>Relación de fotos, puntos y medidas.</span></button>
     <div class="progress" id="exp-progress"></div>
     <div class="ready" id="exp-ready">
       <p style="margin:0 0 12px;font-size:15px" id="exp-ready-txt">Listo.</p>
       <button class="big" id="exp-share">Compartir / guardar</button>
     </div>
-    <div class="warn">Exporta al terminar cada visita. iOS puede borrar los datos de la app si pasa mucho tiempo sin abrirla. Haz también copias de seguridad desde Ajustes.</div>
+    <div class="warn">Exporta al terminar cada visita. el móvil puede borrar los datos de la app si pasa mucho tiempo sin abrirla. Haz también copias de seguridad desde Ajustes.</div>
   </main>
 </section>
 
@@ -364,7 +393,7 @@
   </header>
   <main>
     <h2>Copia de seguridad</h2>
-    <p class="muted" style="margin-top:0">Un único archivo con todos los proyectos, fotos, marcas, puntos y medidas. Guárdalo en iCloud o Drive.</p>
+    <p class="muted" style="margin-top:0">Un único archivo con todos los proyectos, fotos, marcas, puntos y medidas. Guárdalo en el Drive de AVA.</p>
     <button class="big" id="bk-make">Hacer copia de seguridad</button>
     <div class="progress" id="bk-progress"></div>
     <div class="ready" id="bk-ready"><p style="margin:0 0 12px" id="bk-ready-txt"></p><button class="big" id="bk-share">Guardar copia</button></div>
@@ -390,7 +419,7 @@
     <button class="big" id="set-save">Guardar ajustes</button>
     <div style="height:10px"></div>
     <button class="big alt" id="set-clearhist">Borrar las descripciones aprendidas</button>
-    <p class="muted" style="margin-top:18px">FOTO-Chimo v1.2 · Los datos se guardan solo en este iPhone.</p>
+    <p class="muted" style="margin-top:18px">FOTO-AVA v1.4 · Los datos se guardan solo en este móvil.</p>
   </main>
 </section>
 
@@ -409,7 +438,7 @@
         <button class="minibtn" id="mi-pos">Asignar posición</button>
       </div>
     </div>
-    <div id="mi-posbox" style="display:none;margin-top:10px;background:#F4F7F2;border-radius:12px;padding:12px">
+    <div id="mi-posbox" style="display:none;margin-top:10px;background:#F7F5EF;border-radius:12px;padding:12px">
       <button class="minibtn" id="mi-pos-prev" style="width:100%">Copiar la posición de la foto anterior con GPS</button>
       <p class="muted" style="margin:10px 0 4px">O teclea las coordenadas UTM ETRS89 (huso 30):</p>
       <div class="row2"><input class="txt" id="mi-x" inputmode="numeric" placeholder="X (ej. 670192)"><input class="txt" id="mi-y" inputmode="numeric" placeholder="Y (ej. 4417611)"></div>
@@ -443,26 +472,38 @@
 'use strict';
 /* ================= CONFIGURACIÓN ================= */
 const TYPES = {
-  nz:   { name: 'Núcleo zoológico', short: 'NZ', abbr: 'NZ', color: '#106A1B',
-          tags: ['Fachada principal','Fachada derecha','Fachada izquierda','Fachada posterior','Acceso','Instalaciones','Alojamientos','Vallado perimetral','Bebederos','Comederos','Zona de aislamiento','Estercolero','Almacén de pienso','Vado sanitario','Contenedor de cadáveres'] },
-  coto: { name: 'Coto de caza', short: 'Cotos', abbr: 'CC', color: '#1A4731',
-          tags: ['Comedero','Bebedero','Majano','Señalización','Cultivo para caza','Zona de reserva','Vallado','Puesto','Charca','Muladar','Vista general'] },
-  rega: { name: 'Explotación ganadera (REGA)', short: 'REGA', abbr: 'RG', color: '#2E5E3E',
+  cos:  { name: 'Valoración de cosecha', short: 'Cosecha', abbr: 'VC', color: '#8C6D0A',
+          tags: ['Vista general de la parcela','Cultivo','Variedad','Estado del fruto','Calibre','Árbol tipo','Muestreo','Daño en fruto','Plagas o enfermedades','Riego','Aforo'] },
+  per:  { name: 'Peritación', short: 'Peritaciones', abbr: 'PE', color: '#1C1C1C',
+          tags: ['Vista general','Daño','Detalle del daño','Granizo','Helada','Inundación','Viento','Cultivo afectado','Infraestructura dañada','Maquinaria','Referencia de escala','Lindero'] },
+  inf:  { name: 'Informe de campo', short: 'Informes', abbr: 'IC', color: '#6B5310',
+          tags: ['Vista general','Parcela','Cultivo','Estado vegetativo','Plagas','Riego','Instalaciones','Incidencia','Detalle'] },
+  sin:  { name: 'Siniestro de seguro', short: 'Siniestros', abbr: 'SI', color: '#5C1F1F',
+          tags: ['Vista general','Daño','Detalle del daño','Causa del siniestro','Cultivo afectado','Superficie afectada','Infraestructura dañada','Referencia de escala','Póliza o cartel','Lindero'] },
+  pla:  { name: 'Informe de plantación', short: 'Plantaciones', abbr: 'PL', color: '#55702F',
+          tags: ['Vista general','Marco de plantación','Variedad','Patrón','Edad de la plantación','Estado vegetativo','Riego','Espaldera o tutores','Lindero','Detalle'] },
+  afo:  { name: 'Aforo de cosecha', short: 'Aforos', abbr: 'AF', color: '#7A5A0A',
+          tags: ['Vista general','Árbol o cepa tipo','Muestreo','Frutos por árbol','Racimos','Calibre','Estado del fruto','Daños','Detalle'] },
+  rega: { name: 'Explotación ganadera (REGA)', short: 'REGA', abbr: 'RG', color: '#A07D10',
           tags: ['Vista general','Cartel código REGA','Naves','Alojamientos','Animales','Vado sanitario','Pediluvio','Vallado perimetral','Estercolero','Balsa de purines','Contenedor de cadáveres','Silos','Comederos','Bebederos','Almacén'] },
-  su:   { name: 'Solicitud única (PAC)', short: 'SU', abbr: 'SU', color: '#3F7A2B',
+  su:   { name: 'Solicitud única (PAC)', short: 'SU', abbr: 'SU', color: '#3A3A3A',
           tags: ['Recinto','Cultivo','Pasto','Animales pastando','Lindero','Árboles','Elemento del paisaje','Superficie no agraria','Labor realizada','Vista general'] },
-  rec:  { name: 'Preparación de recurso', short: 'Recursos', abbr: 'RE', color: '#6B5B2A',
+  rec:  { name: 'Preparación de recurso', short: 'Recursos', abbr: 'RE', color: '#7A6420',
           tags: ['Estado del recinto','Cultivo','Pasto','Acceso','Lindero','Infraestructura','Elemento discutido','Detalle','Vista general'] },
-  finca:{ name: 'Finca / explotación', short: 'Fincas', abbr: 'FI', color: '#5B7F3A',
-          tags: ['Vista general','Parcela','Cultivo','Nave','Maquinaria','Balsa','Riego','Camino de acceso','Lindero'] },
-  val:  { name: 'Valoración', short: 'Valoraciones', abbr: 'VA', color: '#7A8F2E',
-          tags: ['Vista general','Daño','Detalle del daño','Cultivo afectado','Infraestructura','Muro','Camino','Maquinaria'] },
-  tas:  { name: 'Tasación', short: 'Tasaciones', abbr: 'TA', color: '#55702F',
+  tas:  { name: 'Tasación', short: 'Tasaciones', abbr: 'TA', color: '#9A7B1C',
           tags: ['Vista general','Fachada','Nave','Interior','Instalaciones','Maquinaria','Cultivo','Plantación','Riego','Estado de conservación','Detalle'] },
-  otro: { name: 'Otro', short: 'Otros', abbr: '··', color: '#4A5A4F', tags: ['Vista general','Detalle','Acceso'] }
+  finca:{ name: 'Finca / explotación', short: 'Fincas', abbr: 'FI', color: '#4A4031',
+          tags: ['Vista general','Parcela','Cultivo','Nave','Maquinaria','Balsa','Riego','Camino de acceso','Lindero'] },
+  otro: { name: 'Otro', short: 'Otros', abbr: '··', color: '#5A554A', tags: ['Vista general','Detalle','Acceso'] }
 };
 
 const TYPE_ICONS = {
+  sin:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M12 8v5M12 16.2v.3"/>',
+  pla:'<path d="M12 21v-9"/><path d="M12 12c-4 0-6-2-6-6 4 0 6 2 6 6zM12 14.5c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M5 21h14"/>',
+  afo:'<path d="M4 20h16"/><path d="M6.5 20v-6M10.5 20V9M14.5 20v-4M18.5 20V6"/>',
+  cos:'<path d="M12 9c-4-2-8 1-7 6 1 4 4 7 7 6 3 1 6-2 7-6 1-5-3-8-7-6z"/><path d="M12 9c0-2 .5-4 2-5.5M12 7.5C10.5 5 8 5 7 6c1.5 2 3.5 2.5 5 1.5"/>',
+  per:'<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/><path d="M7.5 8.5 10 10l-1.5 2 2.5 1"/>',
+  inf:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/>',
   nz:'<ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"/><circle cx="6.3" cy="10" r="1.8"/><circle cx="9.8" cy="6.4" r="1.8"/><circle cx="14.2" cy="6.4" r="1.8"/><circle cx="17.7" cy="10" r="1.8"/>',
   coto:'<path d="M12 21c-2 0-3.5-2-3.5-5l-1-3h9l-1 3c0 3-1.5 5-3.5 5z"/><path d="M8 13 5 9 4.5 4M5 9 2 8M6 10.5 7 6M16 13l3-4 .5-5M19 9l3-1M18 10.5 17 6"/>',
   rega:'<path d="M3 20v-9l6-4 6 4v9"/><path d="M7 20v-5h4v5"/><path d="M17 20V8a2 2 0 0 1 4 0v12"/><path d="M2 20h20"/>',
@@ -473,15 +514,17 @@ const TYPE_ICONS = {
   tas:'<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/><path d="M10 13l4-4M12 15l3-3"/>',
   otro:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'
 };
-const TILE_ORDER = ['nz','rega','coto','su','rec','tas','finca','val','otro'];
-const TILE_NAME = { nz:'Núcleo zoológico', rega:'REGA', coto:'Coto de caza', su:'Solicitud única', rec:'Recurso', tas:'Tasación', finca:'Finca', val:'Valoración', otro:'Otro' };
+const TILE_ORDER = ['cos','afo','per','sin','inf','pla','tas','rega','su','rec','finca','otro'];
+const TILE_NAME = { sin:'Siniestro de seguro', pla:'Informe de plantación', afo:'Aforo de cosecha', cos:'Valoración de cosecha', per:'Peritación', inf:'Informe de campo', rega:'REGA', su:'Solicitud única', rec:'Recurso', tas:'Tasación', finca:'Finca', otro:'Otro' };
 function typeSvg(k, size = 26, color = '#fff', sw = 1.8) { return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYPE_ICONS[k] || TYPE_ICONS.otro}</svg>`; }
+
+const PLAN_TEMPLATES = {"per": ["Vista general de la parcela", "Cartel o referencia de la parcela", "Cultivo afectado: vista general", "Daño: vista general", "Detalle del daño (con referencia de escala)", "Daño en fruto", "Daño en hoja o madera", "Zona sin daño como referencia", "Intensidad del daño en distintos puntos", "Infraestructuras dañadas", "Lindero y orientación de la parcela", "Otras observaciones"], "afo": ["Vista general de la parcela", "Variedad y marco de plantación", "Árbol o cepa tipo 1", "Árbol o cepa tipo 2", "Árbol o cepa tipo 3", "Muestreo: conteo de frutos o racimos", "Calibre del fruto", "Estado de maduración", "Daños o mermas observados", "Estado sanitario", "Riego", "Otras observaciones"], "sin": ["Vista general de la parcela", "Cartel o referencia de la parcela / póliza", "Cultivo afectado", "Daño: vista general", "Detalle del daño (con referencia de escala)", "Causa del siniestro (granizo, helada, inundación, viento…)", "Superficie afectada", "Zona no afectada como referencia", "Infraestructuras dañadas", "Maquinaria o instalaciones afectadas", "Accesos", "Otras observaciones"], "cos": ["Vista general de la parcela", "Variedad", "Árbol o cepa tipo", "Carga de fruto", "Calibre", "Estado de maduración", "Estado sanitario", "Daños observados", "Riego", "Otras observaciones"], "inf": ["Vista general de la parcela", "Accesos", "Cultivo y estado vegetativo", "Plagas o enfermedades", "Riego", "Instalaciones", "Incidencias detectadas", "Detalle de cada incidencia", "Lindero y entorno", "Otras observaciones"]};
 
 /* ================= BASE DE DATOS ================= */
 let db;
 function openDB() {
   return new Promise((res, rej) => {
-    const r = indexedDB.open('foto-chimo', 1);
+    const r = indexedDB.open('foto-ava', 1);
     r.onupgradeneeded = () => {
       const d = r.result;
       d.createObjectStore('projects', { keyPath: 'id', autoIncrement: true });
@@ -670,8 +713,10 @@ async function openFicha(mode, id, ret, presetType) {
   const p = mode === 'edit' ? await dbGet('projects', id) : {};
   if (mode === 'edit') current = p;
   $('fi-title').textContent = mode === 'edit' ? p.name : 'Nuevo proyecto';
-  $('fi-name').value = p.name || ''; $('fi-type').value = p.type || presetType || 'nz';
+  $('fi-name').value = p.name || ''; $('fi-type').value = p.type || presetType || 'cos';
   $('fi-mun').value = p.mun || ''; $('fi-tit').value = p.tit || ''; $('fi-exp').value = p.exp || ''; $('fi-notes').value = p.notes || '';
+  delete $('fi-plan').dataset.touched;
+  $('fi-plan').value = mode === 'edit' ? (p.plan || []).map(i => i.text).join('\n') : planTemplate($('fi-type').value).join('\n');
   $('fi-del').style.display = mode === 'edit' ? 'block' : 'none';
   $('fi-save').textContent = mode === 'edit' ? 'Guardar ficha' : 'Crear y empezar a fotografiar';
   go('ficha');
@@ -683,6 +728,7 @@ $('fi-save').addEventListener('click', async () => {
   if (!name) return toast('Pon un nombre al proyecto');
   const now = Date.now();
   const data = { name, type: $('fi-type').value, mun: $('fi-mun').value.trim(), tit: $('fi-tit').value.trim(), exp: $('fi-exp').value.trim(), notes: $('fi-notes').value.trim() };
+  data.plan = mergePlan(fichaMode === 'edit' ? (current.plan || []) : [], $('fi-plan').value);
   if (fichaMode === 'new') {
     const id = await dbPut('projects', Object.assign(data, { created: now, updated: now, counter: 0, pcounter: 0 }));
     openProject(id);
@@ -704,9 +750,104 @@ $('fi-del').addEventListener('click', async () => {
 async function openProject(id) {
   current = await dbGet('projects', id);
   $('cap-desc').value = '';
+  planShowAll = false;
+  const firstPend = (current.plan || []).find(i => i.state === 'pend');
+  planSel = firstPend ? firstPend.id : null;
+  if (firstPend) $('cap-desc').value = firstPend.text;
   $('cap-last').style.display = 'none';
   go('capture');
 }
+
+/* ================= PLAN DE FOTOS ================= */
+let planSel = null, planShowAll = false;
+function planTemplate(type) { return (settings.plans && settings.plans[type]) || PLAN_TEMPLATES[type] || []; }
+function mergePlan(old, text) {
+  const lines = text.split('\n').map(s => s.replace(/^\s*\d+[.)-]?\s+/, '').trim()).filter(Boolean);
+  return lines.map((t, i) => {
+    const prev = old.find(o => o.text.toLowerCase() === t.toLowerCase());
+    return prev ? Object.assign({}, prev, { text: t }) : { id: Date.now().toString(36) + i, text: t, state: 'pend', photos: [] };
+  });
+}
+$('fi-type').addEventListener('change', () => {
+  if (fichaMode === 'new' && !$('fi-plan').dataset.touched) $('fi-plan').value = planTemplate($('fi-type').value).join('\n');
+});
+$('fi-plan').addEventListener('input', () => { $('fi-plan').dataset.touched = '1'; });
+$('fi-plan-tpl').addEventListener('click', () => {
+  const t = planTemplate($('fi-type').value);
+  if (!t.length) return toast('Este tipo no tiene plantilla. Escribe la lista y pulsa «Guardar como plantilla».', 4000);
+  if ($('fi-plan').value.trim() && !confirm('¿Sustituir la lista actual por la plantilla del tipo?')) return;
+  $('fi-plan').value = t.join('\n');
+});
+$('fi-plan-save').addEventListener('click', async () => {
+  const lines = $('fi-plan').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!lines.length) return toast('La lista está vacía');
+  settings.plans = settings.plans || {};
+  settings.plans[$('fi-type').value] = lines;
+  await dbPut('kv', settings, 'settings');
+  toast(`Plantilla guardada para «${TYPES[$('fi-type').value].name}»`);
+});
+function planStats(p) {
+  const pl = p.plan || [];
+  return { total: pl.length, done: pl.filter(i => i.state === 'done').length, np: pl.filter(i => i.state === 'np').length, pend: pl.filter(i => i.state === 'pend').length };
+}
+function renderPlan() {
+  const pl = current.plan || [];
+  $('cap-plan').style.display = pl.length ? 'block' : 'none';
+  if (!pl.length) return;
+  const st = planStats(current);
+  $('plan-count').textContent = `${st.done + st.np} de ${st.total}` + (st.np ? ` · ${st.np} no procede` : '');
+  $('plan-bar').style.width = Math.round(100 * (st.done + st.np) / st.total) + '%';
+  if (planSel && !pl.find(i => i.id === planSel)) planSel = null;
+  const pend = pl.filter(i => i.state === 'pend'), rest = pl.filter(i => i.state !== 'pend');
+  const show = planShowAll ? pl : pend.slice(0, 5);
+  const L = $('plan-list'); L.innerHTML = '';
+  if (!show.length) L.innerHTML = '<div style="font-size:14px;color:var(--light);padding:6px 0">Plan completado.</div>';
+  show.forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'pit' + (it.id === planSel ? ' sel' : '') + (it.state === 'done' ? ' done' : '') + (it.state === 'np' ? ' nop' : '');
+    const b = document.createElement('button'); b.className = 'pt'; b.textContent = it.text;
+    b.onclick = () => { planSel = it.id; $('cap-desc').value = it.text; renderPlan(); };
+    const n = document.createElement('span'); n.className = 'pn';
+    n.textContent = it.photos && it.photos.length ? '✓ ' + it.photos.map(pad3).join(', ') : it.state === 'np' ? 'no procede' : '';
+    const np = document.createElement('button'); np.className = 'np';
+    np.textContent = it.state === 'np' ? 'Reactivar' : it.state === 'done' ? 'Otra' : 'No procede';
+    np.onclick = async () => {
+      if (it.state === 'done') { planSel = it.id; $('cap-desc').value = it.text; renderPlan(); return; }
+      it.state = it.state === 'np' ? 'pend' : 'np';
+      if (planSel === it.id) { const nx = current.plan.find(i => i.state === 'pend'); planSel = nx ? nx.id : null; $('cap-desc').value = nx ? nx.text : ''; }
+      await dbPut('projects', current); renderPlan();
+    };
+    d.append(b, n, np); L.appendChild(d);
+  });
+  $('plan-more').textContent = planShowAll ? 'Ver solo las próximas' : `Ver todo el plan (${pl.length})`;
+  $('plan-more').style.display = planShowAll || pl.length > show.length ? '' : 'none';
+  $('cap-chips').style.display = pend.length ? 'none' : 'flex';
+}
+$('plan-more').addEventListener('click', () => { planShowAll = !planShowAll; renderPlan(); });
+async function planAfterPhoto(n) {
+  if (!planSel || !current.plan) return null;
+  const it = current.plan.find(i => i.id === planSel);
+  if (!it) return null;
+  it.photos = it.photos || []; it.photos.push(n); it.state = 'done';
+  const next = current.plan.find(i => i.state === 'pend');
+  planSel = null;
+  return { item: it, next };
+}
+// Ordena los elementos según el plan: primero las fotos de cada punto del plan, en su orden; luego el resto
+async function applyPlanOrder(p) {
+  const list = await orderedItems(p.id);
+  const pl = p.plan || [];
+  const byPlan = [];
+  pl.forEach(pi => list.filter(i => i.kind === 'photo' && i.planId === pi.id).sort((a, b) => a.n - b.n).forEach(i => byPlan.push(i)));
+  const others = list.filter(i => !byPlan.includes(i));
+  [...byPlan, ...others].forEach((it, i) => { it.ord = i + 1; });
+  for (const it of list) await dbPut('photos', it);
+}
+$('cap-back').addEventListener('click', () => {
+  const st = current && current.plan ? planStats(current) : { pend: 0 };
+  if (st.pend && !confirm(`Quedan ${st.pend} foto${st.pend === 1 ? '' : 's'} del plan sin hacer. ¿Salir igualmente?`)) return;
+  go('projects');
+});
 
 /* ================= GPS Y BRÚJULA ================= */
 function startGPS() {
@@ -716,7 +857,7 @@ function startGPS() {
     (err) => {
       $('cap-acc').className = 'acc bad';
       $('cap-acc').textContent = err.code === 1 ? 'GPS sin permiso' : 'Sin señal GPS';
-      if (err.code === 1) $('cap-ll').textContent = 'Activa la ubicación: Ajustes › Privacidad › Localización';
+      if (err.code === 1) $('cap-ll').textContent = 'Activa la ubicación del móvil para esta app';
     },
     { enableHighAccuracy: true, maximumAge: 0, timeout: 60000 }
   );
@@ -795,6 +936,7 @@ async function refreshCaptureInfo() {
   $('cap-gallery').textContent = items.length;
   $('cap-compass-on').style.display = compassOn ? 'none' : '';
   renderChips();
+  renderPlan();
 }
 $('cap-gallery').addEventListener('click', () => go('gallery'));
 $('cap-ficha').addEventListener('click', () => openFicha('edit', current.id, 'capture'));
@@ -836,7 +978,8 @@ $('cap-file').addEventListener('change', async (e) => {
     current.counter = (current.counter || 0) + 1;
     current.updated = ts;
     const desc = $('cap-desc').value.trim();
-    const item = { kind: 'photo', projectId: current.id, n: current.counter, desc, ts, mod: ts, ord: await nextOrd(current.id),
+    const planInfo = await planAfterPhoto(current.counter);
+    const item = { kind: 'photo', projectId: current.id, n: current.counter, desc, ts, mod: ts, ord: await nextOrd(current.id), planId: planInfo ? planInfo.item.id : null,
                    pos, heading: s.heading, blob: file, thumb, w: img.naturalWidth, h: img.naturalHeight, marks: [], noBox: false };
     await dbPut('photos', item);
     await dbPut('projects', current);
@@ -845,6 +988,7 @@ $('cap-file').addEventListener('change', async (e) => {
     $('cap-last-txt').textContent = `Foto ${pad3(current.counter)} guardada · ${desc || 'sin descripción'}` + (pos ? '' : ' · SIN POSICIÓN: irá sin cajetín');
     $('cap-last').style.display = 'flex';
     $('cap-desc').value = '';
+    if (planInfo && planInfo.next) { planSel = planInfo.next.id; $('cap-desc').value = planInfo.next.text; }
     if (!pos) toast('Foto guardada sin posición GPS. Irá sin cajetín; puedes asignarle posición en la galería.', 5000);
     await refreshCaptureInfo();
   } catch (err) { toast('Error al guardar la foto: ' + err.message, 5000); }
@@ -906,14 +1050,14 @@ function renderMeasure() {
   $('me-len').textContent = fmtLen(len);
   $('me-area').textContent = area === null ? '—' : fmtArea(area);
   const svg = $('me-svg');
-  if (!u.length) { svg.innerHTML = '<text x="180" y="135" text-anchor="middle" font-size="14" fill="#4A5A4F">Añade el primer punto</text>'; return; }
+  if (!u.length) { svg.innerHTML = '<text x="180" y="135" text-anchor="middle" font-size="14" fill="#5A554A">Añade el primer punto</text>'; return; }
   const xs = u.map(p => p.xf), ys = u.map(p => p.yf);
   const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
   const k = Math.min(300 / Math.max(maxx - minx, 1), 200 / Math.max(maxy - miny, 1));
   const P = u.map(p => [30 + (p.xf - minx) * k + (300 - (maxx - minx) * k) / 2, 230 - (p.yf - miny) * k - (200 - (maxy - miny) * k) / 2]);
   const d = P.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + (closed && P.length >= 3 ? ' Z' : '');
-  svg.innerHTML = `<path d="${d}" fill="${closed && P.length >= 3 ? 'rgba(16,106,27,0.18)' : 'none'}" stroke="#106A1B" stroke-width="3"/>` +
-    P.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#1A4731"/><text x="${p[0] + 9}" y="${p[1] - 8}" font-size="12" fill="#1A4731">${i + 1}</text>`).join('');
+  svg.innerHTML = `<path d="${d}" fill="${closed && P.length >= 3 ? 'rgba(16,106,27,0.18)' : 'none'}" stroke="#8C6D0A" stroke-width="3"/>` +
+    P.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#1C1C1C"/><text x="${p[0] + 9}" y="${p[1] - 8}" font-size="12" fill="#1C1C1C">${i + 1}</text>`).join('');
 }
 $('me-save').addEventListener('click', async () => {
   if (mePts.length < 2) return toast('Hacen falta al menos 2 puntos');
@@ -930,6 +1074,10 @@ $('me-save').addEventListener('click', async () => {
 /* ================= GALERÍA ================= */
 function label(i) { return i.kind === 'point' ? 'P' + i.n : i.kind === 'measure' ? 'M' + i.n : pad3(i.n); }
 function kindName(i) { return i.kind === 'point' ? 'Punto' : i.kind === 'measure' ? 'Medida' : 'Foto'; }
+$('gal-planorder').addEventListener('click', async () => {
+  await applyPlanOrder(current); current.manualOrder = false; await dbPut('projects', current);
+  toast('Ordenado según el plan de fotos'); renderGallery();
+});
 $('gal-mode-grid').addEventListener('click', () => { galMode = 'grid'; renderGallery(); });
 $('gal-mode-order').addEventListener('click', () => { galMode = 'order'; renderGallery(); });
 async function renderGallery() {
@@ -943,6 +1091,7 @@ async function renderGallery() {
   $('gal-mode-order').classList.toggle('on', galMode === 'order');
   $('gal-hint').textContent = galMode === 'grid' ? 'Toca un elemento para ver sus datos, corregirlo o señalar con flecha o círculo.' : 'Usa las flechas para colocar cada elemento en el orden del informe.';
   $('gal-grid').style.display = galMode === 'grid' ? 'grid' : 'none';
+  $('gal-planorder').style.display = galMode === 'order' && (current.plan || []).length ? 'block' : 'none';
   $('gal-list').style.display = galMode === 'order' ? 'block' : 'none';
   const g = $('gal-grid'), L = $('gal-list'); g.innerHTML = ''; L.innerHTML = '';
   if (!list.length) { g.innerHTML = '<div class="empty" style="grid-column:1/-1">Sin fotos todavía.</div>'; return; }
@@ -966,6 +1115,7 @@ async function renderGallery() {
   });
 }
 async function swap(list, a, b) {
+  if (!current.manualOrder) { current.manualOrder = true; await dbPut('projects', current); }
   list.forEach((it, i) => it.ord = i + 1);
   const t = list[a].ord; list[a].ord = list[b].ord; list[b].ord = t;
   for (const it of list) await dbPut('photos', it);
@@ -1012,6 +1162,10 @@ $('mi-save').addEventListener('click', async () => {
 $('mi-del').addEventListener('click', async () => {
   if (!confirm(`¿Borrar ${kindName(editing).toLowerCase()} ${label(editing)}? No se puede deshacer.`)) return;
   await dbDel('photos', editing.id);
+  if (editing.planId && current.plan) {
+    const pi = current.plan.find(i => i.id === editing.planId);
+    if (pi) { pi.photos = (pi.photos || []).filter(n => n !== editing.n); if (!pi.photos.length && pi.state === 'done') pi.state = 'pend'; await dbPut('projects', current); }
+  }
   $('m-item').classList.remove('on');
   renderGallery();
 });
@@ -1123,10 +1277,10 @@ function drawBox(ctx, W, H, ph) {
   const x0 = W - m - bw, y0 = H - m - hh - bh, r = bw * 0.02;
   ctx.save();
   ctx.fillStyle = 'rgba(255,255,255,0.92)'; roundRect(ctx, x0, y0, bw, hh + bh, r); ctx.fill();
-  ctx.fillStyle = '#1A4731'; roundRect(ctx, x0, y0, bw, hh, r, true); ctx.fill();
+  ctx.fillStyle = '#1C1C1C'; roundRect(ctx, x0, y0, bw, hh, r, true); ctx.fill();
   ctx.textBaseline = 'top';
   ctx.fillStyle = '#FFFFFF'; ctx.font = font(hs, true); ctx.fillText(header, x0 + pad, y0 + pad * 0.6);
-  let y = y0 + hh + pad; ctx.fillStyle = '#1A2A1F';
+  let y = y0 + hh + pad; ctx.fillStyle = '#1C1C1C';
   for (const l of lines) { ctx.font = font(bw * l.k, l.bold); ctx.fillText(l.t, x0 + pad, y); y += bw * l.k + gap; }
   ctx.restore();
 }
@@ -1209,11 +1363,12 @@ function slug(s, max = 40) {
 function projSlug(p) { return slug(p.name, 45).replace(/-/g, '_'); }
 function fileName(ph, project) { const d = slug(ph.desc, 50).toLowerCase(); return `${projSlug(project)}_${pad3(ph.n)}${d ? '_' + d : ''}.jpg`; }
 function dateTag() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
-function exportOpts() { return { box: $('exp-box').checked, marks: $('exp-marks').checked }; }
+function exportOpts() { return { box: $('exp-box').checked, marks: $('exp-marks').checked, plan: $('exp-plan').checked }; }
 
 function csvOf(list, project) {
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const rows = [['Nº', 'Tipo', 'Descripción', 'Archivo', 'X UTM', 'Y UTM', 'Huso', 'Latitud', 'Longitud', 'Precisión (m)', 'Orientación', 'Longitud medida (m)', 'Superficie (m²)', 'Fecha', 'Hora']];
+  const planTxt = (it) => { const pi = (project.plan || []).find(p => p.id === it.planId); return pi ? pi.text : ''; };
+  const rows = [['Nº', 'Tipo', 'Plan de fotos', 'Descripción', 'Archivo', 'X UTM', 'Y UTM', 'Huso', 'Latitud', 'Longitud', 'Precisión (m)', 'Orientación', 'Longitud medida (m)', 'Superficie (m²)', 'Fecha', 'Hora']];
   for (const it of list) {
     let x = '', y = '', z = '', la = '', lo = '', ac = '';
     if (it.pos) {
@@ -1221,7 +1376,7 @@ function csvOf(list, project) {
       la = it.pos.lat.toFixed(6).replace('.', ','); lo = it.pos.lon.toFixed(6).replace('.', ',');
       ac = it.pos.manual ? 'a mano' : Math.round(it.pos.acc);
     }
-    rows.push([label(it), kindName(it), it.desc, it.kind === 'photo' ? fileName(it, project) : '', x, y, z, la, lo, ac,
+    rows.push([label(it), kindName(it), planTxt(it), it.desc, it.kind === 'photo' ? fileName(it, project) : '', x, y, z, la, lo, ac,
       fmtHead(it.heading), it.kind === 'measure' ? Math.round(it.len) : '', it.kind === 'measure' && it.area !== null ? Math.round(it.area) : '',
       fmtDate(it.ts), fmtTime(it.ts)]);
   }
@@ -1265,8 +1420,8 @@ function wImg(rid, idn, cx, cy) {
 <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
 }
 function wTable(rows, widths, header) {
-  const border = '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="A9D08E"/><w:bottom w:val="single" w:sz="4" w:color="A9D08E"/><w:insideH w:val="single" w:sz="4" w:color="A9D08E"/><w:left w:val="nil"/><w:right w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>';
-  const tr = rows.map((r, ri) => `<w:tr>${r.map((c, ci) => `<w:tc><w:tcPr><w:tcW w:w="${widths[ci]}" w:type="dxa"/>${header && ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="1A4731"/>' : ''}</w:tcPr>${wP(wRun(c, header && ri === 0 ? { b: true, color: 'FFFFFF', sz: 19 } : { sz: 19, b: !header && ci === 0 }), { after: 40, before: 40 })}</w:tc>`).join('')}</w:tr>`).join('');
+  const border = '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="C9A227"/><w:bottom w:val="single" w:sz="4" w:color="C9A227"/><w:insideH w:val="single" w:sz="4" w:color="C9A227"/><w:left w:val="nil"/><w:right w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>';
+  const tr = rows.map((r, ri) => `<w:tr>${r.map((c, ci) => `<w:tc><w:tcPr><w:tcW w:w="${widths[ci]}" w:type="dxa"/>${header && ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="1C1C1C"/>' : ''}</w:tcPr>${wP(wRun(c, header && ri === 0 ? { b: true, color: 'FFFFFF', sz: 19 } : { sz: 19, b: !header && ci === 0 }), { after: 40, before: 40 })}</w:tc>`).join('')}</w:tr>`).join('');
   return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a, b) => a + b, 0)}" w:type="dxa"/>${border}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${tr}</w:tbl>`;
 }
 function captionOf(it) {
@@ -1277,6 +1432,7 @@ function captionOf(it) {
   if (it.heading !== null && it.heading !== undefined) parts.push(`orientación ${fmtHead(it.heading)}`);
   return parts.join(' · ');
 }
+const HCOL = '1C1C1C';
 async function buildDocx(project, list, opt, progress) {
   const zip = new JSZip();
   const photos = list.filter(i => i.kind === 'photo'), points = list.filter(i => i.kind === 'point'), meas = list.filter(i => i.kind === 'measure');
@@ -1285,12 +1441,18 @@ async function buildDocx(project, list, opt, progress) {
   const rels = [];
   let body = '';
   // Portada / ficha
-  body += wP(wRun(project.name, { b: true, sz: 36, color: '1A4731' }), { after: 60 });
-  body += wP(wRun('Reportaje fotográfico', { sz: 24, color: '106A1B' }), { after: 240 });
+  try {
+    const lb = await (await fetch('logo-ava.png')).blob();
+    zip.file('word/media/logo.png', lb);
+    rels.push('<Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.png"/>');
+    body += wP(wImg('rIdLogo', 900, Math.round(2.2 * EMU), Math.round(2.2 * 271 / 205 * EMU)), { after: 200 });
+  } catch (e) {}
+  body += wP(wRun(project.name, { b: true, sz: 36, color: '1C1C1C' }), { after: 60 });
+  body += wP(wRun('Reportaje fotográfico', { sz: 24, color: '8C6D0A' }), { after: 240 });
   const ficha = [['Tipo de proyecto', typeOf(project).name]];
   if (project.mun) ficha.push(['Municipio', project.mun]);
   if (project.tit) ficha.push(['Titular', project.tit]);
-  if (project.exp) ficha.push(['Nº de expediente / REGA / coto', project.exp]);
+  if (project.exp) ficha.push(['Nº de expediente / póliza / REGA', project.exp]);
   const dates = list.map(i => i.ts);
   if (dates.length) { const a = fmtDate(Math.min(...dates)), b = fmtDate(Math.max(...dates)); ficha.push(['Fecha de la visita', a === b ? a : `${a} a ${b}`]); }
   ficha.push(['Fotografías', String(photos.length)]);
@@ -1298,7 +1460,7 @@ async function buildDocx(project, list, opt, progress) {
   if (meas.length) ficha.push(['Medidas', String(meas.length)]);
   ficha.push(['Sistema de referencia', 'ETRS89 · UTM huso ' + (settings.zone === 'auto' ? 'según longitud' : '30')]);
   body += wTable(ficha, [3600, 6038], false);
-  if (project.notes) { body += wP(wRun('Notas', { b: true, color: '1A4731' }), { before: 240, after: 60 }); body += wP(wRun(project.notes)); }
+  if (project.notes) { body += wP(wRun('Notas', { b: true, color: '1C1C1C' }), { before: 240, after: 60 }); body += wP(wRun(project.notes)); }
   // Fotos
   const per = perPage;
   const cellW = per === 4 ? 8.3 : usableW, maxH = per === 1 ? 19.5 : per === 2 ? 10.3 : 8.6;
@@ -1314,12 +1476,12 @@ async function buildDocx(project, list, opt, progress) {
     if (h > maxH) { h = maxH; w = h * r.w / r.h; }
     it._img = wImg(rid, i + 1, Math.round(w * EMU), Math.round(h * EMU));
   }
-  const capP = (it, idx) => wP(wRun(`Foto ${idx}. `, { b: true, color: '1A4731', sz: 19 }) + wRun(it.desc || 'Sin descripción', { sz: 19 }), { after: 0, align: 'center' }) +
-                           wP(wRun(captionOf(it), { sz: 16, color: '4A5A4F' }), { after: 160, align: 'center' });
+  const capP = (it, idx) => wP(wRun(`Foto ${idx}. `, { b: true, color: '1C1C1C', sz: 19 }) + wRun(it.desc || 'Sin descripción', { sz: 19 }), { after: 0, align: 'center' }) +
+                           wP(wRun(captionOf(it), { sz: 16, color: '5A554A' }), { after: 160, align: 'center' });
   if (per === 4) {
     for (let i = 0; i < photos.length; i += 4) {
       const grp = photos.slice(i, i + 4);
-      body += wP(i === 0 ? wRun('Reportaje fotográfico', { b: true, sz: 26, color: '1A4731' }) : '', { pb: true, after: 120 });
+      body += wP(i === 0 ? wRun('Reportaje fotográfico', { b: true, sz: 26, color: '1C1C1C' }) : '', { pb: true, after: 120 });
       let rows = '';
       for (let j = 0; j < grp.length; j += 2) {
         rows += '<w:tr>' + [grp[j], grp[j + 1]].map((it, k) => `<w:tc><w:tcPr><w:tcW w:w="4819" w:type="dxa"/></w:tcPr>${it ? wP(it._img, { align: 'center', after: 60 }) + capP(it, i + j + k + 1) : wP('')}</w:tc>`).join('') + '</w:tr>';
@@ -1329,14 +1491,24 @@ async function buildDocx(project, list, opt, progress) {
   } else {
     photos.forEach((it, i) => {
       const newPage = i % per === 0;
-      if (newPage && i === 0) body += wP(wRun('Reportaje fotográfico', { b: true, sz: 26, color: '1A4731' }), { pb: true, after: 160 });
+      if (newPage && i === 0) body += wP(wRun('Reportaje fotográfico', { b: true, sz: 26, color: '1C1C1C' }), { pb: true, after: 160 });
       body += wP(it._img, { align: 'center', after: 60, pb: newPage && i > 0, keep: true });
       body += capP(it, i + 1);
     });
   }
+  // Comprobación del plan de fotos
+  if (opt.plan && (project.plan || []).length) {
+    body += wP(wRun('Comprobación del plan de fotos', { b: true, sz: 26, color: HCOL }), { pb: true, after: 160 });
+    const idx = {}; photos.forEach((p, i) => { idx[p.n] = i + 1; });
+    const rows = [['Nº', 'Foto prevista', 'Fotos del informe', 'Estado']];
+    project.plan.forEach((pi, k) => rows.push([String(k + 1), pi.text,
+      (pi.photos || []).filter(n => idx[n]).map(n => 'Foto ' + idx[n]).join(', ') || '—',
+      pi.state === 'done' ? 'Hecha' : pi.state === 'np' ? 'No procede' : 'Pendiente']));
+    body += wTable(rows, [600, 4838, 2500, 1700], true);
+  }
   // Puntos y medidas
   if (points.length || meas.length) {
-    body += wP(wRun('Puntos y medidas', { b: true, sz: 26, color: '1A4731' }), { pb: true, after: 160 });
+    body += wP(wRun('Puntos y medidas', { b: true, sz: 26, color: '1C1C1C' }), { pb: true, after: 160 });
     if (points.length) {
       const rows = [['Nº', 'Nota', 'X UTM', 'Y UTM', 'Fecha']];
       points.forEach(p => { const t = utmOf(p.pos); rows.push([label(p), p.desc || '', fmtNum(t.x), fmtNum(t.y), `${fmtDate(p.ts)} ${fmtTime(p.ts)}`]); });
@@ -1347,7 +1519,7 @@ async function buildDocx(project, list, opt, progress) {
       const rows = [['Nº', 'Nombre', 'Puntos', 'Longitud / perímetro', 'Superficie']];
       meas.forEach(m => rows.push([label(m), m.desc || '', String(m.pts.length), fmtLen(m.len), m.area !== null ? fmtArea(m.area) : '—']));
       body += wTable(rows, [700, 3738, 1000, 2200, 2000], true);
-      body += wP(wRun('Medidas estimadas con el GPS del teléfono (error de ±5 m o más por punto). Valores orientativos que no sustituyen a una medición topográfica ni a la superficie SIGPAC.', { sz: 16, i: true, color: '4A5A4F' }), { before: 80 });
+      body += wP(wRun('Medidas estimadas con el GPS del teléfono (error de ±5 m o más por punto). Valores orientativos que no sustituyen a una medición topográfica ni a la superficie SIGPAC.', { sz: 16, i: true, color: '5A554A' }), { before: 80 });
     }
   }
   const sect = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>';
@@ -1362,9 +1534,9 @@ async function buildDocx(project, list, opt, progress) {
   zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
   zip.file('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(project.name)}</dc:title><dc:creator>Joaquín Gómez Bau</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`);
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(project.name)}</dc:title><dc:creator>AVA-ASAJA · Departamento Técnico</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`);
   zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
   photos.forEach(p => delete p._img);
   return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
 }
@@ -1374,12 +1546,15 @@ async function openExport() {
   const l = await itemsOf(current.id);
   $('exp-sub').textContent = `${current.name} · ${l.length} elemento${l.length === 1 ? '' : 's'}`;
   $('exp-progress').textContent = ''; $('exp-ready').classList.remove('on'); prepared = null;
+  $('exp-plan-l').style.display = (current.plan || []).length ? 'flex' : 'none';
+  await autoPlanOrder();
   document.querySelectorAll('#exp-per button').forEach(b => b.classList.toggle('on', +b.dataset.n === perPage));
 }
 document.querySelectorAll('#exp-per button').forEach(b => b.addEventListener('click', () => {
   perPage = +b.dataset.n; document.querySelectorAll('#exp-per button').forEach(x => x.classList.toggle('on', x === b));
 }));
-function setBusy(b) { ['exp-word', 'exp-zip', 'exp-photos', 'exp-csv'].forEach(id => $(id).disabled = b); }
+function setBusy(b) { ['exp-word', 'exp-mail', 'exp-zip', 'exp-photos', 'exp-csv'].forEach(id => $(id).disabled = b); }
+async function autoPlanOrder() { if ((current.plan || []).length && !current.manualOrder) await applyPlanOrder(current); }
 async function markExported() { current.exportedAt = Date.now(); await dbPut('projects', current); }
 function showReady(txt) { $('exp-progress').textContent = ''; $('exp-ready-txt').textContent = txt; $('exp-ready').classList.add('on'); }
 const prog = (t) => { $('exp-progress').textContent = t; };
@@ -1396,6 +1571,29 @@ $('exp-word').addEventListener('click', async () => {
     await markExported();
     showReady(`Word listo: ${name} (${mb(blob)})`);
   } catch (e) { toast('Error al crear el Word: ' + e.message, 6000); prog(''); }
+  setBusy(false);
+});
+$('exp-mail').addEventListener('click', async () => {
+  const list = await orderedItems(current.id);
+  if (!list.length) return toast('El proyecto está vacío');
+  setBusy(true); $('exp-ready').classList.remove('on');
+  try {
+    const zip = new JSZip(), opt = exportOpts();
+    const photos = list.filter(i => i.kind === 'photo');
+    for (let i = 0; i < photos.length; i++) {
+      prog(`Comprimiendo foto ${i + 1} de ${photos.length}…`);
+      zip.file('fotos/' + fileName(photos[i], current), (await renderPhoto(photos[i], current, Object.assign({}, opt, { maxSide: 1600, q: 0.8 }))).blob);
+    }
+    zip.file(`${projSlug(current)}_informe.docx`, await buildDocx(current, list, opt, prog));
+    zip.file('listado.csv', csvOf(list, current));
+    prog('Preparando el ZIP…');
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+    const name = `${projSlug(current)}_${dateTag()}.zip`;
+    prepared = [new File([blob], name, { type: 'application/zip' })];
+    await markExported();
+    const big = blob.size > 20 * 1048576;
+    showReady(`ZIP listo: ${name} (${mb(blob)}).` + (big ? ' Pesa más de 20 MB: puede que el correo no lo admita; en ese caso guárdalo en Drive y envía el enlace.' : ' Pulsa «Compartir» y elige el correo.'));
+  } catch (e) { toast('Error al preparar el ZIP: ' + e.message, 6000); prog(''); }
   setBusy(false);
 });
 $('exp-zip').addEventListener('click', async () => {
@@ -1435,7 +1633,7 @@ $('exp-photos').addEventListener('click', async () => {
     }
     prepared = files;
     await markExported();
-    showReady(`${files.length} fotos listas. En el menú Compartir pulsa «Guardar imágenes».`);
+    showReady(`${files.length} fotos listas. iPhone: pulsa «Guardar imágenes». Android: elige Descargas o Google Fotos.`);
   } catch (e) { toast('Error al preparar las fotos: ' + e.message, 6000); prog(''); }
   setBusy(false);
 });
@@ -1451,11 +1649,17 @@ async function shareFiles(files, title) {
     try { await navigator.share({ files, title }); }
     catch (e) { if (e.name !== 'AbortError') toast('No se pudo compartir: ' + e.message, 5000); }
   } else {
+    // Android/Chrome no deja compartir ZIP ni Word directamente: se guardan en Descargas
     for (const f of files) {
       const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     }
+    const msg = files.length === 1
+      ? `Guardado en Descargas: ${files[0].name}. Para enviarlo por correo: abre Gmail › Redactar › clip de adjuntar › Descargas › elige el archivo.`
+      : `${files.length} archivos guardados en Descargas. Los verás en la Galería o en la app Archivos.`;
+    toast(msg, 9000);
+    const rt = document.getElementById('exp-ready-txt'); if (rt && document.getElementById('exp-ready').classList.contains('on')) rt.textContent = msg;
   }
 }
 // Compartir en un toque aparte: iOS solo abre el menú justo después de pulsar
@@ -1475,24 +1679,24 @@ $('bk-make').addEventListener('click', async () => {
       if (it.thumb) { zip.file(`thumbs/${it.id}.jpg`, it.thumb); it.thumb = `thumbs/${it.id}.jpg`; }
       meta.push(it);
     }
-    zip.file('backup.json', JSON.stringify({ app: 'FOTO-Chimo', v: 1, date: Date.now(), projects, items: meta, settings, history }));
+    zip.file('backup.json', JSON.stringify({ app: 'FOTO-AVA', v: 1, date: Date.now(), projects, items: meta, settings, history }));
     $('bk-progress').textContent = 'Comprimiendo…';
     const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
-    bkPrepared = [new File([blob], `FOTO-Chimo_copia_${dateTag()}.zip`, { type: 'application/zip' })];
+    bkPrepared = [new File([blob], `FOTO-AVA_copia_${dateTag()}.zip`, { type: 'application/zip' })];
     $('bk-progress').textContent = '';
-    $('bk-ready-txt').textContent = `Copia lista: ${projects.length} proyectos, ${items.length} elementos (${mb(blob)}). Guárdala en iCloud Drive o Drive.`;
+    $('bk-ready-txt').textContent = `Copia lista: ${projects.length} proyectos, ${items.length} elementos (${mb(blob)}). Guárdala en el Drive de AVA.`;
     $('bk-ready').classList.add('on');
   } catch (e) { toast('Error en la copia: ' + e.message, 6000); $('bk-progress').textContent = ''; }
   $('bk-make').disabled = false;
 });
-$('bk-share').addEventListener('click', () => bkPrepared && shareFiles(bkPrepared, 'Copia FOTO-Chimo'));
+$('bk-share').addEventListener('click', () => bkPrepared && shareFiles(bkPrepared, 'Copia FOTO-AVA'));
 $('bk-restore').addEventListener('change', async (e) => {
   const f = e.target.files && e.target.files[0]; e.target.value = '';
   if (!f) return;
   try {
     const zip = await JSZip.loadAsync(f);
     const jf = zip.file('backup.json');
-    if (!jf) return toast('Ese archivo no es una copia de FOTO-Chimo', 5000);
+    if (!jf) return toast('Ese archivo no es una copia de FOTO-AVA', 5000);
     const data = JSON.parse(await jf.async('string'));
     if (!confirm(`La copia tiene ${data.projects.length} proyectos y ${data.items.length} elementos. Se añadirán a los que ya tienes. ¿Continuar?`)) return;
     const map = {};
